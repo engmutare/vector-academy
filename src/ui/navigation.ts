@@ -37,69 +37,34 @@ export interface NavGroup {
   audience?: "staff";
 }
 
+// Pilot scope (src/data/pilotScope.ts): learners see only the Solar
+// Installer Jobs 1-9 pathway. Legacy courses/labs/projects/assessments
+// and staff tools are hidden until fixed and reviewed.
 export const navGroups: NavGroup[] = [
   {
-    label: "Learn",
+    label: "Solar Installer",
     items: [
       { id: "home", route: "#/home", label: "Home", icon: "home" },
-      { id: "explore", route: "#/explore", label: "Explore", icon: "grid" },
-      { id: "my-learning", route: "#/learning", label: "My Learning", icon: "book" },
-      { id: "library", route: "#/library", label: "Course Library", icon: "grid" },
-      { id: "paths", route: "#/paths", label: "Learning Paths", icon: "layers", aliases: ["#/lesson", "#/module", "#/course"] },
-      { id: "programme", route: "#/programme", label: "Programme", icon: "layers" },
-    ],
-  },
-  {
-    label: "Practice",
-    items: [
-      { id: "practice-studio", route: "#/practice", label: "Practice Studio", icon: "flask", aliases: ["#/question"] },
-      { id: "labs", route: "#/labs", label: "Practice Labs", icon: "flask", aliases: ["#/lab", "#/lab-pv", "#/lab-pv-design", "#/lab-docs"] },
-      { id: "projects", route: "#/projects", label: "Engineering Projects", icon: "layers", aliases: ["#/project"] },
-      { id: "assessments", route: "#/assessments", label: "Assessments", icon: "file-text", aliases: ["#/question", "#/attempt"] },
-      { id: "competencies", route: "#/competencies", label: "Competencies", icon: "activity", aliases: ["#/attempt"] },
-    ],
-  },
-  {
-    label: "Personal",
-    items: [
-      { id: "leaderboard", route: "#/leaderboard", label: "Leaderboard", icon: "activity" },
-      { id: "profile", route: "#/profile", label: "Profile", icon: "user" },
-      { id: "notes", route: "#/notes", label: "Reading Notes", icon: "file-text" },
-      { id: "settings", route: "#/settings", label: "Preferences", icon: "settings" },
+      { id: "jobs", route: "#/jobs", label: "Jobs (prototype)", icon: "check", aliases: ["#/job"] },
       { id: "offline", route: "#/offline", label: "Offline Centre", icon: "offline" },
-    ],
-  },
-  {
-    label: "Staff tools",
-    audience: "staff",
-    items: [
-      { id: "instructor", route: "#/instructor", label: "Instructor Workspace", icon: "activity" },
-      { id: "studio", route: "#/studio", label: "Content Studio", icon: "file-text" },
     ],
   },
 ];
 
 /**
- * The four destinations that get their own tab on the bottom bar.
- * Everything else lives in the "More" sheet.
+ * The destinations that get their own tab on the bottom bar.
+ * Pilot: Home, Jobs and Offline only — no Labs/Progress legacy tabs.
  */
 export const bottomTabs: NavItem[] = [
   { id: "tab-home", route: "#/home", label: "Home", icon: "home" },
   {
-    id: "tab-courses",
-    route: "#/learning",
-    label: "Courses",
-    icon: "book",
-    aliases: ["#/library", "#/paths", "#/course", "#/module", "#/lesson"],
+    id: "tab-jobs",
+    route: "#/jobs",
+    label: "Jobs",
+    icon: "check",
+    aliases: ["#/job"],
   },
-  { id: "tab-labs", route: "#/labs", label: "Labs", icon: "flask", aliases: ["#/lab", "#/lab-pv", "#/lab-docs"] },
-  {
-    id: "tab-progress",
-    route: "#/competencies",
-    label: "Progress",
-    icon: "activity",
-    aliases: ["#/assessments", "#/attempt"],
-  },
+  { id: "tab-offline", route: "#/offline", label: "Offline", icon: "offline" },
 ];
 
 /** Every navigable item, by id. */

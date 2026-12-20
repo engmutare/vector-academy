@@ -1,0 +1,897 @@
+/* ======================================================================
+   VECTOR — field design system
+   Loaded last: the authority for tokens, buttons, cards, navigation and
+   the job workflow. See docs/DESIGN_SYSTEM.md.
+
+   Design bar: a first-time learner, one-handed, in bright sunlight, on a
+   low-end Android phone, offline, must always be able to tell where they
+   are, what to do next, and when to stop. At thousands of learners,
+   contrast, touch size and hierarchy are safety features, not polish.
+
+   Rules this layer enforces:
+   - system font stack only (no webfont download, no data cost);
+   - WCAG AA contrast for text and controls; primary actions unmistakable;
+   - 48px+ touch targets, visible focus, reduced-motion respect;
+   - amber/red reserved for safety and stop states, nothing else;
+   - opaque bottom navigation with safe-area padding, no bleed-through;
+   - no clipped or overlapping cards at 360-430px widths.
+   ====================================================================== */
+
+:root {
+  /* Colour — calm, high-contrast, field-tool. */
+  --field-bg: #f6f4ee;
+  --field-surface: #ffffff;
+  --field-surface-2: #efede5;
+  --field-ink: #14202e;          /* on bg/surface: >12:1 */
+  --field-ink-2: #3d4f63;        /* secondary text: >7:1 on white */
+  --field-line: #c9cdd4;
+  --field-line-strong: #8d97a5;
+  --field-primary: #0b4fd6;      /* white on primary: >6:1 */
+  --field-primary-dark: #083a9e;
+  --field-primary-soft: #e3ecfd;
+  --field-success: #146c43;
+  --field-success-soft: #e2f2e8;
+  /* Safety system — amber/red are used ONLY for safety/stop. */
+  --field-safety-bg: #fff3d6;
+  --field-safety-ink: #5f3d00;   /* on safety bg: >8:1 */
+  --field-safety-line: #b97d00;
+  --field-stop: #b3261e;
+  --field-stop-bg: #fdecea;
+  --field-stop-ink: #7a1710;
+  --field-focus: #0b4fd6;
+
+  /* Type — system stack, generous sizes for varied literacy/confidence. */
+  --field-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --field-font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  --field-text: 16px;
+  --field-text-small: 14px;
+  --field-text-meta: 13px;
+
+  /* Space / shape / elevation */
+  --field-space: 16px;
+  --field-radius: 16px;
+  --field-radius-sm: 12px;
+  --field-shadow: 0 1px 2px rgba(20, 32, 46, 0.08), 0 4px 16px rgba(20, 32, 46, 0.06);
+  --field-touch: 52px;
+  --field-track: #d3dae4;        /* empty progress track: visible on white */
+  /* Chrome heights (phone). Sticky maths, 390x797: topbar 56 + sticky
+     progress 90 + next bar 52 + bottom nav 61 = 259px (32.5%), leaving
+     ~65%+ of the viewport for content even with sticky gaps. Anchor
+     offset = 56 + 4 gap + 90 sticky + 12 breathing room = 162px
+     (JOB_ANCHOR_SCROLL_MARGIN_PX). */
+  --field-topbar-h: 56px;
+  --field-sticky-h: 90px;
+  --field-anchor-offset: calc(162px + env(safe-area-inset-top));
+  /* Job-pack header budget: the whole header + prototype banner +
+     progress/phase card must fit above the bottom nav in the first
+     viewport on every job (Job 3 has the longest title/subtitle), at
+     390x797 and ideally 360x740. These tokens are the compression
+     that buys that room without shrinking body text or the warning. */
+  --field-job-gap: 10px;
+  --field-job-title-size: clamp(24px, 6.2vw, 30px);
+  --field-job-sub-size: 15px;
+  --field-job-banner-pad: 10px 12px;
+  --field-sticky-top: calc(60px + env(safe-area-inset-top));
+  --field-nextbar-h: 52px;
+  --field-bottomnav-h: 61px;
+  /* Chrome stacking order. The next-action pill is the primary action:
+     it must render above the sticky progress card and all page content
+     (at page top the two overlap, and with the pill at 39 under the
+     card's 40 its label was hidden behind the card). It stays below
+     the legacy bottom nav (mobile.css z-index 60), sheet backdrop
+     (90), menus (120) and modal overlay (170). */
+  --field-z-sticky: 40;
+  --field-z-nextbar: 50;
+
+  /* Remap legacy tokens so course/lab views inherit the system. */
+  --bg: var(--field-bg);
+  --surface: var(--field-surface);
+  --surface-2: var(--field-surface-2);
+  --text: var(--field-ink);
+  --text-muted: var(--field-ink-2);
+  --text-faint: var(--field-ink-2);
+  --border: var(--field-line);
+  --border-strong: var(--field-line-strong);
+  --accent: var(--field-primary);
+  --accent-strong: var(--field-primary-dark);
+  --accent-deep: var(--field-primary-dark);
+  --accent-soft: var(--field-primary-soft);
+  --font-sans: var(--field-font);
+  --font-reading: var(--field-font);
+  --font-mono: var(--field-font-mono);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* Anchored content must clear the bottom nav; job pages also clear
+     the sticky next-action bar. */
+  scroll-padding-bottom: calc(var(--field-bottomnav-h) + 16px + env(safe-area-inset-bottom));
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+html:has(.job-nextbar) {
+  scroll-padding-bottom: calc(var(--field-nextbar-h) + var(--field-bottomnav-h) + 40px + env(safe-area-inset-bottom));
+}
+.clamp-2 {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.clamp-3 {
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+body {
+  background: var(--field-bg) !important;
+  color: var(--field-ink);
+  font-family: var(--field-font) !important;
+  font-size: var(--field-text);
+  line-height: 1.55;
+}
+.mono, code, kbd, pre { font-family: var(--field-font-mono); }
+.muted { color: var(--field-ink-2) !important; }
+.small { font-size: var(--field-text-small); line-height: 1.55; }
+a { color: var(--field-primary-dark); }
+
+/* Focus must survive sunlight and keyboards alike. */
+:focus-visible {
+  outline: 3px solid var(--field-focus) !important;
+  outline-offset: 2px !important;
+  border-radius: 4px;
+}
+
+/* ------------------------------------------------------------------ Layout */
+.content {
+  max-width: 980px;
+  padding: 16px clamp(16px, 4vw, 40px) 120px !important;
+  box-sizing: border-box;
+}
+.page { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.page > * { min-width: 0; }
+.page-header { margin: 0 !important; display: block; }
+.page-header h1, .page-title, h1 {
+  font-size: clamp(28px, 7vw, 38px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 800 !important;
+  color: var(--field-ink) !important;
+  margin: 4px 0 8px;
+  overflow-wrap: break-word;
+}
+h2, .section-title { font-size: 21px !important; line-height: 1.25; letter-spacing: -0.01em; font-weight: 750; color: var(--field-ink); }
+h3, .card-title { font-size: 17px !important; line-height: 1.35; font-weight: 700; color: var(--field-ink); }
+.page-sub, .intro {
+  font-size: var(--field-text) !important;
+  line-height: 1.55 !important;
+  color: var(--field-ink-2) !important;
+  max-width: 62ch;
+  margin: 0 !important;
+}
+.eyebrow, .kicker {
+  font-size: var(--field-text-meta) !important;
+  font-weight: 700 !important;
+  /* !important: legacy v2.css forces 0.17em, which sliced the first
+     glyph of "SOLAR INSTALLER" at phone widths. 0.08em plus a small
+     inline-start pad keeps every glyph clear of the edge. */
+  letter-spacing: 0.08em !important;
+  padding-left: 3px;
+  overflow: visible;
+  text-transform: uppercase;
+  color: var(--field-primary-dark) !important;
+}
+/* Eyebrow parts never orphan a word ("FAULT-FINDER" alone on a line):
+   each part wraps as a unit. The middot trails the earlier part
+   (::after, not ::before) so a wrapped eyebrow never starts its second
+   line with a dangling separator dot. */
+.eyebrow { display: flex; flex-wrap: wrap; column-gap: 8px; row-gap: 2px; }
+.eyebrow-part { white-space: nowrap; }
+.eyebrow-part:not(:last-child)::after { content: " ·"; }
+
+/* ------------------------------------------------------------------ Cards */
+.card, .v2-panel {
+  background: var(--field-surface) !important;
+  border: 1px solid var(--field-line) !important;
+  border-radius: var(--field-radius) !important;
+  box-shadow: var(--field-shadow) !important;
+  padding: 20px !important;
+  margin: 0;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.card p, .v2-panel p { overflow-wrap: break-word; }
+.grid { display: grid; gap: 16px; }
+@media (min-width: 760px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 759px) { .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); } }
+
+/* ------------------------------------------------------------------ Buttons
+   The headline failure this fixes: near-white text on a pale background.
+   Primary = solid blue, white text, large. Secondary = white, dark text,
+   strong border. Both are unmistakable in sunlight. */
+.btn, a.btn, button.btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--field-touch) !important;
+  height: auto !important;
+  padding: 12px 22px !important;
+  border-radius: var(--field-radius-sm) !important;
+  border: 2px solid var(--field-primary) !important;
+  background: var(--field-primary) !important;
+  color: #ffffff !important;
+  font-family: var(--field-font) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.25;
+  text-decoration: none !important;
+  cursor: pointer;
+  box-shadow: var(--field-shadow) !important;
+  box-sizing: border-box;
+  /* Long labels wrap inside the card, never clip off a phone screen:
+     the legacy .btn rule sets white-space: nowrap, which made the
+     508px "Clear my checklist..." button overflow a 390px viewport. */
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.btn:hover, a.btn:hover { background: var(--field-primary-dark) !important; border-color: var(--field-primary-dark) !important; color: #ffffff !important; }
+.btn:active { transform: none; }
+.btn::after { content: none !important; }
+.btn-secondary, a.btn-secondary, .btn-light {
+  background: var(--field-surface) !important;
+  color: var(--field-ink) !important;
+  border: 2px solid var(--field-line-strong) !important;
+  box-shadow: none !important;
+}
+.btn-secondary:hover, a.btn-secondary:hover { background: var(--field-primary-soft) !important; color: var(--field-primary-dark) !important; border-color: var(--field-primary) !important; }
+.btn-ghost {
+  background: transparent !important;
+  color: var(--field-primary-dark) !important;
+  border: 2px solid transparent !important;
+  box-shadow: none !important;
+}
+.btn-danger { background: var(--field-stop) !important; border-color: var(--field-stop) !important; color: #fff !important; }
+.btn-sm { min-height: 48px !important; padding: 10px 16px !important; font-size: 15px !important; }
+.btn:disabled, .btn[aria-disabled="true"] {
+  background: var(--field-surface-2) !important;
+  border-color: var(--field-line) !important;
+  color: var(--field-ink-2) !important;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+.btn-block { width: 100%; }
+.btn-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Locked jobs: previewable, but never full-strength. Muted, dashed edge,
+   lock glyph — the primary blue stays reserved for the job to do now. */
+.btn-locked, a.btn-locked {
+  background: var(--field-surface-2) !important;
+  color: var(--field-ink-2) !important;
+  border: 2px dashed var(--field-line-strong) !important;
+  box-shadow: none !important;
+}
+.btn-locked:hover, a.btn-locked:hover {
+  background: #e4e8ee !important; color: var(--field-ink) !important;
+  border-color: var(--field-ink-2) !important;
+}
+.btn-quiet, a.btn-quiet { color: var(--field-ink-2) !important; border-color: var(--field-line) !important; }
+.icon-btn { min-width: 48px; min-height: 48px; }
+/* The clear/reset action spans its card so its long label wraps onto
+   two centred lines at 360-390px instead of running off-screen. */
+[data-job-reset] { width: 100%; }
+
+/* Search palette: centred with left/right + auto margins, never a
+   centring transform. The legacy rule centres with a translateX(-50%)
+   transform, but motion.css gives the palette a modal-enter animation
+   (fill both, ending at transform: none) which overrides it — the
+   palette then starts at left: 50% and its right half clips off a
+   phone (x=195, right edge 569 at 390px). Same failure the job
+   next-bar rule below already guards against. */
+.command-palette {
+  left: 12px; right: 12px; margin-inline: auto;
+  width: min(680px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  transform: none;
+}
+.command-input input { min-width: 0; }
+.command-result { box-sizing: border-box; max-width: 100%; }
+
+/* ------------------------------------------------------------------ Inputs */
+input[type="text"], input[type="date"], input[type="search"], input[type="number"],
+select, textarea, .input, .select, .textarea {
+  min-height: 52px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 2px solid var(--field-line-strong) !important;
+  border-radius: var(--field-radius-sm) !important;
+  background: var(--field-surface) !important;
+  color: var(--field-ink) !important;
+  font-family: var(--field-font) !important;
+  font-size: 16px !important; /* 16px stops iOS focus zoom */
+}
+input:disabled, select:disabled, textarea:disabled {
+  background: var(--field-surface-2) !important;
+  color: var(--field-ink-2) !important;
+  border-color: var(--field-line) !important;
+}
+input[type="checkbox"] {
+  width: 28px; height: 28px; flex: none;
+  accent-color: var(--field-primary);
+  margin: 0;
+}
+label { cursor: pointer; }
+
+/* ------------------------------------------------------------------ Chips */
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 28px; padding: 3px 10px; white-space: nowrap;
+  border-radius: 999px;
+  background: var(--field-surface-2);
+  border: 1px solid var(--field-line);
+  color: var(--field-ink);
+  font-size: var(--field-text-meta); font-weight: 650;
+}
+.chip-done { background: var(--field-success-soft); border-color: var(--field-success); color: var(--field-success); }
+.chip-current { background: var(--field-primary-soft); border-color: var(--field-primary); color: var(--field-primary-dark); }
+.chip-locked {
+  background: #e4e8ee; border-color: var(--field-line-strong);
+  color: var(--field-ink); font-weight: 750;
+}
+.lock-icon { flex: none; vertical-align: -3px; }
+
+/* ------------------------------------------------------------------ Bottom nav
+   Opaque, always. Text behind the bar must never bleed through labels. */
+.bottom-nav {
+  background: var(--field-surface) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-top: 1px solid var(--field-line) !important;
+  box-shadow: 0 -4px 20px rgba(20, 32, 46, 0.10) !important;
+}
+@media (max-width: 1023px) {
+  .bottom-nav {
+    padding: 4px max(8px, env(safe-area-inset-left))
+      calc(4px + env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-right)) !important;
+  }
+  .bottom-nav a, .bottom-nav button {
+    min-height: 52px !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    color: var(--field-ink-2) !important;
+    border-radius: var(--field-radius-sm) !important;
+  }
+  .bottom-nav a.active, .bottom-nav button.active {
+    color: var(--field-primary-dark) !important;
+    background: var(--field-primary-soft) !important;
+  }
+  .content { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+}
+/* App header: fixed phone height so sticky/anchor maths is exact, and
+   header controls at AA contrast — they were the palest things in the app. */
+.topbar {
+  background: var(--field-surface) !important;
+  border-bottom: 1px solid var(--field-line) !important;
+  height: calc(var(--field-topbar-h) + env(safe-area-inset-top)) !important;
+  min-height: calc(var(--field-topbar-h) + env(safe-area-inset-top)) !important;
+  padding-top: env(safe-area-inset-top) !important;
+  box-sizing: border-box;
+}
+@media (min-width: 1024px) {
+  /* Desktop adds the 55px nav bar under the header: sticky top
+     72 + 55 + 8 = 135px, anchor offset 135 + 98 + 12 = 245px. */
+  :root {
+    --field-topbar-h: 72px;
+    --field-sticky-top: calc(135px + env(safe-area-inset-top));
+    --field-anchor-offset: calc(245px + env(safe-area-inset-top));
+  }
+  .bottom-nav { top: var(--field-topbar-h) !important; }
+}
+.topbar .icon-btn, .topbar .topbar-search {
+  height: 48px; min-height: 48px;
+  background: var(--field-surface) !important;
+  border: 2px solid var(--field-line-strong) !important;
+  border-radius: var(--field-radius-sm) !important;
+  color: var(--field-ink) !important;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.topbar .icon-btn {
+  width: 48px; min-width: 48px;
+  display: inline-grid; place-items: center; flex: none;
+}
+/* Search is an icon button on phones and a single-line field on
+   desktop. It must never inherit the 48px icon-button square at
+   desktop widths: the label and Ctrl K chip wrap vertically inside
+   it and spill below the fixed-height header. */
+.topbar .topbar-search {
+  width: 48px; min-width: 48px;
+  display: inline-grid; place-items: center; flex: none;
+  overflow: hidden;
+}
+.topbar .topbar-search .grow, .topbar .topbar-search .mono { display: none; }
+@media (min-width: 1024px) {
+  .topbar .topbar-search {
+    width: auto; min-width: 0; max-width: 340px;
+    flex: 1 1 280px;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 0 12px;
+    text-align: left;
+  }
+  .topbar .topbar-search > span:first-child { flex: none; display: inline-flex; }
+  .topbar .topbar-search .grow {
+    display: block; flex: 1 1 auto; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 14px; color: var(--field-ink-2);
+  }
+  .topbar .topbar-search .mono {
+    display: inline-block; flex: none; white-space: nowrap;
+    padding: 2px 7px;
+    border: 1px solid var(--field-line-strong); border-radius: 6px;
+    background: var(--field-bg);
+    font-size: 11.5px; font-weight: 700; color: var(--field-ink-2);
+  }
+  /* Neighbouring header controls keep their size; the heading and
+     search absorb the squeeze in the centred ~900px column. */
+  .topbar-heading { min-width: 0; }
+  .topbar-heading-text { min-width: 0; }
+  .topbar-title, .topbar-crumb {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .topbar-actions { flex: none; display: flex; align-items: center; gap: 8px; }
+  .topbar .badge-neutral, .topbar .workspace-chip { flex: none; white-space: nowrap; }
+}
+.topbar .icon-btn:hover, .topbar .topbar-search:hover {
+  background: var(--field-primary-soft) !important;
+  border-color: var(--field-primary) !important; color: var(--field-primary-dark) !important;
+}
+.topbar .icon-btn svg, .topbar .topbar-search svg { width: 22px; height: 22px; stroke-width: 2.2; flex: none; }
+.topbar-title { font-size: 14px !important; font-weight: 750 !important; color: var(--field-ink) !important; }
+.topbar-crumb { font-size: 12px !important; color: var(--field-ink-2) !important; }
+.topbar #userButton { padding: 5px !important; }
+/* Circular initials inside the bordered target: an account avatar,
+   never a selected tab. */
+.topbar .avatar {
+  width: 100%; height: 100%; display: grid; place-items: center;
+  background: var(--field-ink) !important;
+  color: #ffffff !important;
+  border-radius: 50%; font-weight: 800; font-size: 12px;
+}
+.topbar .workspace-chip {
+  min-height: 48px; padding: 0 14px;
+  background: var(--field-surface) !important;
+  border: 2px solid var(--field-line-strong) !important;
+  border-radius: var(--field-radius-sm) !important;
+  color: var(--field-ink) !important; font-weight: 700; cursor: pointer;
+}
+.topbar .badge-neutral {
+  background: var(--field-success-soft) !important;
+  border: 1px solid var(--field-success) !important;
+  color: var(--field-success) !important; font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ Prototype / safety banners */
+.prototype-banner {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: var(--field-safety-bg) !important;
+  border: 2px solid var(--field-safety-line) !important;
+  border-radius: var(--field-radius);
+  padding: 16px 18px;
+  color: var(--field-safety-ink);
+  box-sizing: border-box;
+}
+.prototype-banner .banner-mark {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--field-safety-line); color: #fff;
+  font-weight: 800; font-size: 20px; line-height: 1;
+}
+.prototype-banner h2 { font-size: 17px !important; margin: 2px 0 4px; color: var(--field-safety-ink); }
+.prototype-banner p { margin: 0; font-size: var(--field-text-small); }
+/* Compact banner for Home / jobs list: unmissable, 2-3 lines, detail on tap. */
+.prototype-banner.is-compact { padding: 12px 14px; gap: 10px; align-items: flex-start; }
+.prototype-banner.is-compact .banner-mark { width: 28px; height: 28px; font-size: 16px; margin-top: 1px; }
+.prototype-banner.is-compact h2 { font-size: 15px !important; margin: 0 0 2px; }
+.prototype-banner.is-compact p { font-size: 13.5px; line-height: 1.45; }
+.banner-detail { margin-top: 4px; }
+.banner-detail > summary {
+  min-height: 40px; display: inline-flex; align-items: center;
+  cursor: pointer; font-weight: 750; font-size: 13.5px;
+  color: var(--field-safety-ink); text-decoration: underline;
+  text-underline-offset: 3px; list-style: none;
+}
+.banner-detail > summary::-webkit-details-marker { display: none; }
+.banner-detail p { margin-top: 2px; }
+.safety-card {
+  background: var(--field-safety-bg) !important;
+  border: 2px solid var(--field-safety-line) !important;
+  color: var(--field-ink);
+}
+.safety-card li { font-weight: 400; }
+.safety-card ul, .stop-box ul { margin: 8px 0; padding-left: 22px; }
+.safety-card li, .stop-box li { margin: 4px 0; }
+.safety-card h2, .safety-card h3 { color: var(--field-safety-ink); }
+.stop-box {
+  background: var(--field-stop-bg);
+  border: 2px solid var(--field-stop);
+  border-radius: var(--field-radius-sm);
+  padding: 12px 14px;
+  color: var(--field-stop-ink);
+  font-size: var(--field-text-small);
+}
+.stop-box strong { color: var(--field-stop-ink); }
+
+/* ------------------------------------------------------------------ Home */
+/* Home hero is compressed so the primary action and the top of the
+   prototype banner are visible without scrolling at 390x797. */
+.home-hero {
+  background: var(--field-ink) !important;
+  border: 0 !important;
+  color: #ffffff;
+  padding: 18px !important;
+}
+.home-hero .eyebrow { font-size: 12px !important; }
+.home-hero h1 { font-size: clamp(25px, 6.4vw, 32px) !important; margin: 6px 0 6px; }
+.home-hero .hero-sub { font-size: 15px; line-height: 1.45; margin: 0; }
+.home-hero .outcome-list { margin: 8px 0 2px; font-size: 14px; line-height: 1.4; }
+.home-hero .outcome-list li { margin: 2px 0; }
+.home-hero .chip-row { margin: 8px 0; }
+.home-hero .hero-action { margin: 10px 0 0; }
+.home-hero .hero-note { margin: 8px 0 0; color: #b9c7d8; }
+.home-hero .eyebrow { color: #bcd2ff !important; }
+.home-hero h1, .home-hero h2 { color: #ffffff !important; }
+.home-hero p { color: #d7e0ec; font-size: var(--field-text); max-width: 60ch; }
+.home-hero .btn { background: #ffffff !important; border-color: #ffffff !important; color: var(--field-primary-dark) !important; }
+.home-hero .btn:hover { background: var(--field-primary-soft) !important; color: var(--field-primary-dark) !important; }
+.home-hero .chip { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.35); color: #ffffff; }
+/* Empty progress must still read as progress: visible track + a label. */
+.progress-track {
+  height: 12px; border-radius: 999px; overflow: hidden; flex: 1; min-width: 0;
+  background: var(--field-track); border: 1px solid var(--field-line-strong);
+}
+.home-hero .progress-track { background: rgba(255,255,255,0.32); border-color: rgba(255,255,255,0.55); }
+.progress-fill { height: 100%; background: var(--field-primary); border-radius: 999px; }
+.home-hero .progress-fill { background: #7fb0ff; }
+.progress-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.progress-label { flex: none; font-size: var(--field-text-meta); font-weight: 750; color: var(--field-ink-2); white-space: nowrap; }
+.home-hero .progress-label { color: #d7e0ec; }
+.reference-section { margin-top: 8px; }
+.reference-card { padding: 16px !important; display: flex; flex-direction: column; gap: 8px; }
+.reference-card > * { margin: 0; }
+.reference-actions { display: flex; flex-direction: row; gap: 10px; margin-top: 4px; }
+.reference-actions .btn { margin: 0; }
+.reference-actions .btn-block { flex: 1; width: auto; }
+.reference-section > h2 { font-size: 18px !important; color: var(--field-ink-2); }
+
+/* Jobs list header: compact, so Job 1 and its start button arrive sooner. */
+.page-jobs { gap: 12px; }
+.page-jobs .page-header h1 { font-size: clamp(26px, 6.6vw, 34px) !important; margin: 2px 0 4px; }
+.page-jobs .page-sub { font-size: 15px !important; line-height: 1.45 !important; }
+
+/* ------------------------------------------------------------------ Pathway timeline */
+.pathway { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.pathway-item { position: relative; padding: 0 0 16px 44px; }
+.pathway-item::before {
+  content: ""; position: absolute; left: 16px; top: 40px; bottom: -2px;
+  width: 3px; background: var(--field-line); border-radius: 2px;
+}
+.pathway-item:last-child::before { display: none; }
+.pathway-item.is-done::before { background: var(--field-success); }
+.pathway-node {
+  position: absolute; left: 0; top: 2px;
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--field-surface);
+  border: 3px solid var(--field-line-strong);
+  color: var(--field-ink);
+  font-weight: 800; font-size: 16px;
+  z-index: 1;
+}
+.pathway-item.is-done .pathway-node { background: var(--field-success); border-color: var(--field-success); color: #fff; }
+.pathway-item.is-current .pathway-node { background: var(--field-primary); border-color: var(--field-primary); color: #fff; }
+.pathway-item.is-locked .pathway-node { color: var(--field-ink-2); border-color: var(--field-line); }
+.pathway-card { padding: 16px !important; }
+.pathway-card h2 { margin: 2px 0 4px; font-size: 19px !important; }
+.pathway-card .outcome-list { line-height: 1.4; }
+.pathway-card .outcome-list li { margin: 2px 0; }
+.pathway-item.is-locked .outcome-list { color: var(--field-ink-2); }
+.pathway-item.is-locked .pathway-node { border-style: dashed; border-color: var(--field-line-strong); }
+.pathway-card > p { margin: 4px 0; }
+.pathway-action { margin: 10px 0 0; }
+.locked-note { display: block; }
+.locked-note .lock-icon { color: var(--field-ink-2); }
+.pathway-item.is-current .pathway-card { border: 2px solid var(--field-primary) !important; }
+.pathway-item.is-locked .pathway-card {
+  background: var(--field-surface-2) !important; box-shadow: none !important;
+  border-style: dashed !important; border-color: var(--field-line-strong) !important;
+}
+.pathway-item.is-locked .pathway-card h2,
+.pathway-item.is-locked .pathway-card > p { color: var(--field-ink-2); }
+.outcome-list { margin: 10px 0; padding-left: 22px; font-size: var(--field-text-small); }
+.outcome-list li { margin: 4px 0; }
+
+
+/* Job-pack header compression: Job 3's longer title/subtitle pushed
+   the progress/phase card so its tab bottoms were cut flush by the
+   bottom nav at the no-scroll top (390x797). Tighten only the header
+   stack — title, intro, chips, actions, banner spacing, page gaps —
+   so the full phase card fits above the nav on all three jobs, and
+   at 360x740. Body text, touch targets (44px+ actions, 42px tabs)
+   and the amber prototype warning stay prominent. */
+.content:has(.page-job) { padding-top: 10px !important; }
+.page-job { gap: var(--field-job-gap); }
+.page-job .eyebrow { font-size: 12px !important; line-height: 1.3; }
+.page-job .page-header h1 {
+  font-size: var(--field-job-title-size) !important;
+  line-height: 1.08 !important;
+  margin: 2px 0 4px;
+}
+.page-job .page-sub { font-size: var(--field-job-sub-size) !important; line-height: 1.4 !important; }
+.page-job .chip-row { margin: 6px 0; gap: 5px; }
+.page-job .chip { min-height: 26px; padding: 2px 9px; font-size: 12.5px; }
+.page-job .job-actions { gap: 8px; }
+.page-job .job-actions .btn {
+  min-height: 44px !important; padding: 8px 14px !important; font-size: 15px !important;
+}
+.page-job .prototype-banner { padding: var(--field-job-banner-pad); gap: 10px; }
+.page-job .prototype-banner .banner-mark { width: 30px; height: 30px; font-size: 17px; }
+.page-job .prototype-banner h2 { font-size: 15.5px !important; margin: 0 0 2px; }
+.page-job .prototype-banner p { font-size: 13.5px; line-height: 1.4; }
+
+/* ------------------------------------------------------------------ Job workflow */
+/* Compact sticky progress: one status row, a thin track, one row of five
+   phase segments. Fixed 90px at phone size (see chrome maths at :root).
+   Tab labels are <=6 chars (Learn/Ready/Do/Prove/Finish) so all five fit
+   one row at 360px with no truncation; full phase names stay in the
+   headings and aria-labels. A done phase shows a tick in place of its
+   number, so label width never grows. */
+.job-sticky {
+  position: sticky; top: var(--field-sticky-top); z-index: var(--field-z-sticky);
+  background: var(--field-surface);
+  border: 1px solid var(--field-line);
+  border-radius: var(--field-radius);
+  box-shadow: var(--field-shadow);
+  padding: 6px 10px;
+  box-sizing: border-box;
+}
+.job-sticky-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: nowrap; min-height: 18px; }
+.job-sticky .phase-label { font-weight: 800; font-size: var(--field-text-small); line-height: 1.3; white-space: nowrap; }
+.job-sticky .step-count { font-size: var(--field-text-meta); line-height: 1.3; color: var(--field-ink-2); font-weight: 700; white-space: nowrap; }
+.job-sticky .progress-track { height: 8px; margin-top: 4px; }
+.phase-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+.phase-tab {
+  min-height: 42px; padding: 4px 1px 3px; border-radius: 10px;
+  border: 1px solid var(--field-line); background: var(--field-surface);
+  color: var(--field-ink-2); font-size: 11px; font-weight: 750; line-height: 1.15;
+  text-decoration: none; display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+  cursor: pointer; font-family: var(--field-font);
+}
+.phase-tab-bar { display: block; height: 4px; border-radius: 999px; background: var(--field-track); }
+.phase-tab-label { display: block; text-align: center; white-space: nowrap; letter-spacing: -0.01em; }
+.phase-tab.is-current { background: var(--field-primary-soft); border-color: var(--field-primary); color: var(--field-primary-dark); }
+.phase-tab.is-current .phase-tab-bar { background: var(--field-primary); }
+.phase-tab.is-done { background: var(--field-success-soft); border-color: var(--field-success); color: var(--field-success); }
+.phase-tab.is-done .phase-tab-bar { background: var(--field-success); }
+/* Every anchor landing clears app header + sticky progress header. */
+.phase, .step, .checkpoint, #safety-gate { scroll-margin-top: var(--field-anchor-offset); }
+/* Focus/anchor scrolling must also clear the sticky next-action bar and
+   bottom nav at the foot of the viewport, not just the header. */
+.phase, .step, .checkpoint, figure.diagram, #safety-gate {
+  scroll-margin-bottom: calc(var(--field-nextbar-h) + var(--field-bottomnav-h) + 28px + env(safe-area-inset-bottom));
+}
+/* End-of-page room so the last element can always scroll fully clear
+   of the sticky next-action bar (52) + bottom nav (61) + gap. */
+.page-job { padding-bottom: calc(var(--field-nextbar-h) + var(--field-bottomnav-h) + 40px); }
+.phase > .phase-head { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 4px; }
+.phase-num {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  display: inline-grid; place-items: center; align-self: center;
+  background: var(--field-ink); color: #fff; font-weight: 800; font-size: 15px;
+}
+.phase-intro { color: var(--field-ink-2); font-size: var(--field-text-small); margin: 0 0 4px 40px; }
+
+.step {
+  border: 1px solid var(--field-line);
+  border-radius: var(--field-radius);
+  background: var(--field-surface);
+  padding: 16px;
+  margin: 12px 0;
+  box-sizing: border-box;
+}
+.step.is-current { border: 2px solid var(--field-primary); box-shadow: var(--field-shadow); }
+.step.is-done { background: var(--field-success-soft); border-color: var(--field-success); }
+.step.is-locked { background: var(--field-surface-2); box-shadow: none; }
+/* Checkbox lives in the header row with the title; body text is full width. */
+.step-head { display: flex; gap: 12px; align-items: center; }
+.step-check { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: -4px 0 -4px -6px; flex: none; }
+.step-title { font-size: 17px; font-weight: 750; line-height: 1.35; display: block; min-width: 0; }
+.step-body { margin-top: 6px; }
+.step-check input[type="checkbox"] { width: 32px; height: 32px; }
+.step.is-locked .step-title { color: var(--field-ink-2); }
+.step-action { display: block; margin-top: 6px; font-size: var(--field-text); }
+.step-expected {
+  display: block; margin-top: 10px; padding: 10px 12px;
+  background: var(--field-primary-soft); border-radius: var(--field-radius-sm);
+  font-size: var(--field-text-small);
+}
+.step.is-done .step-expected { background: rgba(255,255,255,0.65); }
+.step .stop-box { margin-top: 10px; }
+.step-lock-note { display: block; margin-top: 8px; font-size: var(--field-text-small); color: var(--field-ink-2); font-weight: 650; }
+details.why, details.guide, details.appendix {
+  margin-top: 12px;
+  border: 1px solid var(--field-line);
+  border-radius: var(--field-radius-sm);
+  background: var(--field-surface);
+}
+details.why > summary, details.guide > summary, details.appendix > summary {
+  min-height: 48px; display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px; cursor: pointer; font-weight: 700; font-size: var(--field-text-small);
+  list-style: none;
+}
+details.why > summary::-webkit-details-marker,
+details.guide > summary::-webkit-details-marker,
+details.appendix > summary::-webkit-details-marker { display: none; }
+details.why > summary::after, details.guide > summary::after, details.appendix > summary::after {
+  content: "+"; margin-left: auto; font-size: 20px; font-weight: 700; color: var(--field-primary-dark);
+}
+details[open].why > summary::after, details[open].guide > summary::after, details[open].appendix > summary::after { content: "−"; }
+.details-body { padding: 0 14px 14px; font-size: var(--field-text-small); }
+.details-body ul { padding-left: 22px; margin: 8px 0; }
+.details-body li { margin: 6px 0; }
+
+.checkpoint {
+  margin-top: 14px; padding: 16px;
+  border: 2px solid var(--field-primary);
+  border-radius: var(--field-radius);
+  background: #f4f8ff;
+}
+.checkpoint h3 { margin: 0 0 8px; }
+.checkpoint .expected {
+  padding: 10px 12px; border-radius: var(--field-radius-sm);
+  background: var(--field-surface); border: 1px solid var(--field-line);
+  font-size: var(--field-text-small);
+}
+.branch-list { padding-left: 22px; font-size: var(--field-text-small); }
+.branch-list li { margin: 8px 0; }
+.branch-stop { color: var(--field-stop-ink); font-weight: 750; }
+.reading-field { margin-top: 12px; }
+.reading-field label { display: block; font-weight: 700; font-size: var(--field-text-small); margin-bottom: 6px; }
+
+.kit-list { list-style: none; margin: 10px 0; padding: 0; }
+.kit-list li { padding: 10px 0; border-top: 1px solid var(--field-line); font-size: var(--field-text-small); }
+.kit-list li:first-child { border-top: 0; }
+.gate-confirm {
+  display: flex; gap: 12px; align-items: center;
+  margin-top: 16px; padding: 14px 16px; border-left-width: 6px;
+  background: var(--field-surface);
+  border: 2px solid var(--field-safety-line);
+  border-radius: var(--field-radius-sm);
+  font-size: var(--field-text);
+}
+.gate-confirm input[type="checkbox"] { width: 32px; height: 32px; margin-top: 2px; }
+.gate-copy { display: block; min-width: 0; }
+.gate-copy strong { display: block; font-size: 16px; line-height: 1.4; color: var(--field-ink); }
+.gate-copy > span { display: block; margin-top: 3px; font-size: var(--field-text-small); font-weight: 400; line-height: 1.5; color: var(--field-ink-2); }
+.gate-confirm:focus-within { outline: 3px solid var(--field-focus); outline-offset: 2px; }
+.gate-confirm.is-confirmed { border-color: var(--field-success); background: var(--field-success-soft); }
+.gate-confirm.is-confirmed .gate-copy strong { color: var(--field-success); }
+.check-row input[type="checkbox"] { width: 32px; height: 32px; margin-top: 1px; }
+.check-row { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--field-line); }
+.check-row:first-of-type { border-top: 0; }
+.check-row .check-label { font-weight: 700; display: block; padding-top: 2px; }
+.check-row .check-why { display: block; margin-top: 4px; font-size: var(--field-text-small); color: var(--field-ink-2); }
+.field-block { margin: 14px 0; }
+.field-block label { display: block; font-weight: 700; font-size: var(--field-text-small); margin-bottom: 6px; }
+.signoff-state {
+  padding: 14px 16px; border-radius: var(--field-radius-sm);
+  border: 1px solid var(--field-line); background: var(--field-surface-2);
+  font-size: var(--field-text-small);
+}
+.signoff-state.is-pass { background: var(--field-success-soft); border-color: var(--field-success); }
+
+figure.diagram { margin: 16px 0; }
+figure.diagram svg {
+  width: 100%; max-width: 640px; height: auto; display: block;
+  background: var(--field-surface);
+  border: 1px solid var(--field-line);
+  border-radius: var(--field-radius-sm);
+  color: var(--field-ink);
+}
+figure.diagram figcaption { margin-top: 8px; font-size: var(--field-text-small); color: var(--field-ink-2); }
+
+/* Fixed, not sticky: as the last flex item of a long page, a sticky
+   bottom bar can render as a thin sliver at page top (its sticky offset
+   is constrained by the flex container) instead of the full button.
+   Fixed positioning keeps the pill fully formed above the bottom nav
+   once revealed (see reveal rule below); .page-job bottom padding +
+   scroll-margin-bottom keep every control scrollable clear of it. */
+.job-nextbar {
+  /* Centred with auto margins, never a centring transform: the legacy
+     .page > * view-enter animation (fill both, ending at
+     transform: none) overrides translateX(-50%) and pushed the
+     pill off the right edge. Left/right + auto margins centre it
+     regardless, and animation: none stops the entrance transform
+     shifting it while it settles. The only transform here is the
+     small translateY reveal slide, which cannot affect centring. */
+  position: fixed; left: 16px; right: 16px; margin-inline: auto;
+  width: min(640px, calc(100vw - 32px));
+  bottom: calc(var(--field-bottomnav-h) + 6px + env(safe-area-inset-bottom));
+  /* Above sticky progress card + page content, below bottom nav/modal
+     layers — see --field-z-* tokens at :root. */
+  z-index: var(--field-z-nextbar);
+  /* Hidden until the learner scrolls past the progress/phase card:
+     at the no-scroll page top the card sits low in the first viewport
+     and this fixed pill would cover the phase tabs. The view toggles
+     .is-visible from a sentinel after the card (nextBarShouldShow in
+     jobs.ts). Fixed positioning means show/hide never shifts layout;
+     visibility:hidden (plus inert in the view) keeps keyboard focus
+     off the hidden pill. The delayed visibility transition lets the
+     fade-out finish before it leaves the tab order visually. */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
+}
+.job-nextbar.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition: opacity 180ms ease, transform 180ms ease, visibility 0s;
+}
+/* Zero-net-height marker immediately after the progress card; the view
+   observes it to decide when the pill may appear. */
+.job-nextbar-sentinel { height: 1px; margin-bottom: -1px; }
+.page > .job-nextbar { animation: none; }
+@media (min-width: 1024px) { .job-nextbar { bottom: 16px; } }
+/* The bar label can never overflow: short text, ellipsis as backstop,
+   full wording in aria-label/title. */
+.job-nextbar .btn {
+  width: 100%; max-width: 100%; min-height: var(--field-nextbar-h) !important;
+  /* 15px + 12px padding: the longest labels ('Understand first —
+     theory check', 'Locked — finish Job 1 first') fit one line
+     inside the 328px pill at a 360px viewport, no truncation. */
+  padding: 10px 12px !important; font-size: 15px !important; overflow: hidden;
+  box-shadow: 0 8px 24px rgba(11, 79, 214, 0.35) !important;
+}
+.nextbar-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.job-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.job-actions .btn { flex: 1 1 160px; }
+
+/* ------------------------------------------------------------------ Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Pill appears/disappears instantly: no fade, slide or visibility lag. */
+  .job-nextbar, .job-nextbar.is-visible { transition: none; transform: none; }
+}
+
+/* ------------------------------------------------------------------ Print
+   The printed job card is what a learner takes to the rig: it must carry
+   the sizing/matching guides expanded, not collapsed summaries. The view
+   opens every details element before printing; this layer hides chrome. */
+@media print {
+  .bottom-nav, .topbar, .job-sticky, .job-nextbar, [data-job-print],
+  [data-job-reset], .phase-tabs { display: none !important; }
+  .content { padding: 0 !important; max-width: none; }
+  body { background: #ffffff !important; font-size: 12pt; }
+  .card, .step, .checkpoint, details.guide, details.appendix, details.why {
+    box-shadow: none !important; break-inside: avoid;
+  }
+  details > .details-body { display: block !important; }
+  .clamp-2, .clamp-3 { -webkit-line-clamp: none; }
+  .banner-detail p { display: block !important; }
+  .step.is-locked, .step.is-done { background: #ffffff; }
+  a { color: #000; text-decoration: none; }
+}

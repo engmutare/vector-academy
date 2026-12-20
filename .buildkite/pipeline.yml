@@ -1,0 +1,54 @@
+# VECTOR auto-deploy via Buildkite (external CI).
+# Why: amigroup-zw GitHub Actions is blocked by org billing, CircleCI refused
+# the owner's Gmail (work-account requirement), and Vercel Hobby blocks
+# private-repo commits not authored by the team owner. Buildkite hosted agents
+# run the deploy under the owner's project-scoped Vercel token, so any
+# collaborator push (e.g. Takue0205) deploys with no Vercel seat, no GitHub
+# Actions minutes, and no card (Free plan: up to 5 users, 2,000 Linux
+# vCPU-min/month on Small = ~1,000 job-minutes at 2 vCPU).
+#
+# Required Buildkite cluster secret (Agents -> Default cluster -> Secrets):
+#   VERCEL_TOKEN  (project-only token for vector-academy, with expiry)
+# Branch routing: main -> production; any other branch -> preview;
+# redesign/job-first-v1 also updates the public pilot alias.
+
+agents:
+  queue: "linux-small"
+
+env:
+  VERCEL_ORG_ID: "team_YrPFiHcnWScTpqa5WIequsGz"
+  VERCEL_PROJECT_ID: "prj_Sxs2dJBzBhYLVZ8729bQp1StM9Rs"
+
+steps:
+  - label: ":rocket: Deploy to Vercel"
+    key: "deploy"
+    concurrency: 1
+    concurrency_group: "vector-academy-vercel-deploy"
+    secrets:
+      - VERCEL_TOKEN
+    command: |
+      set -euo pipefail
+      if [ -z "$${VERCEL_TOKEN:-}" ]; then
+        echo "VERCEL_TOKEN secret is not set in the Buildkite cluster."
+        exit 1
+      fi
+      BRANCH="$$BUILDKITE_BRANCH"
+      SHA="$$BUILDKITE_COMMIT"
+      echo "Deploying branch=$$BRANCH sha=$$SHA"
+      node --version
+      npm install --global vercel@latest
+      if [ "$$BRANCH" = "main" ]; then
+        vercel pull --yes --environment=production --token="$$VERCEL_TOKEN"
+        vercel build --prod --token="$$VERCEL_TOKEN"
+        url="$$(vercel deploy --prebuilt --prod --token="$$VERCEL_TOKEN" --meta githubCommitRef=main --meta githubCommitSha="$$SHA" --meta deploySource=buildkite)"
+        echo "Production deployment: $$url"
+      else
+        vercel pull --yes --environment=preview --git-branch="$$BRANCH" --token="$$VERCEL_TOKEN"
+        vercel build --token="$$VERCEL_TOKEN"
+        url="$$(vercel deploy --prebuilt --token="$$VERCEL_TOKEN" --meta githubCommitRef="$$BRANCH" --meta githubCommitSha="$$SHA" --meta deploySource=buildkite)"
+        echo "Preview deployment for $$BRANCH: $$url"
+        if [ "$$BRANCH" = "redesign/job-first-v1" ]; then
+          vercel alias set "$$url" vector-academy-git-redesign-job-first-v1-ami-group.vercel.app --token="$$VERCEL_TOKEN"
+          echo "Pilot link updated: https://vector-academy-git-redesign-job-first-v1-ami-group.vercel.app"
+        fi
+      fi

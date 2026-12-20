@@ -1,0 +1,1376 @@
+{
+  "id": "job-02-dc-lighting",
+  "version": "0.4.0",
+  "sequence": 2,
+  "stage": "Power a home with DC",
+  "title": "Wire DC lights from a 12 V battery",
+  "subtitle": "Wire L1 and L2 in parallel on a practice board. Prove the circuit unpowered. Hand over the demo.",
+  "pathway": "Solar Installer and Fault-Finder",
+  "estimatedMinutes": 150,
+  "difficulty": "beginner",
+  "prerequisites": [
+    "job-01-multimeter-battery-checks"
+  ],
+  "customerSituation": "Mrs Ncube is our fictional training customer. Her lights go dim early in the evening. Job 1 checked her battery, B-01. Now she wants light in two places. L1 is for the main room. L2 is for the doorway. You will mirror her system on a practice board. You will not wire her home in this job.",
+  "finishedResult": "L1 and L2 sit in parallel on the practice board. S1 switches the positive lead. F1 sits close to the B-01 end. Unpowered tests pass before B-01 is connected. Both lamps light evenly. Battery and L2 voltages are recorded. Mrs Ncube gets a clear demo. She also gets honest limits. Nothing connects to household AC wiring.",
+  "story": {
+    "continuity": "Job 1 checked B-01. Job 2 wires L1 and L2 on a practice board. The board mirrors Mrs Ncube's system. It uses S1 and F1. Panel P-01 and controller C-01 stay out of this job. Job 3 charges B-01 on rig R-01.",
+    "customerGoal": "Mrs Ncube wants steady light in the main room and doorway. She wants one switch she can reach easily. She wants to know what to do if lights fail.",
+    "handoverGoal": "Show L1 and L2 working from S1. Point out F1 and its spare. Explain agreed hours of use. State plainly what this demo cannot prove."
+  },
+  "timePlan": [
+    {
+      "phase": "Understand first",
+      "minutes": 35,
+      "note": "Theory before touch. Work all seven sections. Pass the ready gate aloud."
+    },
+    {
+      "phase": "Before you start",
+      "minutes": 20,
+      "note": "Meet Mrs Ncube. Plan L1, L2 and S1. Read labels. Do sizing sums."
+    },
+    {
+      "phase": "Do the job",
+      "minutes": 55,
+      "note": "Cut, strip and wire the board. Fit F1 holder and S1. Protect cable."
+    },
+    {
+      "phase": "Prove it",
+      "minutes": 25,
+      "note": "Inspect. Test unpowered. Connect B-01 last. Measure voltages under load."
+    },
+    {
+      "phase": "Hand over",
+      "minutes": 15,
+      "note": "Label everything. Complete record. Demo S1 and F1. State limits."
+    }
+  ],
+  "customerScripts": {
+    "start": [
+      "Mrs Ncube, Job 1 checked B-01. Today I wire L1 and L2 on a practice board.",
+      "The board mirrors your system. I will not wire your home today.",
+      "S1 will control both lamps. F1 will protect the cable."
+    ],
+    "faultFound": [
+      "I found a fault in the test. I will not connect B-01 yet.",
+      "The test shows where to look. I cannot yet prove the full cause.",
+      "I will fix it unpowered. Then I will repeat the test."
+    ],
+    "handover": [
+      "S1 turns L1 and L2 on and off. F1 is here, close to B-01.",
+      "Use only a spare fuse with the same rating. Keep to the agreed hours.",
+      "This demo cannot prove B-01 will last all evening. Job 3 checks charging on R-01."
+    ],
+    "escalate": [
+      "I cannot prove this is safe, so I must stop here.",
+      "I will not bypass F1. I will not connect these lights to AC wiring.",
+      "I will leave the fuse out. My supervisor must check the next step."
+    ]
+  },
+  "outcomeSummary": [
+    "L1 and L2 wired in parallel, with S1 in the positive lead",
+    "F1 close to B-01, chosen for the smallest conductor",
+    "Short and continuity tests passed before B-01 was connected",
+    "Voltages recorded under load, labels fitted, demo handed over"
+  ],
+  "guideRequirements": {
+    "sizing": true,
+    "matching": false
+  },
+  "canDoAfter": [
+    "Plan L1, L2 and S1 positions. Draw the route before cutting cable.",
+    "Read lamp labels. Turn watts or amps into load current.",
+    "Choose cable, F1 and S1 from stated ratings. Explain each choice.",
+    "Wire lamps in parallel with correct polarity. Make sound terminals.",
+    "Support and protect cable along the whole route.",
+    "Test the circuit unpowered. Connect B-01 last.",
+    "Measure voltage at B-01 and at L2 under load. Explain voltage drop.",
+    "Label the board. Hand over use, limits and fault steps."
+  ],
+  "tools": [
+    {
+      "alternatives": [
+        "No substitute for the measurements in this job — borrow one and check its leads and fuse first, as in job 1"
+      ],
+      "name": "Multimeter with DC voltage, continuity and resistance ranges",
+      "purpose": "Check battery polarity and voltage, test the unpowered circuit for shorts and continuity, and compare voltage at the battery with voltage at the furthest lamp",
+      "ifMissing": "Stop. Borrow a checked meter. Do not guess polarity or test results."
+    },
+    {
+      "alternatives": [
+        "A combined cutter-stripper tool if it matches the cable size",
+        "Ask your supervisor to check your first few stripped ends if you are unsure"
+      ],
+      "name": "Wire cutter and stripper sized for the cable being used",
+      "purpose": "Cut cable cleanly and strip insulation without nicking or cutting strands",
+      "ifMissing": "Stop. Borrow the correct size. Do not strip with a knife."
+    },
+    {
+      "alternatives": [
+        "A small screwdriver set so you can match the screw instead of forcing one size to fit all"
+      ],
+      "name": "Screwdrivers that fit the terminal and fixing screws properly",
+      "purpose": "Tighten terminal screws and fix clips, switch and lamp holders without chewing up the screw heads",
+      "ifMissing": "Stop. Get drivers that fit. Forcing screws damages terminals."
+    },
+    {
+      "alternatives": [
+        "Use rated screw-terminal connectors instead, if your supervisor agrees they suit the cable and current",
+        "Do not squash crimps with ordinary pliers and call it a crimp"
+      ],
+      "name": "Crimp tool matched to the crimp terminals being used",
+      "purpose": "Make sound crimped connections where crimp terminals or ferrules are used",
+      "ifMissing": "Use rated screw terminals if supervisor agrees. Never squash crimps with pliers."
+    },
+    {
+      "alternatives": [
+        "Mark the route with string first, then measure the string"
+      ],
+      "name": "Tape measure or a length of string for measuring the route",
+      "purpose": "Measure the real cable route, including rises, corners and a little spare at each end, before cutting",
+      "ifMissing": "Use string to measure the route. Do not guess cable length."
+    },
+    {
+      "alternatives": [
+        "Masking tape flags with writing on them, replaced with durable labels for the finished job"
+      ],
+      "name": "Marker pen, labels and notebook",
+      "purpose": "Label cable ends, the fuse and the switch, and write down the load estimate and test readings",
+      "ifMissing": "Use tape flags today. Fit durable labels before handover."
+    },
+    {
+      "alternatives": [
+        "Work in daylight and move the practice board to the light"
+      ],
+      "name": "Torch or headlamp",
+      "purpose": "See into corners, read small labels and check terminals in poor light",
+      "ifMissing": "Work in daylight. Move the board to good light."
+    },
+    {
+      "alternatives": [
+        "Long-nose pliers for small terminals"
+      ],
+      "name": "Pliers",
+      "purpose": "Hold small parts steady and help route cable neatly",
+      "ifMissing": "Hold parts by hand only if safe. Borrow pliers for small terminals."
+    },
+    {
+      "alternatives": [
+        "Screw-in clips or saddles that need only a screwdriver",
+        "On a practice board, pre-drilled holes and clips"
+      ],
+      "name": "Drill or hand tools for fixings, only if the supervisor approves the fixing method",
+      "purpose": "Fix cable clips, trunking, the switch and lamp holders to the board or wall",
+      "ifMissing": "Use pre-drilled board holes and clips. Do not drill without approval."
+    }
+  ],
+  "materials": [
+    {
+      "alternatives": [
+        "A complete lamp kit whose manual states the voltage, power and wiring method",
+        "Fewer lamps, if that is what the labels and cable can safely support"
+      ],
+      "name": "12 V DC lamps with a clear voltage and watt or amp label",
+      "notes": "LED lamps usually care about polarity: positive and negative must go to the terminals marked on the lamp. Keep the packaging or manual with the job record.",
+      "specification": "Each lamp label must state a DC voltage that matches the battery system (nominal 12 V) and its power in watts or its current in amps. Do not use a lamp with no label or a label you cannot read.",
+      "ifMissing": "Stop. Use only labelled lamps with a proven voltage range."
+    },
+    {
+      "alternatives": [
+        "The cable supplied in a lighting kit, used exactly as its manual directs",
+        "A larger-rated cable chosen with your supervisor, which also reduces voltage drop on longer runs"
+      ],
+      "name": "Two-core (twin) cable, or separate positive and negative cable, with a known current rating",
+      "notes": "Colour alone proves nothing. Red is commonly used for positive and black for negative, but you must still check markings and test polarity yourself.",
+      "specification": "The cable's label, packaging or manual must give a current rating above your estimated load current, and the cable must be long enough for the whole route without joins in awkward places. If nobody can state the rating, do not guess for a real installation.",
+      "ifMissing": "Stop. Unknown cable rating means no build."
+    },
+    {
+      "alternatives": [
+        "The fuse and holder specified in the kit or battery manual",
+        "No alternative to a fuse — never a piece of wire, foil or a nail"
+      ],
+      "name": "Fuse and enclosed fuse holder",
+      "notes": "Keep a spare fuse of the same rating with the installation and tell the customer where it is. A spare of a higher rating is not a spare; it is a hazard.",
+      "specification": "The fuse rating is chosen in step 5: above the normal load current, at or below the cable's safe current rating, and in line with any lamp, kit or battery manual. The holder must suit the fuse type and the cable, and must close fully so no live metal is exposed.",
+      "ifMissing": "Stop. No fuse means no connection. Never use wire or foil."
+    },
+    {
+      "alternatives": [
+        "The switch supplied in a 12 V DC lighting kit",
+        "One switch per lamp or area, if the plan calls for it and each switch is correctly rated"
+      ],
+      "name": "Switch rated for DC at or above the system voltage and load current",
+      "notes": "The switch goes in the positive lead, so switching off disconnects the lamps from the battery positive.",
+      "specification": "Read the switch label or packaging. It must be suitable for DC use at this voltage and current. A switch marked only for AC is not automatically suitable for DC — ask your supervisor or choose a switch with a clear DC rating.",
+      "ifMissing": "Stop. An AC-only switch rating does not prove DC use."
+    },
+    {
+      "alternatives": [
+        "Ferrules on stranded cable ends where screw terminals are used, crimped with the correct tool",
+        "Lamp holders or lamps with built-in terminals, used as their manual directs"
+      ],
+      "name": "Terminals and connectors: screw terminal blocks, crimp terminals or lever connectors",
+      "notes": "A joint twisted together and wrapped in tape is not finished work. It loosens, heats up and cannot be inspected. Tape is for labelling and temporary protection during work, not for making joints.",
+      "specification": "Each connector must be rated for at least the load current and must suit the cable type and size. Terminals must grip the conductor firmly with no bare copper showing outside the connector and no stray strands.",
+      "ifMissing": "Stop. Twisted and taped joints are not finished work."
+    },
+    {
+      "alternatives": [
+        "Ring terminals bolted to the battery terminals, if that is how the battery is made to be connected",
+        "The connection hardware supplied with the battery or kit"
+      ],
+      "name": "Battery connection lugs or clamps that fit the battery terminals",
+      "notes": "Loose battery connections cause dim lights, flicker and heat. Check what the battery manual says about terminal care and tightening.",
+      "specification": "Lugs or clamps must fit the actual battery posts or bolts, grip firmly, and be covered or positioned so they cannot easily touch each other or loose metal.",
+      "ifMissing": "Stop. Loose battery clamps cause heat and dim lights."
+    },
+    {
+      "alternatives": [
+        "Surface trunking along walls where it gives better protection and a neater finish",
+        "On a practice board, clips spaced so the cable cannot sag or be pulled"
+      ],
+      "name": "Cable clips, saddles, trunking or conduit, and grommets where cable passes through holes",
+      "notes": "Do not staple through cable, and do not use a fixing so tight that it deforms the cable. Support the cable; do not hang lamps or switches from it.",
+      "specification": "Fixings must hold the cable without crushing or cutting its insulation, and must suit the surface they are fixed to. Use grommets or trunking wherever cable passes a sharp edge, such as cut metal or a drilled hole.",
+      "ifMissing": "Use trunking or reroute. Never leave cable on sharp edges."
+    },
+    {
+      "alternatives": [
+        "Written tape flags for the practice board, replaced with durable labels on a real job"
+      ],
+      "name": "Durable labels",
+      "notes": "Labels are part of the job, not decoration. The next person to fault-find this circuit may be you, months later.",
+      "specification": "Labels for positive and negative at the battery end, the fuse rating, what the switch controls, and the date of the work.",
+      "ifMissing": "Use tape flags on the board. Replace them before handover."
+    }
+  ],
+  "kitCheck": {
+    "checkOut": [
+      "B-01 checked in Job 1, terminals sound, polarity known.",
+      "L1, L2, S1 and F1 labels read and recorded.",
+      "Cable, holder, terminals and labels match the sizing sums.",
+      "Multimeter leads and fuse checked. Practice board clear and dry.",
+      "Record sheet, sketch and spare F1 ready."
+    ],
+    "checkIn": [
+      "B-01 disconnected. F1 removed or left as supervisor directs.",
+      "L1, L2, S1, holder and cable inspected for damage.",
+      "Tools counted. Offcuts and loose metal cleared from B-01.",
+      "Record sheet complete, signed and filed with the sketch.",
+      "Faults found written down for the next learner."
+    ]
+  },
+  "safety": {
+    "gate": [
+      "Do the whole job on a practice board first. Wire a real circuit in a home only with a supervisor present who checks the unpowered tests before the battery is connected.",
+      "This job is DC only, from the 12 V battery to the DC lamps. Do not connect any part of it to household AC wiring, sockets, AC light fittings or a generator. If you find AC wiring where you planned to work, stop and ask your supervisor.",
+      "The battery stays disconnected while you wire. Connect it last, after the unpowered tests in step 14 have passed.",
+      "Check the battery before you start, as in job 1: no cracks, swelling, leaks, damaged terminals or loose connections, and the voltage and polarity are as expected for that battery. If anything looks wrong, do not use it for this job.",
+      "Every lamp, cable, fuse and switch must have a label or manual you have actually read. If a rating is unknown, that part does not go into a real installation.",
+      "Work dry, with dry hands, in good light, with the work area clear. Keep loose metal, tools and offcuts away from the battery terminals so nothing can short across them.",
+      "Take off rings, metal watch straps and dangling jewellery before working near battery terminals, and keep the battery area free of anything that could fall across the terminals."
+    ],
+    "ppe": [
+      "Safety glasses when cutting or stripping cable, drilling, or working above eye level",
+      "Work gloves for handling rough surfaces and sharp edges — take them off if they make small terminal work clumsy, and never let gloves replace switching off and disconnecting",
+      "Closed shoes, especially when working around a battery that could be knocked or dropped"
+    ],
+    "stopRules": [
+      "STOP if a cable, switch, terminal or lamp holder gets hot, smells of burning, smokes, sparks or discolours. Switch off, disconnect the battery if you can do so safely, and do not reconnect until your supervisor has found the cause.",
+      "STOP if the fuse blows. Find and fix the fault first. Never fit a bigger fuse to stop it blowing, and never bypass the fuse with wire or foil.",
+      "STOP if you find damaged insulation, bare copper touching metalwork, a cracked lamp or switch, or water where the cable or fittings will run.",
+      "STOP if any label disagrees with the plan — for example a lamp that is not 12 V DC, or a switch or cable with no rating you can verify.",
+      "STOP if the customer asks you to connect the DC lights to household AC wiring, or to add more lamps than the cable and fuse were chosen for. Explain the boundary and refer the extra work to your supervisor.",
+      "STOP if you are unsure which lead is positive. Prove polarity with the meter; never guess from colour alone and never 'try it and see' with the battery connected."
+    ]
+  },
+  "decisionGuide": {
+    "title": "Cable, fuse and switch: go or no-go",
+    "intro": "Decide from labels and sums, not looks. Every row must pass. One no-go stops the build. Change parts or load with your supervisor.",
+    "rows": [
+      {
+        "condition": "Lamp voltage range suits B-01, including charging voltage",
+        "decision": "GO only if the stated range covers it",
+        "evidence": "Lamp label or manual copied to record sheet"
+      },
+      {
+        "condition": "Load current worked out from labels",
+        "decision": "GO only with working shown",
+        "evidence": "Watts or amps for L1 and L2, total current"
+      },
+      {
+        "condition": "Voltage drop at or below the 3% target",
+        "decision": "GO; if over target, use larger cable or shorter route",
+        "evidence": "Round trip length, resistance and drop sum"
+      },
+      {
+        "condition": "Cable maker rating exceeds F1 rating",
+        "decision": "GO; unknown rating is NO-GO",
+        "evidence": "Cable label or manual rating recorded"
+      },
+      {
+        "condition": "F1 at least 25% above load, at or below smallest conductor",
+        "decision": "GO only if both limits hold",
+        "evidence": "Headroom sum and smallest conductor rating"
+      },
+      {
+        "condition": "F1, holder and S1 state DC ratings; F1 interrupt rating suits B-01",
+        "decision": "GO only if supervisor confirms from maker data",
+        "evidence": "DC voltage rating and interrupt rating recorded"
+      },
+      {
+        "condition": "Any rating unknown or limits conflict",
+        "decision": "NO-GO. Never solve it with a bigger fuse",
+        "evidence": "Stop note and supervisor decision"
+      }
+    ],
+    "workedExample": [
+      "Example only. Three lamps labelled 5 W at 12 V give 15 W total.",
+      "Load current = 15 W / 12 V = 1.25 A.",
+      "Route is 6 m one way. Round trip length = 6 m x 2 = 12 m.",
+      "1.5 mm² copper resistance is about 0.0121 ohm/m in this guide.",
+      "Cable resistance = 12 m x 0.0121 ohm/m = 0.1452 ohm, about 0.145 ohm.",
+      "Voltage drop = 1.25 A x 0.1452 ohm = 0.1815 V, about 0.18 V.",
+      "Drop as percent = 0.1815 V / 12 V x 100 = 1.5% of 12 V. This passes the 3% target.",
+      "Check 0.75 mm²: resistance is about 0.0245 ohm/m. Drop = 1.25 A x 12 m x 0.0245 ohm/m = 0.3675 V, about 0.37 V. That is 3.1% and fails the target.",
+      "Fuse headroom: 1.25 A x 1.25 = 1.5625 A, about 1.56 A. F1 must be at or above 1.56 A.",
+      "F1 must also sit at or below the smallest conductor rating. Lamp leads count. Holder and connectors count too.",
+      "Example only: a 3 A F1 passes only if every conductor, holder and connector is rated at least 3 A. Its DC voltage rating and interrupt rating must also suit B-01. A lower manual value wins if it still protects the cable."
+    ],
+    "yourTurn": {
+      "question": "L1 is labelled 6 W and L2 is labelled 6 W at 12 V. The route to L2 is 8 m one way. Test 1.5 mm² cable at 0.0121 ohm/m. Also test 0.75 mm² at 0.0245 ohm/m. Which cable passes the 3% target? What fuse headroom figure must F1 meet?",
+      "answer": "Total load = 6 W + 6 W = 12 W. Load current = 12 W / 12 V = 1.00 A. Round trip length = 8 m x 2 = 16 m. 1.5 mm² resistance = 16 m x 0.0121 ohm/m = 0.1936 ohm. Drop = 1.00 A x 0.1936 ohm = 0.1936 V, about 0.19 V. Percent = 0.1936 V / 12 V x 100 = 1.6% of 12 V, so 1.5 mm² passes. 0.75 mm² drop = 1.00 A x 16 m x 0.0245 ohm/m = 0.392 V, about 0.39 V. Percent = 0.392 V / 12 V x 100 = 3.3%, so 0.75 mm² fails the target. Fuse headroom = 1.00 A x 1.25 = 1.25 A. F1 must be at or above 1.25 A. F1 must also sit at or below the smallest conductor rating. S1 needs a stated DC rating at or above system voltage and load current."
+    }
+  },
+  "steps": [
+    {
+      "action": "Agree L1, L2 and S1 positions with Mrs Ncube.",
+      "detail": "Confirm this is practice-board work. B-01 stays disconnected. State the DC-only boundary. Agree main room, doorway and switch reach. Note agreed hours of use.",
+      "id": "s1",
+      "title": "Agree the job and its boundary",
+      "warning": "Never reuse wiring you do not understand.",
+      "expected": "Positions and boundary agreed. Sketch started.",
+      "ifNot": "Pause. Ask your supervisor to settle scope before wiring.",
+      "hazard": true,
+      "stopRule": "STOP if AC wiring is in the work area. Do not touch it."
+    },
+    {
+      "action": "Measure the cable route and draw the circuit sketch.",
+      "detail": "Route cable clear of sharp edges, heat, water and doors. Measure rises and corners. Add spare at each end. Mark L2 as furthest lamp if it is.",
+      "id": "s2",
+      "title": "Plan lamp positions, switch position and cable route",
+      "warning": "A protected longer route beats a short risky route.",
+      "expected": "Route measured. Sketch shows B-01, F1, S1, L1 and L2.",
+      "ifNot": "Remeasure with string. Do not cut cable yet.",
+      "hazard": false
+    },
+    {
+      "action": "Read and record every L1 and L2 label.",
+      "detail": "Record volts, watts or amps, polarity marks and voltage range. Range must cover B-01 charging voltage. Set aside unlabelled lamps.",
+      "id": "s3",
+      "title": "Read every label before choosing anything",
+      "warning": "Colour never proves polarity. Labels and meter decide.",
+      "expected": "Both lamp labels copied to the record sheet.",
+      "ifNot": "Stop that lamp. Use only proven labelled parts.",
+      "hazard": true,
+      "stopRule": "STOP if a lamp range cannot be proven."
+    },
+    {
+      "action": "Calculate total load current from the lamp labels.",
+      "checkpointId": "c1",
+      "detail": "Add L1 and L2 currents. Parallel currents add up. If labels give watts, divide total watts by 12 V. Also check watts times hours against B-01 limits.",
+      "id": "s4",
+      "title": "Estimate the total load current from the labels",
+      "expected": "Load current shown with working. Hours agreed.",
+      "ifNot": "Recheck labels and sums with your supervisor.",
+      "hazard": false
+    },
+    {
+      "action": "Choose cable, F1 and S1 with the decision guide.",
+      "checkpointId": "c2",
+      "detail": "Use the sizing guide in order. Check drop, maker ratings and smallest conductor. F1 needs 25% headroom. S1 needs a stated DC rating.",
+      "id": "s5",
+      "title": "Choose cable, fuse and switch from their ratings",
+      "warning": "A blowing fuse reports a fault. Do not silence it.",
+      "expected": "Every decision-guide row passes on paper.",
+      "ifNot": "NO-GO. Change parts or load. Never enlarge F1 alone.",
+      "hazard": true,
+      "stopRule": "STOP if any rating is unknown or limits conflict."
+    },
+    {
+      "action": "Cut and label each cable length for the board.",
+      "detail": "Keep B-01 aside and disconnected. Cut with small spare ends. Label both ends of each run. Keep offcuts away from B-01.",
+      "id": "s6",
+      "title": "Lay out the parts and cut cable to the measured route",
+      "warning": "Extra joins become future faults.",
+      "expected": "Lengths labelled. Positive and negative runs clear.",
+      "ifNot": "Recut from the sketch. Avoid extra joins.",
+      "hazard": false
+    },
+    {
+      "action": "Strip each cable end to suit its terminal.",
+      "detail": "Match stripper size to cable. Clamp copper, not insulation. Reject nicked strands. Cut back and strip again. Crimp ferrules with the matched tool.",
+      "id": "s7",
+      "title": "Prepare cable ends properly",
+      "expected": "Clean copper fills each terminal. No stray strands.",
+      "ifNot": "Cut the end back. Strip a fresh end.",
+      "hazard": true,
+      "stopRule": "STOP if strands keep breaking. Check tool size and cable."
+    },
+    {
+      "action": "Fit the F1 holder in the positive run near B-01.",
+      "detail": "Leave F1 out for now. Make sound holder terminals. Tug-test gently. Close the holder fully. Label it with the F1 rating.",
+      "id": "s8",
+      "title": "Wire the fuse holder in the positive lead, close to the battery",
+      "warning": "F1 at the lamp end leaves cable unprotected.",
+      "expected": "Holder sits near B-01. No bare metal shows. F1 still out.",
+      "ifNot": "Remake holder joints unpowered. Recheck position.",
+      "hazard": true,
+      "stopRule": "STOP if holder is cracked or will not close."
+    },
+    {
+      "action": "Wire S1 into the positive lead after F1.",
+      "detail": "Follow S1 terminal marks. Positive enters S1 from F1. Switched positive leaves toward L1 and L2. Negative passes by S1. Leave S1 off.",
+      "id": "s9",
+      "title": "Wire the switch in the positive lead",
+      "expected": "S1 breaks positive only. S1 sits firm and off.",
+      "ifNot": "Trace runs against sketch. Correct unpowered.",
+      "hazard": false
+    },
+    {
+      "action": "Wire L1 and L2 in parallel with correct polarity.",
+      "detail": "Each lamp connects across switched positive and negative. Match lamp terminal marks. Fix lamps so cable carries no weight. Never wire in series.",
+      "id": "s10",
+      "title": "Wire the lamps in parallel, respecting polarity",
+      "warning": "Reversed LED polarity can stop or damage lamps.",
+      "expected": "L1 and L2 each get full circuit voltage.",
+      "ifNot": "Check marks lamp by lamp. Correct unpowered.",
+      "hazard": true,
+      "stopRule": "STOP if polarity marks are unclear. Do not test live."
+    },
+    {
+      "action": "Finish and tug-test every terminal joint.",
+      "detail": "Use rated connectors only. Copper sits fully inside. No bare copper shows. No stray strands escape. Keep joints reachable for inspection.",
+      "id": "s11",
+      "title": "Make every joint a proper, inspectable terminal",
+      "warning": "A joint can light a lamp yet still overheat.",
+      "expected": "Each joint firm, covered and inspectable.",
+      "ifNot": "Remake the joint. Replace damaged ends or connectors.",
+      "hazard": false
+    },
+    {
+      "action": "Clip and protect cable along the whole route.",
+      "detail": "Support cable without crushing it. Use grommets at sharp holes. Avoid heat, water, doors and walkways. Leave small slack at terminals.",
+      "id": "s12",
+      "title": "Support and protect the cable along the whole route",
+      "warning": "Worn insulation becomes a short circuit later.",
+      "expected": "Cable neat, supported and protected throughout.",
+      "ifNot": "Reroute or add trunking. Do not leave pinch points.",
+      "hazard": false
+    },
+    {
+      "action": "Inspect the board against the sketch, end to end.",
+      "detail": "Check F1 position, S1 lead, lamp polarity and labels. Look for stray strands and pinched insulation. Confirm F1 is still out. Confirm S1 is off.",
+      "id": "s13",
+      "title": "Inspect the whole circuit against the sketch",
+      "expected": "Board matches sketch. No defects found.",
+      "ifNot": "Fix defects now, while unpowered. Inspect again.",
+      "hazard": false
+    },
+    {
+      "action": "Test the unpowered circuit before connecting B-01.",
+      "checkpointId": "c3",
+      "detail": "Never use continuity ranges on a powered circuit. B-01 stays disconnected. F1 stays out. Lamps stay disconnected for the short check. Set S1 on. Probe the LOAD side terminal of the fuse holder. Probe the negative lead too. Expect open circuit, with no beep. Note the trap: measuring between the battery-end leads proves nothing. The empty holder hides downstream shorts from that test. Then test each segment for continuity. S1 on must pass positive. S1 off must open positive. Test each lamp negative back to B-01 negative. Reconnect L1 and L2 only after every check passes.",
+      "id": "s14",
+      "title": "Test the unpowered circuit before the battery is connected",
+      "warning": "Battery-end readings with F1 out prove nothing downstream.",
+      "expected": "Short check open. Each segment matches the sketch.",
+      "ifNot": "Split circuit into sections. Find fault. Repeat full test.",
+      "hazard": true,
+      "stopRule": "STOP if short check beeps. B-01 must not be connected."
+    },
+    {
+      "action": "Connect B-01 last, prove polarity, then fit F1.",
+      "detail": "Keep S1 off and F1 out. Prove B-01 polarity from marks and meter. Connect positive and negative leads firmly. Measure voltage at the battery-side terminal of the fuse holder. Measure against the negative lead. A positive reading proves polarity at F1. Beyond the empty holder, zero proves nothing. Then fit the chosen F1. Close the holder.",
+      "id": "s15",
+      "title": "Connect the battery last, then fit the fuse",
+      "warning": "Keep metal tools away from B-01 terminals.",
+      "expected": "Polarity proven before F1 fitted. Holder closed. S1 off.",
+      "ifNot": "Remove leads. Recheck polarity and sketch. Ask supervisor.",
+      "hazard": true,
+      "stopRule": "STOP if F1 blows with S1 off. Disconnect and investigate."
+    },
+    {
+      "action": "Switch S1 on and check L1 and L2.",
+      "checkpointId": "c4",
+      "detail": "Both lamps should light evenly. Watch for flicker. Listen and smell for faults. Do not touch parts to test heat. Switch off and on again.",
+      "id": "s16",
+      "title": "Switch on and test each lamp",
+      "expected": "L1 and L2 steady and even. S1 controls both.",
+      "ifNot": "Switch off. Use checkpoint branches. Measure, do not guess.",
+      "hazard": true,
+      "stopRule": "STOP for heat, smell, smoke, sparks or repeated F1 failure."
+    },
+    {
+      "action": "Measure voltage at B-01 and L2 under load.",
+      "checkpointId": "c5",
+      "detail": "Keep L1 and L2 on. Measure at B-01 terminals first. Then measure at L2 terminals. Subtract L2 volts from B-01 volts. Record all three figures.",
+      "id": "s17",
+      "title": "Measure voltage at the battery and at the furthest lamp",
+      "expected": "Small drop recorded. Lamps look evenly bright.",
+      "ifNot": "Use fault scenario f5. Separate B-01 sag from cable drop.",
+      "hazard": true,
+      "stopRule": "STOP if readings jump when cable moves. Switch off first."
+    },
+    {
+      "action": "Fit labels and tidy the board and B-01 area.",
+      "detail": "Label positive, negative, F1 rating and S1 duty. Record date and spare F1 place. Clear tools and offcuts from B-01. Secure loose slack neatly.",
+      "id": "s18",
+      "title": "Label everything and tidy up",
+      "expected": "Labels clear. Area clean. B-01 terminals clear of metal.",
+      "ifNot": "Replace missing labels before handover.",
+      "hazard": false
+    },
+    {
+      "action": "Demo S1 and F1, then state the limits.",
+      "detail": "Show Mrs Ncube switching L1 and L2. Point out F1 and same-rating spare. Explain agreed hours. Explain flat-battery damage. State what the demo cannot prove. Job 3 checks charging on R-01.",
+      "id": "s19",
+      "title": "Hand over to the customer",
+      "warning": "Never hand over a circuit you doubt.",
+      "expected": "Mrs Ncube can use S1 and describe fault steps.",
+      "ifNot": "Leave F1 out if doubts remain. Involve supervisor.",
+      "hazard": true,
+      "stopRule": "STOP handover if any check failed without explanation."
+    }
+  ],
+  "checkpoints": [
+    {
+      "branches": [
+        {
+          "checkNext": "Re-read the label, use the stated amps for that lamp, and note which figure you used",
+          "ifYouRead": "A lamp label gives amps directly, and the amp figure does not match your watts-divided-by-volts estimate",
+          "likelyCause": "The label amps already allow for the lamp's real behaviour, or you misread one of the figures",
+          "stop": false
+        },
+        {
+          "checkNext": "Set that lamp aside and use only lamps whose labels or manual you can read; tell your supervisor",
+          "ifYouRead": "A lamp has no voltage or watt label, or the label is unreadable",
+          "likelyCause": "The lamp cannot be verified as suitable for this system",
+          "stop": true
+        },
+        {
+          "checkNext": "Recheck the arithmetic, then reduce the number of lamps or take the design back to your supervisor before choosing cable and fuse",
+          "ifYouRead": "The total load is much larger than you expected for a small lighting circuit",
+          "likelyCause": "Too many lamps, or lamps more powerful than the plan assumed",
+          "stop": true
+        },
+        {
+          "checkNext": "Still choose cable, fuse and switch from their ratings and manuals; a small load does not remove the need for a fuse that protects the cable",
+          "ifYouRead": "The estimated current is very small because the lamps are low-power LEDs",
+          "likelyCause": "That can be genuine for LED lighting",
+          "stop": false
+        }
+      ],
+      "expected": "A written total load and estimated current that match the actual labels, with the method visible. EXAMPLE ONLY: three lamps labelled 5 W each at 12 V give 15 W total and an estimated current of about 1.25 A. Your figures must come from your lamps, not from this example.",
+      "howToMeasure": "On paper, from the labels: list each lamp's watts or amps, add them up, and if you used watts, divide the total watts by the system voltage to estimate amps. Show the working on the sketch.",
+      "id": "c1",
+      "title": "Load estimate from the lamp labels",
+      "passCriteria": [
+        "L1 and L2 label figures recorded",
+        "Total load and current working shown",
+        "Hours of use checked against B-01"
+      ],
+      "commonFailures": [
+        "Adding watts but calling them amps",
+        "Using example figures, not actual labels"
+      ],
+      "remediation": "Practise this checkpoint again: reread labels aloud. Redo sums with supervisor watching.",
+      "evidenceRecord": "Record sheet: label figures, total watts, current sum, hours agreed. No camera needed."
+    },
+    {
+      "branches": [
+        {
+          "checkNext": "Do not fit the bigger fuse. Use larger-rated cable and parts, reduce the load, or refer the design to your supervisor",
+          "ifYouRead": "The only fuse available that is above the load current is also above the safe rating of the smallest conductor, lamp lead, holder or connector",
+          "likelyCause": "A conductor or part in the run is too small for the load, or the load is too big for the design",
+          "stop": true
+        },
+        {
+          "checkNext": "Do not guess from appearance. Use cable with a known rating, or the cable specified in a kit manual, with your supervisor's agreement",
+          "ifYouRead": "The cable has no stated current rating on its label, packaging or manual",
+          "likelyCause": "The cable's safe capacity is unknown, however thick it looks",
+          "stop": true
+        },
+        {
+          "checkNext": "Choose a switch with a clear DC rating at this voltage and current, or get your supervisor to specify one",
+          "ifYouRead": "The switch is marked only with an AC rating",
+          "likelyCause": "Its suitability for switching DC current is not established; DC is harder on switch contacts than AC",
+          "stop": true
+        },
+        {
+          "checkNext": "Follow the manual if it also protects the cable; if the manual value would leave the cable unprotected, stop and ask your supervisor",
+          "ifYouRead": "A manual states a specific fuse value that differs from your calculation",
+          "likelyCause": "The maker knows the equipment's starting behaviour and limits",
+          "stop": false
+        }
+      ],
+      "expected": "Fuse rating above normal load current with headroom (see sizing guide) but at or below the safe rating of the SMALLEST conductor downstream, including lamp leads, fuse holder and connectors — never sized to the thickest cable. Fuse and holder state a DC voltage rating at or above system voltage and an interrupt rating suitable for a battery fault, confirmed by your supervisor from maker data. Cable maker rating exceeds the fuse rating; calculated voltage drop meets the sizing-guide target; switch has a stated DC rating at or above system voltage and load current. All figures recorded on the sketch; any unknown rating means stop.",
+      "howToMeasure": "On paper, before cutting anything, work through the sizing guide in this pack and record every figure on the sketch: estimated load current from checkpoint c1; route length and round-trip voltage drop; the stated rating of every conductor in the run, including branch cable, lamp leads, fuse holder and connectors, and which one is smallest; the chosen fuse rating with its DC voltage rating and interrupt rating; and the switch's DC rating. Check any values given in the lamp, kit or battery manuals.",
+      "id": "c2",
+      "title": "Cable, fuse and switch ratings check",
+      "passCriteria": [
+        "Drop sum passes 3% target",
+        "F1 meets 25% headroom and smallest conductor limit",
+        "DC voltage rating and interrupt rating recorded",
+        "S1 DC rating recorded"
+      ],
+      "commonFailures": [
+        "Sizing F1 to thickest cable",
+        "Ignoring lamp leads",
+        "Accepting AC-only switch rating"
+      ],
+      "remediation": "Practise this checkpoint again: return to decision guide. Change parts or load, never F1 alone.",
+      "evidenceRecord": "Record sheet: sizing guide figures, all ratings, smallest conductor named. No camera needed."
+    },
+    {
+      "branches": [
+        {
+          "checkNext": "Do not connect the battery. Split the circuit into sections and retest each section until you find where the short is, fix it, then repeat the whole test",
+          "ifYouRead": "The short check shows low resistance or a continuity beep between positive and negative",
+          "likelyCause": "Positive and negative are touching somewhere: stray strands at a terminal, pinched insulation, a miswired lamp or switch, or a damaged cable",
+          "stop": true
+        },
+        {
+          "checkNext": "Test section by section from the battery end towards that lamp until continuity disappears; inspect and remake that connection",
+          "ifYouRead": "No continuity from the battery end to one lamp's positive terminal with the switch ON",
+          "likelyCause": "An open circuit: a loose or missed terminal, a conductor clamped on its insulation, a broken strand, or the switch wired incorrectly",
+          "stop": false
+        },
+        {
+          "checkNext": "Do the short check with lamps disconnected, as in step 14, and follow your supervisor's method for the lamp type; do not declare a fault from this alone",
+          "ifYouRead": "Continuity readings through a connected LED lamp look strange or change when you swap the meter leads",
+          "likelyCause": "LED lamps contain electronics and do not behave like a plain piece of wire on continuity or resistance ranges",
+          "stop": false
+        },
+        {
+          "checkNext": "Rewire so the switch is in the positive lead, following its terminal markings, then repeat the tests",
+          "ifYouRead": "The switch does not break the positive path when OFF, or the negative is the lead being switched",
+          "likelyCause": "The switch is wired into the wrong lead or across the wrong terminals",
+          "stop": true
+        }
+      ],
+      "expected": "Short check from the load side of the fuse holder shows open circuit (overload / no beep). Each segment shows continuity only where the sketch says it should, and the switch opens and closes the positive path. Measuring at the battery-end leads with the fuse out is not accepted as a short check.",
+      "howToMeasure": "Battery disconnected, fuse out, lamps disconnected, switch ON: measure resistance between the load-side terminal of the fuse holder and the negative lead. Then segment-by-segment continuity: battery-end positive to holder battery-side terminal; holder load-side through switch to each lamp positive (ON = continuity, OFF = open); each lamp negative back to battery-end negative.",
+      "id": "c3",
+      "title": "Unpowered short, polarity and continuity tests",
+      "passCriteria": [
+        "Short check open from load side",
+        "S1 on passes positive, off opens it",
+        "Each lamp negative returns to B-01 negative"
+      ],
+      "commonFailures": [
+        "Testing only at battery-end leads",
+        "Leaving lamps connected for short check",
+        "Using continuity on a live circuit"
+      ],
+      "remediation": "Practise this checkpoint again: repeat s14 section by section. Find fault before B-01 connection.",
+      "evidenceRecord": "Record sheet: short result and each segment result, before connection. No camera needed."
+    },
+    {
+      "branches": [
+        {
+          "checkNext": "Switch off. Check the fuse, then measure DC voltage step by step: at the battery, after the fuse, after the switch, at a lamp. The point where voltage disappears is where the fault is. Prove polarity at each point rather than swapping wires at random",
+          "ifYouRead": "No lamp lights at all",
+          "likelyCause": "Fuse blown or not fitted, battery flat or disconnected, a main connection loose, switch faulty or wired wrongly, or polarity reversed at the battery or lamps",
+          "stop": false
+        },
+        {
+          "checkNext": "Switch off, remove the fuse, and go back to the unpowered tests in step 14, section by section. Never fit a bigger fuse and never keep feeding fuses into an unfound fault",
+          "ifYouRead": "The fuse blows as soon as you switch on, or blows again after one replacement with the same rating",
+          "likelyCause": "A short circuit, reversed or faulty lamp, or a load far bigger than the design allowed",
+          "stop": true
+        },
+        {
+          "checkNext": "Switch off, check that lamp's terminals and polarity against its markings, and measure voltage at its terminals with the circuit on. If correct voltage and polarity are present and it still does not light, the lamp itself is faulty — replace it with a labelled lamp of the same specification",
+          "ifYouRead": "One lamp is out while the others light normally",
+          "likelyCause": "That lamp has failed, its polarity is reversed, or one of its two terminals is loose or open",
+          "stop": false
+        },
+        {
+          "checkNext": "Measure battery voltage with lamps on and off, then do checkpoint c5. Inspect and remake any suspect terminal with the battery disconnected. Do not wiggle live connections to make the lights come back",
+          "ifYouRead": "All lamps are dim, or flicker, especially when a cable or terminal is touched",
+          "likelyCause": "Low battery voltage, a loose or poor connection, cable too thin or too long for the load, or a load bigger than estimated",
+          "stop": false
+        },
+        {
+          "checkNext": "Switch off at once and disconnect the battery if you can do so safely. Do not reconnect until your supervisor has found and fixed the cause",
+          "ifYouRead": "A cable, the switch, the fuse holder or a terminal is hot, smells, smokes or sparks",
+          "likelyCause": "Overload, a short circuit, a loose high-resistance joint, or a part being used beyond its rating",
+          "stop": true
+        }
+      ],
+      "expected": "All lamps light at similar brightness, steady with no flicker, no smell, no buzzing, nothing hot, and the switch turns them fully off and on again.",
+      "howToMeasure": "Battery connected as in step 15, fuse fitted, then switch on. Watch every lamp, listen, smell, and after a few minutes check the fuse holder, switch and accessible terminals by sight and smell; do not touch anything to test whether it is hot.",
+      "id": "c4",
+      "title": "First switch-on",
+      "passCriteria": [
+        "L1 and L2 light evenly",
+        "No flicker, smell, buzz or heat signs",
+        "S1 turns both fully off and on"
+      ],
+      "commonFailures": [
+        "Fitting bigger F1 after a blow",
+        "Wiggling live joints",
+        "Touching parts to test heat"
+      ],
+      "remediation": "Practise this checkpoint again: switch off. Follow branches. Retest unpowered where directed.",
+      "evidenceRecord": "Record sheet: switch-on result, F1 rating fitted, faults found. No camera needed."
+    },
+    {
+      "branches": [
+        {
+          "checkNext": "With the battery disconnected, inspect and remake suspect terminals. If connections are sound, discuss a larger cable, a shorter route or fewer lamps with your supervisor. Record readings before and after any change",
+          "ifYouRead": "The furthest lamp voltage is much lower than the battery voltage and that lamp is visibly dimmer",
+          "likelyCause": "Excessive voltage drop: cable too thin or too long for the current, a loose or corroded terminal, or more load than the design allowed",
+          "stop": false
+        },
+        {
+          "checkNext": "Switch off, check battery connections, and assess the battery as in job 1. Do not blame the lighting cable until the battery has been proven under load",
+          "ifYouRead": "Battery voltage itself falls a lot when the lamps are switched on",
+          "likelyCause": "The battery is discharged, too small for the load, in poor condition, or its terminal connections are loose",
+          "stop": false
+        },
+        {
+          "checkNext": "Repeat both measurements carefully with all lamps on, probes on the stated terminals, and check the meter range and lead positions",
+          "ifYouRead": "The furthest lamp reading is the same as the battery reading, or higher, which cannot be right under load",
+          "likelyCause": "Meter leads on the wrong points, lamps not actually on during one measurement, or a reading taken at the wrong lamp",
+          "stop": false
+        },
+        {
+          "checkNext": "Switch off, disconnect the battery, and remake the suspect connection properly. Intermittent joints heat up and fail; do not leave one in service",
+          "ifYouRead": "Voltage at the furthest lamp jumps around or changes when the cable is moved",
+          "likelyCause": "An intermittent connection: loose terminal, damaged conductor or a joint that only touches sometimes",
+          "stop": true
+        }
+      ],
+      "expected": "The furthest lamp reading is a little lower than the battery reading — that difference is voltage drop in the cable and connections. The lamps look evenly bright. Judge the size of the drop against any guidance in the lamp or kit manual and your supervisor's advice for that cable and length; there is no single correct number for every installation.",
+      "howToMeasure": "All lamps ON. Measure DC voltage at the battery terminals, then at the furthest lamp's terminals, positive probe to positive and negative to negative both times. Write both readings and the difference on the job record.",
+      "id": "c5",
+      "title": "Voltage at the battery compared with the furthest lamp",
+      "passCriteria": [
+        "B-01 and L2 volts measured under load",
+        "Difference worked out in volts",
+        "Result compared with drop sum"
+      ],
+      "commonFailures": [
+        "Measuring with lamps off",
+        "Measuring at wrong lamp",
+        "Blaming cable before testing B-01"
+      ],
+      "remediation": "Practise this checkpoint again: repeat loaded readings. Use fault scenario f5 to split causes.",
+      "evidenceRecord": "Record sheet: B-01 volts, L2 volts, drop volts, lamp state. No camera needed."
+    }
+  ],
+  "faultScenarios": [
+    {
+      "id": "f1",
+      "title": "Fuse looks fine but is open",
+      "symptom": "L1 and L2 stay off. F1 looks unbroken.",
+      "safetyFirst": "Switch S1 off. Do not bypass F1. Never make a deliberate short on B-01.",
+      "testOrder": [
+        "Check S1 position and lamp labels first.",
+        "Measure DC voltage at B-01 terminals.",
+        "Measure voltage at the battery-side terminal of the F1 holder.",
+        "Remove F1 with B-01 disconnected. Test F1 alone for continuity.",
+        "If F1 is open, run the unpowered short check before fitting a spare."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "F1 element open despite clear glass",
+          "evidence": "No continuity across removed F1"
+        },
+        {
+          "cause": "Short downstream blew F1",
+          "evidence": "Short check from load side shows low resistance"
+        },
+        {
+          "cause": "Loose holder terminal",
+          "evidence": "Voltage present before holder, absent after it; terminal moves"
+        }
+      ],
+      "fix": "Fix the cause first. Fit only the same F1 rating. Remake loose holder terminals unpowered.",
+      "proveFixed": "Repeat unpowered tests. Reconnect B-01 last. L1 and L2 light. Record B-01 and L2 voltages.",
+      "escalateIf": "F1 blows again, parts feel hot, or the short cannot be found."
+    },
+    {
+      "id": "f2",
+      "title": "Switch wired in the negative lead",
+      "symptom": "L1 and L2 work. S1 still turns them off.",
+      "safetyFirst": "Treat lamp terminals as live with S1 off. Switch off and disconnect B-01 before rewiring.",
+      "testOrder": [
+        "Note the trap: working lights do not prove correct wiring.",
+        "Disconnect B-01 and remove F1.",
+        "Trace the positive run from F1 holder to L1 and L2.",
+        "Trace S1. Check which lead S1 breaks.",
+        "Repeat segment continuity tests after any change."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "S1 breaks negative, not positive",
+          "evidence": "Positive reaches lamps with S1 off; continuity trace proves it"
+        },
+        {
+          "cause": "Labels swapped at S1",
+          "evidence": "Sketch and wire labels disagree with terminals"
+        },
+        {
+          "cause": "Fault-finding trap",
+          "evidence": "Voltage can remain at lamp positive, so readings mislead"
+        }
+      ],
+      "fix": "Rewire S1 into the positive lead after F1. A negative-side switch leaves lamps at B-01 positive potential. A fault to negative can still draw current.",
+      "proveFixed": "Unpowered tests pass. S1 off opens the positive path. L1 and L2 then work normally.",
+      "escalateIf": "You cannot trace the runs with certainty, or insulation is damaged."
+    },
+    {
+      "id": "f3",
+      "title": "Lamp polarity reversed, or voltage range wrong",
+      "symptom": "L1 lights. L2 stays off, or one lamp fails early.",
+      "safetyFirst": "Switch S1 off. Do not swap wires live to test. Do not fit an unlabelled lamp.",
+      "testOrder": [
+        "Read L2 label. Check DC volts, watts and voltage range.",
+        "Check L2 terminal markings against the sketch.",
+        "Measure voltage and polarity at L2 terminals with S1 on.",
+        "Switch off. Disconnect B-01 before touching terminals.",
+        "Compare range with B-01 charging voltage from the manual."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "L2 polarity reversed",
+          "evidence": "Meter shows negative reading at marked L2 terminals"
+        },
+        {
+          "cause": "Lamp range ends below charging voltage",
+          "evidence": "Label range does not cover system maximum"
+        },
+        {
+          "cause": "Lamp failed or wrong type",
+          "evidence": "Correct voltage and polarity present, lamp still off"
+        }
+      ],
+      "fix": "Correct polarity unpowered, or replace L2 with a labelled lamp. Its range must suit B-01 at full charge.",
+      "proveFixed": "L1 and L2 light evenly. Record polarity check and L2 voltage under load.",
+      "escalateIf": "No lamp with a proven range is available, or L2 shows heat damage."
+    },
+    {
+      "id": "f4",
+      "title": "One lamp dim from a loose terminal",
+      "symptom": "L2 is dim. L1 looks normal. Flicker may occur.",
+      "safetyFirst": "Switch S1 off. Do not wiggle live joints. Let hot parts cool before inspection.",
+      "testOrder": [
+        "Measure B-01 voltage with both lamps on.",
+        "Measure voltage at L1 terminals under load.",
+        "Measure voltage at L2 terminals under load.",
+        "Compare drops. A local drop points to L2 branch or terminal.",
+        "Disconnect B-01. Inspect and tug-test L2 terminals."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Loose or corroded L2 terminal",
+          "evidence": "Large drop appears only at L2 under load"
+        },
+        {
+          "cause": "Conductor clamped on insulation",
+          "evidence": "Copper not gripped; strand damage visible"
+        },
+        {
+          "cause": "Thin or long L2 branch",
+          "evidence": "Drop matches cable sum, terminals sound"
+        }
+      ],
+      "fix": "Remake the terminal on clean copper. Replace damaged conductor ends. Use the correct crimp or connector.",
+      "proveFixed": "L2 voltage rises close to L1. Brightness matches. No flicker, smell or heat signs.",
+      "escalateIf": "Terminal is melted, cable is heat-damaged, or drop stays unexplained."
+    },
+    {
+      "id": "f5",
+      "title": "Both lamps dim: battery or cable drop?",
+      "symptom": "L1 and L2 both look dim. They may fade early.",
+      "safetyFirst": "Switch S1 off if anything is hot or smells. Do not blame cable before testing B-01.",
+      "testOrder": [
+        "Measure B-01 voltage with lamps off.",
+        "Measure B-01 voltage with L1 and L2 on.",
+        "Measure L2 voltage with both lamps still on.",
+        "Subtract L2 volts from B-01 volts. That is cable and joint drop.",
+        "Check agreed hours and load against the record sheet."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "B-01 discharged or weak",
+          "evidence": "B-01 voltage falls hard under load"
+        },
+        {
+          "cause": "Cable drop too large",
+          "evidence": "B-01 holds up, but L2 voltage is much lower"
+        },
+        {
+          "cause": "Loose main terminal at B-01 or F1",
+          "evidence": "Drop sits across one joint; terminal loose or discoloured"
+        }
+      ],
+      "fix": "Charge or assess B-01 as in Job 1 and Job 3. Or shorten route, enlarge cable, remake joints. Supervisor approves changes.",
+      "proveFixed": "Repeat loaded readings. Lamps stay even. Record B-01 volts, L2 volts and drop.",
+      "escalateIf": "B-01 is swollen, leaking or hot, or voltage collapse is unexplained."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "doInstead": "Switch off, find the fault with unpowered tests, fix it, and refit the same rating.",
+      "mistake": "Fitting a bigger fuse because the correct one keeps blowing",
+      "whyItMatters": "The fuse exists to protect the cable."
+    },
+    {
+      "doInstead": "Fit the fuse holder in the positive lead as close to the battery as the layout sensibly allows, and keep that short unprotected length especially well protected and clear of metal.",
+      "mistake": "Putting the fuse at the lamp end, or anywhere far from the battery",
+      "whyItMatters": "Cable between the battery and the fuse is unprotected."
+    },
+    {
+      "doInstead": "Use rated terminal blocks, crimps or lever connectors, correctly sized and tug-tested, placed where they can be reached and inspected later.",
+      "mistake": "Twisting wires together and wrapping the joint in tape as finished work",
+      "whyItMatters": "Twisted joints loosen with vibration and temperature changes, develop resistance, heat up under load, and cannot be inspected without destroying them."
+    },
+    {
+      "doInstead": "Wire in parallel as in step 10, and treat any extra lamp as a design change: redo the load estimate and check cable, fuse and switch ratings first.",
+      "mistake": "Wiring lamps in series, or adding lamps until the lights look dim and accepting it",
+      "whyItMatters": "In series the lamps share the voltage and all go out if one fails."
+    },
+    {
+      "doInstead": "Read terminal markings and prove polarity with the meter at the battery and at the circuit before fitting the fuse.",
+      "mistake": "Trusting wire colours for polarity",
+      "whyItMatters": "Previous work, repairs or a different cable can make colours lie."
+    },
+    {
+      "doInstead": "Wire and test unpowered, in the order given: inspect, short check, continuity, then battery last and fuse after polarity is proven.",
+      "mistake": "Connecting the battery first and testing afterwards, or using continuity ranges on a live circuit",
+      "whyItMatters": "A short that a meter would have found quietly becomes a blown fuse, burnt cable or burnt hands when a battery finds it."
+    },
+    {
+      "doInstead": "Plan the route in step 2, clip or trunk the cable, use grommets at holes and edges, and keep it out of walkways and away from heat and water.",
+      "mistake": "Running cable loose across floors, over sharp edges or through doorways without protection",
+      "whyItMatters": "Feet, furniture, doors and sharp metal wear through insulation over time."
+    },
+    {
+      "doInstead": "Put the switch in the positive lead, after the fuse, so OFF genuinely disconnects the lamps from the battery positive.",
+      "mistake": "Switching the negative lead instead of the positive",
+      "whyItMatters": "Lamps stay at B-01 positive potential with S1 off. Fault-finding becomes unsafe and confusing."
+    }
+  ],
+  "theoryPhase": {
+    "title": "Understand first: theory before touch",
+    "intro": "Do not touch the kit yet. First explain each idea in plain words. Copying a wiring picture is not understanding. Unsafe copying is how faults get installed. Start wiring only after you pass the ready gate. This is only the theory that makes you do this job well. The reference courses hold the deeper theory if you want it later.",
+    "sections": [
+      {
+        "id": "t1",
+        "title": "Series vs parallel: why L1 and L2 are parallel",
+        "concept": "In parallel, each lamp connects across positive and negative. Each lamp gets full circuit voltage. In series, lamps share one loop. They share the voltage and run dim.",
+        "example": "L1 and L2 sit in parallel after S1. If L1 fails open, L2 stays lit. Each lamp still sees about 12 V, minus cable drop.",
+        "misconception": "Wrong idea: lamps in a line must be in series. Physical layout does not decide circuit type. Connections decide it.",
+        "checkQuestions": [
+          {
+            "question": "L1 fails open at night. L2 stays lit. What does that tell you?",
+            "answer": "L1 and L2 are in parallel, or L2 has its own path.",
+            "explanation": "In series, one open lamp breaks the only loop. Both lamps would go out."
+          },
+          {
+            "question": "Two 12 V lamps in series look dim. Why?",
+            "answer": "They share the 12 V between them.",
+            "explanation": "Neither lamp gets its full rated voltage. Parallel wiring gives each lamp full voltage."
+          }
+        ],
+        "paysOffAt": "You need this at step s10 when you wire L1 and L2, and in fault f4 when one lamp fails."
+      },
+      {
+        "id": "t2",
+        "title": "Current adds in parallel: branch vs total",
+        "concept": "Each parallel branch draws its own current. Branch currents add in the main run. Cable near B-01 carries the total. A lamp branch carries only that lamp current.",
+        "example": "Say L1 draws 0.6 A and L2 draws 0.6 A. Each branch carries 0.6 A. F1, S1 and the main cable carry 1.2 A.",
+        "misconception": "Wrong idea: adding a lamp is free. Every added lamp raises total current. Cable, S1 and F1 must still suit it.",
+        "checkQuestions": [
+          {
+            "question": "A third lamp joins L1 and L2. Lamps look fine. What must you recheck?",
+            "answer": "Total current, cable rating, F1 choice, S1 rating and voltage drop.",
+            "explanation": "Working lamps do not prove safe sizing. Total current rose when the branch was added."
+          },
+          {
+            "question": "Which cable carries most current, L2 branch or main run?",
+            "answer": "The main run from B-01 through F1 and S1.",
+            "explanation": "It carries L1 current plus L2 current. The L2 branch carries L2 current only."
+          }
+        ],
+        "paysOffAt": "You need this at step s4 when you estimate total current, and at checkpoint c1."
+      },
+      {
+        "id": "t3",
+        "title": "Ohm's law and power: V = I x R, P = V x I",
+        "concept": "Power links volts and amps: P = V x I. So current is I = P / V. Ohm's law links volts, amps and resistance: V = I x R. Use label amps first when given.",
+        "example": "Example only: one 15 W lamp at 12 V draws 15 / 12 = 1.25 A. Two such lamps draw 2.5 A in total. Equivalent resistance is 12 / 1.25 = 9.6 ohm. An LED driver is not a fixed resistor, so treat that as an equivalent only.",
+        "misconception": "Wrong idea: watts alone size the fuse. Fuse choice needs current, headroom and smallest conductor rating.",
+        "checkQuestions": [
+          {
+            "question": "A lamp label says 15 W at 12 V. What current do you estimate?",
+            "answer": "About 1.25 A.",
+            "explanation": "I = P / V, so 15 W / 12 V = 1.25 A. Label amps would beat this estimate."
+          },
+          {
+            "question": "Two 15 W lamps run together. What total current flows through F1?",
+            "answer": "About 2.5 A.",
+            "explanation": "Each lamp draws about 1.25 A. Parallel branch currents add: 1.25 A + 1.25 A = 2.5 A."
+          }
+        ],
+        "paysOffAt": "You need this at step s4 and step s5 for every sizing sum in this job."
+      },
+      {
+        "id": "t4",
+        "title": "Voltage drop: cable length, size and round trip",
+        "concept": "Cable has resistance. Current through resistance drops voltage: V = I x R. Longer cable drops more. Thinner cable drops more. Current travels out and back, so use round trip length.",
+        "example": "Worked example: 1.25 A, 12 m round trip, 1.5 mm² cable. Resistance is 0.1452 ohm. Drop is 0.18 V, about 1.5% of 12 V. With 0.75 mm², drop is about 0.37 V.",
+        "misconception": "Wrong idea: only the positive cable causes drop. Negative cable drops voltage too. Both directions count.",
+        "checkQuestions": [
+          {
+            "question": "L2 is dim, but B-01 voltage holds up under load. What do you suspect?",
+            "answer": "Voltage drop in cable or joints on the way to L2.",
+            "explanation": "B-01 is doing its job. Voltage is being lost between B-01 and L2."
+          },
+          {
+            "question": "Route doubles in length. Current stays the same. What happens to drop?",
+            "answer": "Drop roughly doubles.",
+            "explanation": "Resistance roughly doubles with length. V = I x R, so drop follows resistance."
+          }
+        ],
+        "paysOffAt": "You need this at step s5 choosing cable, and at checkpoint c5 measuring drop under load."
+      },
+      {
+        "id": "t5",
+        "title": "Short-circuit current: F1 protects cable, not lamps",
+        "concept": "A short gives current a very low resistance path. By V = I x R, current rises very high. Cable heats fast. F1 melts and breaks the circuit before cable insulation fails.",
+        "example": "F1 sits in the positive lead near B-01. It guards cable downstream of it. Its rating sits below the smallest conductor rating. Lamp leads count as conductors.",
+        "misconception": "Wrong idea: F1 protects L1 and L2 from damage. Its main job is cable protection. A bigger F1 weakens that protection.",
+        "checkQuestions": [
+          {
+            "question": "F1 blows twice. A friend offers a bigger fuse. What do you do?",
+            "answer": "Refuse it. Find and fix the fault first.",
+            "explanation": "Repeated blowing reports a fault or wrong design. A bigger fuse lets cable become the weak link."
+          },
+          {
+            "question": "Why does F1 sit near B-01, not near L2?",
+            "answer": "Cable before F1 has no fuse protection.",
+            "explanation": "A short on unprotected cable can draw huge current. Short unprotected length means less risk."
+          }
+        ],
+        "paysOffAt": "You need this at step s8 fitting F1, and in fault f1 when F1 looks fine but is open."
+      },
+      {
+        "id": "t6",
+        "title": "Switch in positive vs negative lead",
+        "concept": "S1 belongs in the positive lead, after F1. Off then disconnects L1 and L2 from B-01 positive. In the negative lead, lamps can stay at positive potential when off.",
+        "example": "With S1 in negative, lights still work. That is the trap. Lamp positive stays live with S1 off. Fault-finding readings then mislead you.",
+        "misconception": "Wrong idea: if S1 turns lights off, wiring must be right. Working lights do not prove safe wiring.",
+        "checkQuestions": [
+          {
+            "question": "Lights work, but lamp positive stays live with S1 off. What is wrong?",
+            "answer": "S1 is likely breaking the negative lead.",
+            "explanation": "Positive still reaches the lamps. Rewire S1 into positive, unpowered, then retest."
+          },
+          {
+            "question": "Why test S1 action before connecting B-01?",
+            "answer": "Continuity tests prove which lead S1 breaks, safely.",
+            "explanation": "Unpowered tests find the trap without live terminals. B-01 connects last."
+          }
+        ],
+        "paysOffAt": "You need this at step s9 wiring S1, and in fault f2 where the switch is in the negative lead."
+      },
+      {
+        "id": "t7",
+        "title": "Polarity and LED lamp behaviour",
+        "concept": "DC flows one way. LED lamps are built for marked polarity. Reversed polarity usually means no light. It may also damage the lamp. Check the label and manual.",
+        "example": "L1 positive terminal takes switched positive. L1 negative takes negative run. Lamp voltage range must cover B-01 charging voltage. A bare 12 V mark may not prove that.",
+        "misconception": "Wrong idea: swap wires live and see. Never test polarity by trial on B-01. Prove it from marks and meter readings.",
+        "checkQuestions": [
+          {
+            "question": "L2 stays off. L1 lights. Voltage at L2 reads negative. What next?",
+            "answer": "Switch off. Disconnect B-01. Correct L2 polarity unpowered.",
+            "explanation": "Negative reading means probes see reversed polarity at marked terminals. Do not swap wires live."
+          },
+          {
+            "question": "Lamp says 12 V, with no voltage range. B-01 charges above 12 V. Fit it?",
+            "answer": "No. Prove the range covers charging voltage first.",
+            "explanation": "Battery voltage rises while charging. Unknown range means unknown safety for that lamp."
+          }
+        ],
+        "paysOffAt": "You need this at step s3 reading lamp labels, step s10 wiring polarity, and fault f3."
+      }
+    ],
+    "readyGate": [
+      "Explain why L1 and L2 are parallel, not series.",
+      "Explain branch current versus total current through F1 and S1.",
+      "Explain P = V x I using 15 W, 12 V and 1.25 A.",
+      "Explain voltage drop using round trip length and 0.18 V.",
+      "Explain why F1 protects cable and sits near B-01.",
+      "Explain why S1 breaks positive, not negative.",
+      "Explain polarity checks and lamp voltage range."
+    ]
+  },
+  "practiceVariation": {
+    "successLooksLike": "Each switch controls only its own lamp, all tests pass and are written down, and you can explain, for each planted fault, which measurement found it and why. The board is left correctly wired, labelled and safe at the end.",
+    "task": "On the practice board, rewire the circuit so two lamps are controlled by two separate switches, each switch in the positive lead to its own lamp, keeping the single fuse near the battery. Redo the load estimate, the unpowered tests and the voltage measurements. Then, with your supervisor, introduce one safe fault at a time — for example a disconnected lamp terminal, a removed fuse, or a lamp with reversed polarity on the board — and find it using the checkpoint branches, measuring rather than guessing. Never introduce a deliberate short circuit on a connected battery.",
+    "title": "Add a second switch, then fault-find on purpose"
+  },
+  "evidence": [
+    {
+      "capture": "Your sketch of the planned circuit: battery, fuse position and rating, switch, lamp positions, cable route, and which lamp is furthest from the battery",
+      "id": "e1",
+      "why": "Shows the job was planned before cable was cut, and gives the next person a map for fault-finding",
+      "artefact": "Sketch sheet with B-01, F1, S1, L1, L2 and route",
+      "withoutCamera": "Signed sketch copy with route lengths listed"
+    },
+    {
+      "capture": "The lamp label details and your load estimate working, with the chosen cable, fuse and switch ratings written beside it",
+      "id": "e2",
+      "why": "Proves the sizes were chosen from labels and manuals, not guessed, and lets an assessor check the reasoning",
+      "artefact": "Record sheet load and rating section",
+      "withoutCamera": "Handwritten sums checked and initialled by supervisor"
+    },
+    {
+      "capture": "A clear note of the unpowered test results: short check result, continuity checks and switch action, recorded before the battery was connected",
+      "id": "e3",
+      "why": "Shows the safe sequence was followed — tested dead first, battery last",
+      "artefact": "Record sheet unpowered test section",
+      "withoutCamera": "Ticked segment list with meter readings noted"
+    },
+    {
+      "capture": "Voltage readings with all lamps on: at the battery terminals and at the furthest lamp, with the difference worked out",
+      "id": "e4",
+      "why": "Demonstrates voltage drop was measured under load and gives a baseline for future fault-finding",
+      "artefact": "Record sheet voltage section",
+      "withoutCamera": "B-01 volts, L2 volts and drop written in ink"
+    },
+    {
+      "capture": "Assessor check of the finished work: fuse holder near the battery, switch, lamp terminals, cable support and protection, and labels",
+      "id": "e5",
+      "why": "Lets an assessor judge neatness, terminal quality, polarity and cable protection without being there.",
+      "artefact": "Labelled board inspected by assessor",
+      "withoutCamera": "Assessor initials beside label and terminal checklist"
+    },
+    {
+      "capture": "Your handover notes: what you showed the customer, where the spare fuse is, and what you told them to do if the lights go out or a fuse blows",
+      "id": "e6",
+      "why": "A job is not finished until the customer can use it safely and describe a fault clearly",
+      "artefact": "Handover note signed by learner",
+      "withoutCamera": "Mrs Ncube role-play notes with limits stated"
+    }
+  ],
+  "recordSheet": [
+    {
+      "field": "Customer and labels",
+      "example": "Mrs Ncube (training); B-01, L1, L2, S1, F1",
+      "why": "Ties every reading to one part."
+    },
+    {
+      "field": "Lamp labels",
+      "example": "L1 and L2: stated volts, watts or amps, voltage range",
+      "why": "Shows parts were chosen from labels."
+    },
+    {
+      "field": "Load current",
+      "example": "Total watts divided by 12 V, with working shown",
+      "why": "Sets the current cable, S1 and F1 must carry."
+    },
+    {
+      "field": "Route and drop sum",
+      "example": "One-way metres, round trip metres, drop in volts and percent",
+      "why": "Shows why the cable size was chosen."
+    },
+    {
+      "field": "Ratings chosen",
+      "example": "Cable, lamp leads, F1, holder and S1 ratings",
+      "why": "Proves F1 protects the smallest conductor."
+    },
+    {
+      "field": "Unpowered tests",
+      "example": "Short check open; each segment continuity result",
+      "why": "Proves B-01 was connected last."
+    },
+    {
+      "field": "Voltages under load",
+      "example": "B-01 volts, L2 volts, difference in volts",
+      "why": "Gives a baseline for later fault-finding."
+    },
+    {
+      "field": "Handover and limits",
+      "example": "Demo done; spare F1 shown; hours agreed",
+      "why": "Shows Mrs Ncube heard the honest limits."
+    }
+  ],
+  "signOff": {
+    "assessorChecks": [
+      "The sketch, load estimate and rating choices match the actual lamp labels and the parts fitted, and the learner can explain the fuse rating and position without prompting",
+      "Lamps are in parallel with correct polarity, the switch is in the positive lead, and the fuse is in the positive lead close to the battery with no way to bypass it",
+      "All joints are proper, rated, tug-tested terminals with no bare copper or stray strands, and no twisted-and-taped joints remain",
+      "Cable is supported and protected along the whole route, with no sharp-edge, heat, water, door-pinch or trip hazards left unaddressed",
+      "Unpowered test results were recorded before connection, and battery and furthest-lamp voltages were measured under load and interpreted sensibly",
+      "Labels are fitted, the handover was given in plain language, and the learner can state the stop rules: hot parts, repeated fuse blowing, unknown ratings, and the DC-only boundary"
+    ],
+    "level": "practised",
+    "statement": "Target level: practised. The learner has practised wiring a small 12 V DC lighting circuit in parallel from a battery — on a practice board, and in a real home only under supervision — including planning, load and energy estimation from labels, cable/fuse/switch selection by the sizing method, correct unpowered testing from the load side of the fuse holder, voltage-drop measurement, labelling and customer handover. This records practice, not a qualification, and does not by itself authorise unsupervised installation work or any work on household AC wiring."
+  },
+  "review": {
+    "note": "Draft for practitioner review before learner use. Check test method, drop target and fuse rules. Check supervision progression. Glossary needs Shona/Ndebele translation review. No prices, brands or regulations are stated.",
+    "status": "needs-practitioner-review",
+    "confirmItems": [
+      "Confirm short-check method suits actual LED lamp types.",
+      "Confirm 3% drop target suits local kits and cable lengths.",
+      "Confirm F1 headroom rule against maker manuals in kit.",
+      "Confirm lamp voltage ranges cover B-01 charging voltage.",
+      "Confirm practice-board progression matches supervision practice.",
+      "Confirm glossary terms in Shona/Ndebele translation review."
+    ]
+  },
+  "offlineNotes": [
+    "This job pack is designed to be used offline: download or print it, the sketch and the readings table before travelling, and keep the lamp, kit and battery manuals or packaging with the job.",
+    "No step needs internet access. If a rating cannot be found on a label or in a manual on site, that is a stop-and-ask point, not a search-online point.",
+    "Write readings and decisions on paper as you go — load estimate, ratings chosen, unpowered test results, and both voltage readings — so the record survives a flat phone battery.",
+    "Paper record matters most. Photos are optional, never required."
+  ],
+  "scope": {
+    "inScope": [
+      "Plan, wire, test and hand over small 12 V DC lighting in parallel from one battery, practice board first",
+      "Choose cable, fuse and switch by a stated method from labels and a supervisor-approved kit",
+      "Unpowered short/continuity testing before the battery is connected"
+    ],
+    "outOfScope": [
+      "Household AC wiring, sockets, AC fittings or generator connection",
+      "Adding lamps or loads beyond the checked design",
+      "Unsupervised installation in a home before sign-off and practitioner review"
+    ],
+    "limits": [
+      "A correctly fused circuit can still flatten and damage a battery without discharge protection or sensible hours of use",
+      "This pack does not size a solar system or battery bank",
+      "Lamp, cable and protection ratings must come from labels/manuals, never appearance"
+    ]
+  },
+  "kitTier": "shared-training-kit",
+  "kitNotes": "Supervisor-approved kit only. Ratings recorded before work starts. Kit: B-01, L1, L2, S1, F1 and holder, known cable, terminals, board, meter. Unknown rating means that part stays out.",
+  "glossary": [
+    {
+      "term": "Parallel",
+      "plainMeaning": "Each lamp connects across positive and negative. Each gets full voltage.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Series",
+      "plainMeaning": "Lamps share one loop and share voltage. One failure stops all.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Voltage drop",
+      "plainMeaning": "Voltage lost in cable and joints while current flows.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Fuse",
+      "plainMeaning": "Weak link that melts to protect cable from overheating.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Interrupt rating",
+      "plainMeaning": "Fault current F1 can safely break at its DC voltage.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "DC rating",
+      "plainMeaning": "Stated suitability for direct current at a given voltage.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Open circuit",
+      "plainMeaning": "No complete path. Meter shows overload or no continuity.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Short circuit",
+      "plainMeaning": "Positive touches negative through a very low resistance path.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Continuity",
+      "plainMeaning": "A complete low-resistance path between two meter probes.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Polarity",
+      "plainMeaning": "Which terminal is positive and which is negative.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Conductor",
+      "plainMeaning": "Metal part that carries current, usually copper here.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Terminal",
+      "plainMeaning": "Fixed point where a conductor connects to a part.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Crimp",
+      "plainMeaning": "Metal sleeve compressed onto conductor with a matched tool.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Load current",
+      "plainMeaning": "Current drawn by L1 and L2 together in normal use.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Headroom",
+      "plainMeaning": "Extra rating margin above normal load current.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "d1",
+      "kind": "dc-lighting-parallel",
+      "title": "Fuse near the battery, lamps in parallel",
+      "caption": "B-01 positive, then F1 close to B-01, then S1, then L1 and L2 in parallel. Test unpowered from the load side of the F1 holder.",
+      "altText": "Diagram: B-01 positive through F1 and S1 to L1 and L2 in parallel. Negative returns directly to B-01."
+    }
+  ],
+  "sizingGuide": {
+    "title": "Sizing cable, fuse and switch — method and worked example",
+    "method": [
+      "1. Load current: use label amps if given; otherwise amps = watts / volts for each lamp, then add the lamp currents (parallel). Treat this as an estimate: some LED drivers draw more current as voltage falls, so keep headroom and prefer label amps.",
+      "2. Route length: measure the one-way route, then double it. Current travels there and back, so voltage drop uses the round-trip length.",
+      "3. Voltage drop: drop (V) = current (A) x cable resistance. Resistance = round-trip length (m) x resistance per metre from the cable maker, or the standard copper values in the worked example. Design target for this prototype: total drop to the furthest lamp no more than 3% of nominal system voltage (about 0.36 V on a 12 V system), and less is better. This is a design target, not a regulation: a manual or supervisor requirement that is stricter wins. If the drop is over target, use larger cable, shorten the route or reduce load — with your supervisor.",
+      "4. Cable choice: the cable maker's stated current rating for its insulation and installation conditions must exceed the fuse rating, not just the load. Conductor size alone is not a rating; unknown cable is not used.",
+      "5. Fuse choice: where no manual value applies, choose a fuse at least 25% above the estimated normal load current (headroom for estimate error and driver behaviour), then the next available rating at or above that figure — but never above the safe rating of the smallest conductor it protects, including branch cable, lamp leads, holder and connectors. If the headroom figure and the smallest-conductor limit conflict, the parts are wrong: larger cable/parts or smaller load, never a bigger fuse. A manual fuse value wins over this rule only if it still protects the smallest conductor. The fuse and holder must state a DC voltage rating at or above system voltage and an interrupt rating suitable for a battery fault, as confirmed by your supervisor from the maker data.",
+      "6. Switch choice: stated DC rating (not AC only) at or above system voltage and load current, from its label or manual.",
+      "7. Record every figure on the sketch: load, route, drop calculation, cable, fuse, holder, switch and the smallest conductor rating. If any figure is unknown, stop."
+    ],
+    "workedExample": [
+      "EXAMPLE ONLY — your labels and route will differ. Three lamps labelled 5 W at 12 V: total 15 W, estimated current 15 / 12 = about 1.25 A. Fuse headroom is 25% above load. Headroom figure: 1.25 A x 1.25 = about 1.56 A, so the fuse must be at least that, subject to the smallest-conductor limit below.",
+      "Route 6 m one way to the furthest lamp, so 12 m round trip. Standard copper resistance at about 20 C: 0.75 mm² about 24.5 ohm/km, 1.5 mm² about 12.1 ohm/km, 2.5 mm² about 7.41 ohm/km. Warm cable has higher resistance, so these are optimistic.",
+      "With 1.5 mm²: resistance = 12 m x 0.0121 ohm/m = about 0.145 ohm. Drop = 1.25 A x 0.145 ohm = about 0.18 V, inside the 3% target (0.36 V). With 0.75 mm² the same run drops about 0.37 V, just over target. The larger cable wastes less and keeps the furthest lamp brighter — but it may only be used if its maker rating, and every branch/lamp lead, suit the chosen fuse.",
+      "Practice value: F1 is 3 A for this lamp job only. Later jobs reuse the name F1 for bigger circuits and relabel it. From Job 5 this lamp fuse is called FL, still 3 A. Fuse illustration: for a 1.25 A estimated load, a supervisor-approved kit might specify a 3 A fuse — only if the smallest conductor, holder and connectors are all rated at or above 3 A, the fuse/holder DC voltage and interrupt ratings suit the battery, and no manual states a lower value. If the smallest rating is below 3 A, the fuse must come down or the cable/parts go up; never the other way round."
+    ],
+    "selectionRules": [
+      "The fuse protects the smallest conductor downstream, not the thickest cable in the run.",
+      "Never oversize a fuse to stop it blowing; a blowing fuse is reporting a fault or a wrong choice.",
+      "AC-only ratings do not prove a switch, fuse or breaker suits DC. Read the DC rating.",
+      "If load, route, drop or any rating cannot be stated from a label or manual, the design is not ready to build.",
+      "Voltage-drop target: no more than 3% of nominal system voltage to the furthest lamp in this prototype; stricter manual/supervisor requirements win.",
+      "Fuse headroom: at least 25% above estimated normal current where no manual value applies, and never above the smallest downstream rating."
+    ]
+  }
+}

@@ -1,0 +1,1283 @@
+{
+  "id": "job-01-multimeter-battery-checks",
+  "version": "0.4.0",
+  "sequence": 1,
+  "stage": "Safe hands",
+  "title": "Use a multimeter and check a 12 V battery",
+  "subtitle": "Check battery B-01 safely. Say what voltage proves. Say what it does not prove.",
+  "pathway": "Solar Installer and Fault-Finder",
+  "estimatedMinutes": 90,
+  "difficulty": "beginner",
+  "prerequisites": [],
+  "story": {
+    "continuity": "Mrs Ncube reports dim lights. L1 and L2 fade early. Job 1 checks battery B-01. Job 2 wires L1 and L2. Job 3 charges B-01 on rig R-01.",
+    "customerGoal": "Mrs Ncube wants reliable evening light. She needs an honest battery verdict. She should not buy parts on a guess.",
+    "handoverGoal": "Hand over two readings and their context. State the verdict and its limits. Name the next test or charging step."
+  },
+  "timePlan": [
+    {
+      "phase": "Understand first",
+      "minutes": 25,
+      "note": "Study theoryPhase. Pass the ready gate. Touch no kit yet."
+    },
+    {
+      "phase": "Before you start",
+      "minutes": 10,
+      "note": "Meet Mrs Ncube. Check kit out. Inspect B-01 and the multimeter."
+    },
+    {
+      "phase": "Do the job",
+      "minutes": 30,
+      "note": "Set DC volts. Measure twice. Inspect terminals. Practise continuity safely."
+    },
+    {
+      "phase": "Prove it",
+      "minutes": 15,
+      "note": "Use the decision guide. Test your verdict against fault scenarios."
+    },
+    {
+      "phase": "Hand over",
+      "minutes": 10,
+      "note": "Complete the record. Explain limits. Check kit in."
+    }
+  ],
+  "customerSituation": "Mrs Ncube says her solar lights go dim early. L1 lights the main room. L2 lights the doorway. She asks if the battery is flat or faulty. Our training kit mirrors her system. You will practise on battery B-01. A multimeter is a hand meter for electrical tests. You will measure voltage at the terminals. A terminal is a metal battery post. You will not disconnect anything. You will not change any wiring. Your job is an honest first check.",
+  "finishedResult": "You have checked the multimeter and test leads. You set DC volts correctly. DC means direct current from a battery. You measured battery B-01 twice. You checked polarity, meaning positive and negative. You inspected both terminals. You recorded the label and rest state. You gave one honest next step. You did not claim full battery health. The meter is off and packed away. Battery B-01 is left secure.",
+  "customerScripts": {
+    "start": [
+      "Mrs Ncube, L1 and L2 go dim early.",
+      "Today I will check battery B-01 only.",
+      "I will not disconnect or change wiring.",
+      "I will explain what this test cannot prove."
+    ],
+    "faultFound": [
+      "Mrs Ncube, the reading is [value] V.",
+      "It suggests [verdict] for battery B-01.",
+      "I cannot prove battery health from this test.",
+      "The next step is [charge and re-check / further test]."
+    ],
+    "handover": [
+      "Here is the written record for B-01.",
+      "It shows both readings and the rest state.",
+      "I cannot prove full capacity from this test.",
+      "Please keep the record for the next visit."
+    ],
+    "escalate": [
+      "I must stop here, Mrs Ncube.",
+      "This fault is not safe for this job.",
+      "I will not guess or force a repair.",
+      "I will ask my supervisor to take over."
+    ]
+  },
+  "outcomeSummary": [
+    "Multimeter and test leads checked",
+    "DC volts set; sockets checked",
+    "Battery B-01 measured twice safely",
+    "Polarity and terminals checked"
+  ],
+  "guideRequirements": {
+    "sizing": false,
+    "matching": false
+  },
+  "canDoAfter": [
+    "Inspect a multimeter and its test leads.",
+    "Set DC volts and check both sockets.",
+    "Measure battery B-01 without shorting terminals.",
+    "Check polarity from terminal markings.",
+    "Judge resting voltage with care.",
+    "Spot corrosion, looseness and damaged insulation.",
+    "Record readings another person can use.",
+    "Choose charge, re-check or further test."
+  ],
+  "theoryPhase": {
+    "title": "Understand first — why B-01 readings can lie",
+    "intro": "Touch no kit yet. First explain these ideas aloud. Copying actions without understanding is risky. Understanding makes faults diagnosable. This is only the theory that makes you do this job well. The reference courses hold the deeper theory if you want it later.",
+    "sections": [
+      {
+        "id": "t1",
+        "title": "Voltage, current, resistance, power, energy",
+        "concept": "Voltage is electrical pressure, in volts. Current is charge flow, in amps. Resistance opposes flow, in ohms. Power is work rate, in watts. Energy is power over time, in watt-hours. Water pressure hints at voltage. Water flow hints at current. Narrow pipe hints at resistance. Analogy limits matter. Electricity is not water. Voltage exists without current. Short circuits heat metal extremely fast.",
+        "example": "B-01 at 12.6 V looks well charged. Example lamp L1 uses 15 W. Current = 15 / 12 = 1.25 A. Four hours uses 15 x 4 = 60 Wh. Voltage alone gives no run time.",
+        "misconception": "Wrong idea: 12 V means weak and safe. Correction: B-01 can deliver huge short-circuit current. Pressure is low. Stored energy is not.",
+        "checkQuestions": [
+          {
+            "question": "L1 is marked 15 W on 12 V. How much current, roughly?",
+            "answer": "About 1.25 A.",
+            "explanation": "Current = power / voltage = 15 / 12 = 1.25 A."
+          },
+          {
+            "question": "B-01 reads 12.6 V with nothing connected. Is current flowing to L1?",
+            "answer": "No. L1 circuit is open.",
+            "explanation": "Voltage can exist without current flow."
+          }
+        ],
+        "paysOffAt": "You need this at step s7 when you read volts, and at checkpoint c4 when you turn a reading into a verdict."
+      },
+      {
+        "id": "t2",
+        "title": "Open circuit, closed circuit, short circuit",
+        "concept": "A closed circuit is a complete loop. Current can flow. An open circuit has a gap. Current stops. A short circuit is an unwanted easy path. Resistance is near zero. Current becomes huge. Heat, sparks and damage follow.",
+        "example": "L1 off means its switch opens the loop. L1 on closes the loop. A spanner across B-01 makes a short circuit. That path bypasses every lamp.",
+        "misconception": "Wrong idea: open means switched on, like a tap. Correction: open circuit means broken loop. No current flows.",
+        "checkQuestions": [
+          {
+            "question": "L2 stays dark. Its cable is cut through. Open or short?",
+            "answer": "Open circuit.",
+            "explanation": "The gap breaks the loop. Current cannot flow."
+          },
+          {
+            "question": "A ring bridges both B-01 terminals. Why does it heat?",
+            "answer": "It makes a short circuit.",
+            "explanation": "Near-zero resistance lets huge current flow."
+          }
+        ],
+        "paysOffAt": "You need this at step s11 when you practise continuity, and in fault f4 when a reading makes no sense."
+      },
+      {
+        "id": "t3",
+        "title": "Polarity: positive and negative",
+        "concept": "Polarity names which terminal is positive. It also names which is negative. DC current flows one way round. Reversed polarity can damage equipment. Cable colour is only a clue. Moulded marks are stronger evidence.",
+        "example": "Red probe on B-01 positive. Black probe on B-01 negative. Display should show positive volts. A minus sign warns you. Check marks before trusting colours.",
+        "misconception": "Wrong idea: red cable always means positive. Correction: cables get replaced wrongly. Read terminal marks every time.",
+        "checkQuestions": [
+          {
+            "question": "Display shows -12.4 V. Red sits on marked positive. What next?",
+            "answer": "Stop. Recheck marks. Record possible reversal.",
+            "explanation": "Minus sign means polarity disagrees with probe placement."
+          },
+          {
+            "question": "Covers are red and black. Marks are hidden. Can you measure?",
+            "answer": "No. Reveal marks or escalate.",
+            "explanation": "Colour alone cannot prove polarity."
+          }
+        ],
+        "paysOffAt": "You need this at step s6 when you plan probe placement, and at step s8 when you check polarity."
+      },
+      {
+        "id": "t4",
+        "title": "Why volts is safe and amps shorts",
+        "concept": "Volts setting has high-resistance. Meter sips almost no current. It watches pressure across terminals. Amps setting has very low resistance. Across B-01 it becomes a short. Continuity sends its own test signal. Live voltage fights that signal. Readings lie. Meter damage follows.",
+        "example": "Red in volts socket: B-01 reads 12.6 V safely. Red in amps socket: meter nearly shorts B-01. Same probes. Same battery. Socket choice changes everything.",
+        "misconception": "Wrong idea: dial position alone keeps you safe. Correction: lead socket matters equally. Check both every time.",
+        "checkQuestions": [
+          {
+            "question": "Dial shows DC volts. Red lead sits in amps socket. Safe?",
+            "answer": "No. Move red lead first.",
+            "explanation": "Amps socket can short B-01 despite dial."
+          },
+          {
+            "question": "You want continuity across B-01 terminals. Allowed?",
+            "answer": "Never.",
+            "explanation": "Continuity is only for disconnected, unpowered parts."
+          }
+        ],
+        "paysOffAt": "You need this at step s4 and step s5 before any probe touches B-01; it is the safety core of this job."
+      },
+      {
+        "id": "t5",
+        "title": "Resting voltage and surface charge",
+        "concept": "Resting voltage needs hours of rest. No charging. No load. Surface charge follows charging. Plate surfaces hold temporary extra voltage. Reading reads high, then fades. Heavy load does opposite. Voltage dips, then recovers.",
+        "example": "Meter reads 13.4 V straight after charging. That is not resting voltage. Rest B-01 several hours. Then compare against 12.6 V band.",
+        "misconception": "Wrong idea: higher voltage always means healthier. Correction: recent charging inflates voltage. Timing changes meaning.",
+        "checkQuestions": [
+          {
+            "question": "Meter reads 13.4 V straight after charging, lights dim by 8pm — what do you conclude?",
+            "answer": "No resting verdict. Surface charge likely.",
+            "explanation": "Rest B-01, re-measure, then judge. Capacity may still be weak."
+          },
+          {
+            "question": "B-01 reads low minutes after L1 ran. Dead battery?",
+            "answer": "Not proven. Rest and re-measure.",
+            "explanation": "Load dip recovers with rest, because the measurement only means something in its conditions."
+          }
+        ],
+        "paysOffAt": "You need this at step s9 and checkpoint c4 when you judge whether B-01 was truly at rest."
+      },
+      {
+        "id": "t6",
+        "title": "Charge is not health or capacity",
+        "concept": "State of charge means how full now. State of health means remaining capacity. Capacity means stored charge available. Resting voltage hints at charge. It cannot prove capacity. Worn batteries shrink inside. Full-looking voltage, short run time.",
+        "example": "B-01 rests at 12.6 V. L1 still dims early. Charge looks good. Health stays unproven. Load or capacity testing must decide.",
+        "misconception": "Wrong idea: 12.6 V proves a good battery. Correction: it suggests good charge only. Run time proves capacity.",
+        "checkQuestions": [
+          {
+            "question": "B-01 rests at 12.6 V, L1 dies in one hour. Verdict?",
+            "answer": "Well charged suggestion; health suspect.",
+            "explanation": "Voltage cannot prove capacity. Arrange load testing."
+          },
+          {
+            "question": "B-01 rests at 12.1 V. Must Mrs Ncube replace it?",
+            "answer": "No. Charge, rest, re-check first.",
+            "explanation": "Low charge is not proof of death."
+          }
+        ],
+        "paysOffAt": "You need this at step s13 and checkpoint c4 when you give Mrs Ncube an honest verdict."
+      },
+      {
+        "id": "t7",
+        "title": "Six cells inside a 12 V battery",
+        "concept": "Lead-acid cells give about 2 V each. Six cells sit in series. Series voltages add together. Six times 2 V gives 12 V. One weak cell drags total down. It also limits whole battery. You cannot fix sealed cells here.",
+        "example": "Healthy rested B-01: about 12.6 V total. That is about 2.1 V per cell. One failed cell loses roughly 2 V. Total near 10.6 V would warn strongly.",
+        "misconception": "Wrong idea: 12 V battery is one single cell. Correction: six series cells share fate. Weakest cell limits all.",
+        "checkQuestions": [
+          {
+            "question": "Rested B-01 reads about 10.6 V. What pattern fits?",
+            "answer": "Possibly one failed cell. Escalate.",
+            "explanation": "Losing about 2 V matches one cell."
+          },
+          {
+            "question": "Five strong cells, one weak cell. Battery fine?",
+            "answer": "No. Weak cell limits whole battery.",
+            "explanation": "Series parts share same current path."
+          }
+        ],
+        "paysOffAt": "You need this in fault f2 when B-01 reads fair at rest but the lights still die early."
+      }
+    ],
+    "readyGate": [
+      "Explain voltage, current, resistance, power and energy.",
+      "Explain open, closed and short circuits.",
+      "Explain why amps socket across B-01 shorts.",
+      "Explain surface charge and resting voltage.",
+      "Explain charge versus health and capacity.",
+      "Explain six series cells inside B-01."
+    ]
+  },
+  "tools": [
+    {
+      "name": "Digital multimeter with DC volts, resistance and continuity settings",
+      "purpose": "Measures DC voltage at B-01 terminals. Checks continuity only on disconnected parts.",
+      "alternatives": [
+        "An analogue meter needs expert teaching first.",
+        "A DC voltmeter cannot check continuity."
+      ],
+      "ifMissing": "Stop. Do not borrow an unreadable meter. Ask the supervisor."
+    },
+    {
+      "name": "Test leads with probes, one red and one black",
+      "purpose": "Connect the multimeter to each terminal. Black goes in COM. Red goes in the volts socket.",
+      "alternatives": [
+        "Clip leads may slip and short terminals. Use them only with supervisor approval."
+      ],
+      "ifMissing": "Stop. Never use bare wire as a test lead."
+    },
+    {
+      "name": "Notebook and pen",
+      "purpose": "Records readings, label details, time and rest state.",
+      "alternatives": [
+        "A printed record sheet is a safe substitute.",
+        "An offline phone note also works."
+      ],
+      "ifMissing": "Use clean paper. Do not rely on memory."
+    },
+    {
+      "name": "Torch",
+      "purpose": "Lights terminal markings, corrosion and cracks.",
+      "alternatives": [
+        "A head torch leaves both hands free."
+      ],
+      "ifMissing": "Work in good daylight. Stop if markings stay unreadable."
+    },
+    {
+      "name": "Dry cloth and non-metal brush",
+      "purpose": "Wipes dust from the battery top. This job inspects; it does not dismantle.",
+      "alternatives": [
+        "A clean dry rag can wipe dust only."
+      ],
+      "ifMissing": "Skip cleaning. Inspect and record only."
+    },
+    {
+      "name": "Insulated screwdriver or spanner, only if shown how",
+      "purpose": "Only for a cover that needs help. Do not loosen terminal bolts here.",
+      "alternatives": [
+        "No tool is the safer default."
+      ],
+      "ifMissing": "Leave the cover on. Ask the supervisor."
+    }
+  ],
+  "materials": [
+    {
+      "name": "Battery B-01, a nominal 12 V practice battery",
+      "specification": "Read its label exactly. Note type, rated voltage and capacity. Unknown type means uncertain verdict.",
+      "notes": "Never use a swollen, cracked or leaking battery. Never open a sealed battery.",
+      "alternatives": [
+        "A supervisor-approved 12 V battery may replace B-01."
+      ],
+      "ifMissing": "Stop. Ask the supervisor for a safe battery."
+    },
+    {
+      "name": "Multimeter manual or clear dial photograph",
+      "specification": "Shows DC volts, COM, volts socket and fuse details. Meters differ by model.",
+      "notes": "Stop if markings stay unclear. Never guess the dial.",
+      "alternatives": [
+        "Supervisor guidance may help. Check it against meter markings."
+      ],
+      "ifMissing": "Stop if DC volts cannot be identified. Do not measure."
+    },
+    {
+      "name": "Terminal covers and fault tags, if available",
+      "specification": "Covers protect B-01 posts. Tags mark faulty kit out of use.",
+      "notes": "Tape is not a test-lead repair. Tag damaged leads instead.",
+      "alternatives": [
+        "A labelled bag can mark faulty kit."
+      ],
+      "ifMissing": "Skip covers only if none were fitted. Still tag faults."
+    }
+  ],
+  "kitCheck": {
+    "checkOut": [
+      "Sign the shared kit out by name.",
+      "Count the multimeter and both test leads.",
+      "Report damage before you start work.",
+      "Check battery B-01 label and covers.",
+      "Take notebook, pen and torch."
+    ],
+    "checkIn": [
+      "Switch the multimeter off.",
+      "Coil test leads loosely; do not knot them.",
+      "Tag faulty items; tell the supervisor.",
+      "Replace B-01 terminal covers.",
+      "Sign every item back in."
+    ]
+  },
+  "safety": {
+    "gate": [
+      "Name DC volts, COM and the volts socket aloud.",
+      "Confirm no test lead sits in a current socket.",
+      "Inspect both test leads along their full length.",
+      "Check B-01 for swelling, leaks, heat or smell.",
+      "Remove rings, metal watches and dangling jewellery.",
+      "Confirm B-01 is stable and markings are visible.",
+      "Agree: measure and record only. No wiring changes.",
+      "Keep flames and sparks from charging batteries."
+    ],
+    "ppe": [
+      "Wear eye protection near battery B-01.",
+      "Use closed shoes and dry hands.",
+      "Use gloves only if probe control stays firm."
+    ],
+    "stopRules": [
+      "STOP if the dial shows amps, resistance or continuity near B-01.",
+      "STOP if the red test lead sits in a current socket.",
+      "STOP for sparks, heat or burning smells.",
+      "STOP if B-01 is swollen, leaking, hissing or hot.",
+      "STOP if bare conductors could touch each other.",
+      "STOP rather than guess unreadable markings.",
+      "STOP for acid contact. Rinse with clean water. Seek medical help for eyes."
+    ]
+  },
+  "decisionGuide": {
+    "title": "Battery B-01 verdict bands",
+    "intro": "Use bands only for rested lead-acid batteries. Label guidance beats these broad bands. Voltage suggests charge; it never proves health.",
+    "rows": [
+      {
+        "condition": "Not rested, just charged, just used, or still connected",
+        "decision": "Give no resting verdict. Record context. Arrange a rested re-check.",
+        "evidence": "Time, rest state and connected items recorded."
+      },
+      {
+        "condition": "Lithium type, or label type unknown",
+        "decision": "Do not use lead-acid bands. Use label or manual guidance.",
+        "evidence": "Label copied exactly, or marked unreadable."
+      },
+      {
+        "condition": "Rested lead-acid: 12.6 V to 12.8 V",
+        "decision": "Suggests well charged. Do not claim healthy. Dim lights need further tests.",
+        "evidence": "Two close readings; clean, secure terminals."
+      },
+      {
+        "condition": "Rested lead-acid: 12.3 V to below 12.6 V",
+        "decision": "In-between result. Charge properly, rest, then re-check.",
+        "evidence": "No exact charge percentage claimed."
+      },
+      {
+        "condition": "Rested lead-acid: 12.0 V to below 12.3 V",
+        "decision": "Low or partly charged. Charge properly, rest, then re-check.",
+        "evidence": "Charging need and re-check date recorded."
+      },
+      {
+        "condition": "Rested lead-acid: 11.8 V to below 12.0 V",
+        "decision": "Very low. Stop normal use. Seek supervisor assessment promptly.",
+        "evidence": "Reading, rest state and flat time recorded."
+      },
+      {
+        "condition": "Rested lead-acid: below 11.8 V",
+        "decision": "Deeply discharged or faulty. Do not keep loading it. Escalate.",
+        "evidence": "Supervisor decides charging or further testing."
+      }
+    ],
+    "workedExample": [
+      "Example only: B-01 is labelled lead-acid.",
+      "B-01 rested for several hours, disconnected.",
+      "Reading 1 is 12.62 V. Reading 2 is 12.60 V.",
+      "Difference: 12.62 - 12.60 = 0.02 V.",
+      "0.02 V is within the 0.05 V repeat guide.",
+      "Average: (12.62 + 12.60) / 2 = 12.61 V.",
+      "12.61 V sits in the 12.6 V to 12.8 V band.",
+      "Verdict: suggests well charged, not proven healthy."
+    ],
+    "yourTurn": {
+      "question": "B-01 is rested lead-acid. Readings are 12.18 V and 12.16 V. Terminals look clean. What is your verdict?",
+      "answer": "Difference is 0.02 V. Average is 12.17 V. That sits from 12.0 V to below 12.3 V. Verdict: low or partly charged. Charge properly, rest, then re-check. Do not call B-01 dead or healthy."
+    }
+  },
+  "faultScenarios": [
+    {
+      "id": "f1",
+      "title": "Surface charge hides the truth",
+      "symptom": "B-01 reads healthy after charging. L1 and L2 still dim early.",
+      "safetyFirst": "Do not disconnect anything yourself. Keep probes off until setup checks pass.",
+      "testOrder": [
+        "Ask when charging stopped. Record the time.",
+        "Check label type and connected items.",
+        "Inspect terminals without touching connections.",
+        "Measure twice only if setup is safe.",
+        "Label the result 'not rested'. Arrange rested re-check."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "1. Surface charge after charging",
+          "evidence": "High reading soon after charging ended."
+        },
+        {
+          "cause": "2. Lost battery capacity",
+          "evidence": "Lights fade early despite fair voltage."
+        },
+        {
+          "cause": "3. Loose or corroded terminal",
+          "evidence": "Crust, crooked clamp or heat marks."
+        }
+      ],
+      "fix": "Rest B-01 for several hours. Re-measure. Then charge or test as bands direct.",
+      "proveFixed": "Rested readings repeat closely. Verdict matches symptom, or further test is booked.",
+      "escalateIf": "Rested voltage stays unusually high. Charger settings may not suit B-01."
+    },
+    {
+      "id": "f2",
+      "title": "Rests well, collapses under load",
+      "symptom": "B-01 rests near 12.6 V. Lights still cut out early.",
+      "safetyFirst": "Never short B-01 as a load test. Never improvise loads. Supervisor controls load testing.",
+      "testOrder": [
+        "Confirm B-01 truly rested. Record timing.",
+        "Repeat the resting measurement twice.",
+        "Inspect terminals and cable ends closely.",
+        "Record when L1 and L2 dim or cut out.",
+        "Ask supervisor for load or capacity testing."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "1. Worn battery with lost capacity",
+          "evidence": "Fair resting voltage, early cut-out."
+        },
+        {
+          "cause": "2. Bad terminal connection",
+          "evidence": "Corrosion, looseness or heat damage."
+        },
+        {
+          "cause": "3. Charging fault or excess load",
+          "evidence": "Short run time after full charging."
+        }
+      ],
+      "fix": "Charge properly first. Then supervisor runs a proper load or capacity test.",
+      "proveFixed": "Supervised test result is recorded. L1 run time matches supervisor expectation.",
+      "escalateIf": "No supervised test is available. Do not promise a new battery fixes it."
+    },
+    {
+      "id": "f3",
+      "title": "Loose or corroded terminal drops voltage",
+      "symptom": "B-01 voltage looks fair. L1 dims, flickers or cuts out.",
+      "safetyFirst": "Do not wiggle live connections. Do not scrape terminals with metal tools.",
+      "testOrder": [
+        "Inspect both terminals with the torch.",
+        "Note crust colour, clamp angle and insulation.",
+        "Measure twice on clean terminal metal.",
+        "Compare readings; note any wandering display.",
+        "Record findings. Ask supervisor about refitting."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "1. Corrosion adds resistance",
+          "evidence": "White, green or blue crust present."
+        },
+        {
+          "cause": "2. Loose clamp adds resistance",
+          "evidence": "Crooked clamp or pulled cable."
+        },
+        {
+          "cause": "3. Worn battery capacity",
+          "evidence": "Terminals look sound; lights still fail."
+        }
+      ],
+      "fix": "Supervisor makes system safe. Then clean, refit or replace damaged parts.",
+      "proveFixed": "Terminals are clean and secure. Repeat readings stay steady. Lights run normally.",
+      "escalateIf": "Bare conductors could touch. Cable hangs by few strands. Stop and escalate."
+    },
+    {
+      "id": "f4",
+      "title": "Wrong socket or setting reads nonsense",
+      "symptom": "Display shows near zero, overload or wild values. Leads may feel warm.",
+      "safetyFirst": "Lift probes off one at a time. Keep tips apart. Stop for heat or sparks.",
+      "testOrder": [
+        "Put probes down safely, tips apart.",
+        "Check black lead sits in COM.",
+        "Check red lead sits in volts socket.",
+        "Check dial shows DC volts, not AC.",
+        "Inspect leads. Re-measure only when setup passes."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "1. Red lead in current socket",
+          "evidence": "Red plug sits by A or mA marking."
+        },
+        {
+          "cause": "2. AC volts selected",
+          "evidence": "Dial shows wavy-line volts symbol."
+        },
+        {
+          "cause": "3. Poor probe contact",
+          "evidence": "Reading wanders on crust or paint."
+        }
+      ],
+      "fix": "Correct socket and dial. Check fuse only per manual, disconnected. Tag faulty kit.",
+      "proveFixed": "Two steady DC readings repeat closely. Polarity sign matches terminal markings.",
+      "escalateIf": "Sparks, heat, burning smell or blown fuse occurred. Supervisor inspects meter first."
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Set up and agree the job",
+      "action": "Place the multimeter, notebook and torch beside B-01.",
+      "detail": "Say the scope aloud. Measure and record only. Ask what B-01 did last. Note charging, load use and time.",
+      "expected": "Kit is reachable. Scope is agreed.",
+      "ifNot": "If scope is unclear, pause. Ask the supervisor.",
+      "hazard": false
+    },
+    {
+      "id": "s2",
+      "title": "Inspect battery B-01 first",
+      "action": "Look over B-01, its label, terminals and cables.",
+      "detail": "Copy label details exactly. Find moulded plus and minus marks. Never trust cable colour alone. Look for crust, cracks and frayed insulation.",
+      "expected": "Label recorded. Polarity marks identified.",
+      "ifNot": "If marks stay hidden, improve light. Still unsure? Stop and ask.",
+      "hazard": true,
+      "stopRule": "STOP if B-01 is swollen, leaking, hissing, hot or strongly smelling. Do not measure it. Escalate.",
+      "warning": "STOP if B-01 is swollen, leaking, hissing, hot or strongly smelling. Do not measure it. Escalate.",
+      "checkpointId": "c1"
+    },
+    {
+      "id": "s3",
+      "title": "Inspect multimeter and test leads",
+      "action": "Check the case, dial, sockets and both test leads.",
+      "detail": "COM is the common black-lead socket. Red belongs in the volts socket. Current sockets are marked A or mA. Reject cut or loose test leads.",
+      "expected": "Leads sound. Black in COM. Red in volts.",
+      "ifNot": "If red sits in a current socket, move it. Recheck before measuring.",
+      "hazard": true,
+      "stopRule": "STOP if any test lead is damaged. Tag it out of use. Do not measure with it.",
+      "warning": "STOP if any test lead is damaged. Tag it out of use. Do not measure with it.",
+      "checkpointId": "c2"
+    },
+    {
+      "id": "s4",
+      "title": "Check the meter fuse position",
+      "action": "Read the manual section on meter fuses.",
+      "detail": "A fuse is a weak link that melts on excess current. Note its exact rating. Never fit wire, foil or a bigger fuse. Open nothing untaught.",
+      "expected": "Fuse type and rating noted, or marked unknown.",
+      "ifNot": "If fuse state is unknown, record it. Current tests stay unavailable.",
+      "hazard": true,
+      "stopRule": "STOP if the meter is connected to anything. Never open or bypass its fuse.",
+      "warning": "STOP if the meter is connected to anything. Never open or bypass its fuse."
+    },
+    {
+      "id": "s5",
+      "title": "Set DC volts",
+      "action": "Turn the dial to DC volts.",
+      "detail": "DC volts often shows a straight line symbol. AC volts shows a wavy line. Batteries need DC volts. Manual meters: choose 20 V range if fitted.",
+      "expected": "Dial shows DC volts. Range exceeds 12 V.",
+      "ifNot": "If symbols are unclear, stop. Check the manual.",
+      "hazard": true,
+      "stopRule": "STOP if dial shows amps, resistance or continuity. Reset before probes near B-01.",
+      "warning": "STOP if dial shows amps, resistance or continuity. Reset before probes near B-01.",
+      "checkpointId": "c2"
+    },
+    {
+      "id": "s6",
+      "title": "Plan probes and polarity",
+      "action": "Hold each probe by its insulated grip.",
+      "detail": "Polarity means positive and negative identity. Red goes to marked positive. Black goes to marked negative. Keep tips apart. Keep fingers behind guards.",
+      "expected": "Hands planned. Tips apart. Polarity confirmed.",
+      "ifNot": "If terminal marks disagree with covers, stop. Record and ask.",
+      "hazard": true,
+      "stopRule": "STOP if probe tips could touch or bridge terminals. Reset your grip first.",
+      "warning": "STOP if probe tips could touch or bridge terminals. Reset your grip first."
+    },
+    {
+      "id": "s7",
+      "title": "Measure B-01 voltage",
+      "action": "Place probes on the marked terminals and read.",
+      "detail": "Black on clean negative metal. Red on clean positive metal. Hold steady until display settles. Record value and sign. Remove red, then black.",
+      "expected": "Steady reading recorded with its sign.",
+      "ifNot": "If reading wanders, lift probes off. Check contact, sockets and dial.",
+      "hazard": true,
+      "stopRule": "STOP for sparks, heat or burning smell. Remove probes one at a time.",
+      "warning": "STOP for sparks, heat or burning smell. Remove probes one at a time.",
+      "checkpointId": "c3"
+    },
+    {
+      "id": "s8",
+      "title": "Repeat and check polarity",
+      "action": "Repeat the measurement exactly as before.",
+      "detail": "Close readings build trust. Difference above 0.05 V needs explanation. Positive sign should match red on positive. Negative sign needs reporting.",
+      "expected": "Two close readings. Sign matches markings.",
+      "ifNot": "If readings differ widely, check contact. Note switching loads or charging.",
+      "hazard": true,
+      "stopRule": "STOP if sign suggests reversed wiring. Record it. Do not rewire in Job 1.",
+      "warning": "STOP if sign suggests reversed wiring. Record it. Do not rewire in Job 1.",
+      "checkpointId": "c3"
+    },
+    {
+      "id": "s9",
+      "title": "Judge the rest state",
+      "action": "Decide if B-01 truly rested.",
+      "detail": "Resting voltage needs hours without charging or load. Surface charge is temporary high voltage after charging. Connected readings are not resting readings. Label them honestly.",
+      "expected": "Rest state labelled with timing evidence.",
+      "ifNot": "If B-01 was not rested, give no resting verdict.",
+      "hazard": false,
+      "checkpointId": "c4"
+    },
+    {
+      "id": "s10",
+      "title": "Inspect terminals closely",
+      "action": "Inspect each terminal, clamp and cable end.",
+      "detail": "Look for crust, crooked clamps and heat marks. Bad connections lose voltage under load. Do not wiggle live connections. Do not tighten untaught bolts.",
+      "expected": "Terminal condition recorded for both posts.",
+      "ifNot": "If damage looks severe, photograph or sketch it. Escalate.",
+      "hazard": true,
+      "stopRule": "STOP if bare conductors could touch. Report before system use.",
+      "warning": "STOP if bare conductors could touch. Report before system use.",
+      "checkpointId": "c5"
+    },
+    {
+      "id": "s11",
+      "title": "Continuity only when disconnected",
+      "action": "Test continuity on the loose practice cable.",
+      "detail": "Continuity means a complete conducting path. Resistance means opposition to current flow. Both settings send meter test signals. Use them only on disconnected, unpowered parts.",
+      "expected": "Sound cable beeps or reads low. Broken cable reads open.",
+      "ifNot": "If no safe loose cable exists, explain rule instead.",
+      "hazard": true,
+      "stopRule": "STOP if disconnection is uncertain. Never test live parts this way.",
+      "warning": "STOP if disconnection is uncertain. Never test live parts this way.",
+      "checkpointId": "c6"
+    },
+    {
+      "id": "s12",
+      "title": "Write the full record",
+      "action": "Complete the record sheet beside B-01.",
+      "detail": "Write time, label, rest state and connections. Add setting, sockets and both readings. Add terminal condition and unknowns. Never round readings to look better.",
+      "expected": "Another person could repeat your check.",
+      "ifNot": "If a field is unknown, write 'not confirmed'.",
+      "hazard": false
+    },
+    {
+      "id": "s13",
+      "title": "Decide without overclaiming",
+      "action": "Choose one verdict from the decision guide.",
+      "detail": "State of charge means how full B-01 is. State of health means remaining capacity. Voltage hints at charge only. Health needs load or capacity testing.",
+      "expected": "Verdict, limits and next step stated.",
+      "ifNot": "If evidence conflicts, choose further testing.",
+      "hazard": false,
+      "checkpointId": "c4"
+    },
+    {
+      "id": "s14",
+      "title": "Pack away safely",
+      "action": "Switch the multimeter off.",
+      "detail": "Coil test leads loosely. Replace B-01 terminal covers. Leave nothing metal across B-01. Check shared kit back in. Report every fault found.",
+      "expected": "Meter off. Kit complete. B-01 secure.",
+      "ifNot": "If kit is damaged, tag it. Tell supervisor before leaving.",
+      "hazard": false
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "c1",
+      "title": "Is battery B-01 safe to measure?",
+      "howToMeasure": "Inspect B-01 from a short distance. Use the torch. Read the label. Find plus and minus marks.",
+      "expected": "Case intact. No leak, swelling, heat or smell. Marks clear. Label recorded.",
+      "branches": [
+        {
+          "ifYouRead": "B-01 is swollen, leaking, hissing or hot",
+          "likelyCause": "Internal damage or severe overcharging",
+          "checkNext": "Do not measure or move it. Escalate.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Positive and negative marks are unclear",
+          "likelyCause": "Dirt, corrosion or worn mouldings",
+          "checkNext": "Improve light. Still unsure? Stop and ask.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Heavy corrosion or damaged insulation",
+          "likelyCause": "Age, acid fumes or mechanical damage",
+          "checkNext": "Record it. Report it. Do not dismantle here.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Label is missing or unreadable",
+          "likelyCause": "Label worn or removed",
+          "checkNext": "Record type as unknown. Verdict stays provisional.",
+          "stop": false
+        }
+      ],
+      "passCriteria": [
+        "Label copied exactly, or marked unreadable",
+        "Plus and minus marks pointed out",
+        "Damage check spoken aloud"
+      ],
+      "commonFailures": [
+        "Trusting red and black cable colours",
+        "Touching terminals before inspecting"
+      ],
+      "remediation": "Practise label reading on B-01. Retry inspection without touching terminals.",
+      "evidenceRecord": "Record sheet: label line plus terminal sketch."
+    },
+    {
+      "id": "c2",
+      "title": "Is the multimeter set safely?",
+      "howToMeasure": "Check sockets by eye. Black in COM. Red in volts. Dial on DC volts. Range above 12 V.",
+      "expected": "Leads sound. Sockets correct. DC volts set. No low-battery warning ignored.",
+      "branches": [
+        {
+          "ifYouRead": "Red lead sits in A or mA socket",
+          "likelyCause": "Earlier current test; lead never moved",
+          "checkNext": "Move red to volts socket. Recheck dial.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Test lead is cut, loose or melted",
+          "likelyCause": "Wear, heat or pulling damage",
+          "checkNext": "Tag it out of use. Do not measure.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "DC volts symbol is unclear",
+          "likelyCause": "Unfamiliar meter or worn markings",
+          "checkNext": "Stop. Read manual or ask supervisor.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Low-battery warning shows",
+          "likelyCause": "Meter internal battery is flat",
+          "checkNext": "Replace per manual, disconnected. Or swap meter.",
+          "stop": false
+        }
+      ],
+      "passCriteria": [
+        "Black in COM, shown to assessor",
+        "Red in volts socket, shown",
+        "DC volts named before probes move"
+      ],
+      "commonFailures": [
+        "Checking dial but not sockets",
+        "Guessing symbols from another meter"
+      ],
+      "remediation": "Practise socket checks on the bench. Retry full setup aloud.",
+      "evidenceRecord": "Paper sketch of dial and both sockets."
+    },
+    {
+      "id": "c3",
+      "title": "Is the reading steady and repeatable?",
+      "howToMeasure": "Measure B-01 twice. Same clean terminal points. Record both values with sign.",
+      "expected": "Two close readings. Positive sign matches markings. Broad rested range is 11.8 V to 12.8 V.",
+      "branches": [
+        {
+          "ifYouRead": "Minus sign with red on marked positive",
+          "likelyCause": "Marks misread or wiring reversed",
+          "checkNext": "Record it. Report it. Do not rewire.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Reading jumps or keeps changing",
+          "likelyCause": "Poor contact, loose clamp or switching load",
+          "checkNext": "Lift probes off. Check contact and context.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Near zero, or overload such as OL",
+          "likelyCause": "Wrong setting, broken lead or flat battery",
+          "checkNext": "Recheck dial, range and sockets. Measure again.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Sparks, heat or burning smell",
+          "likelyCause": "Short circuit or current-socket mistake",
+          "checkNext": "Remove probes one at a time. Escalate.",
+          "stop": true
+        }
+      ],
+      "passCriteria": [
+        "Both readings written with sign",
+        "Difference worked out in volts",
+        "Probe tips stayed apart throughout"
+      ],
+      "commonFailures": [
+        "Averaging a wandering display mentally",
+        "Pressing probes onto crust or paint"
+      ],
+      "remediation": "Practise firm contact on clean metal. Retry two readings.",
+      "evidenceRecord": "Record sheet: reading 1, reading 2, difference."
+    },
+    {
+      "id": "c4",
+      "title": "What does voltage suggest, and not prove?",
+      "howToMeasure": "Combine voltage, label type and rest state. Use decision guide bands only when rested lead-acid.",
+      "expected": "One cautious verdict. Limits stated. Next step named. Health never claimed from voltage.",
+      "branches": [
+        {
+          "ifYouRead": "Rested lead-acid reads 12.6 V to 12.8 V",
+          "likelyCause": "Consistent with well charged",
+          "checkNext": "Record charge suggestion. Dim lights need further tests.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Rested lead-acid reads 12.3 V to below 12.6 V",
+          "likelyCause": "Partly charged, or type variation",
+          "checkNext": "Charge properly. Rest. Re-check. Quote no percentage.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Rested lead-acid reads 12.0 V to below 12.3 V",
+          "likelyCause": "Low or partly charged",
+          "checkNext": "Charge properly. Rest. Re-check before judging.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Rested lead-acid reads 11.8 V to below 12.0 V",
+          "likelyCause": "Very low; damage risk grows",
+          "checkNext": "Stop normal use. Seek supervisor assessment.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Rested lead-acid reads below 11.8 V",
+          "likelyCause": "Deeply discharged, damaged or failed cell",
+          "checkNext": "Escalate. Supervisor decides charging or testing.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Voltage is high soon after charging",
+          "likelyCause": "Surface charge inflates reading",
+          "checkNext": "Label not rested. Rest several hours. Re-measure.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Battery is lithium or type unknown",
+          "likelyCause": "Lead-acid bands do not apply",
+          "checkNext": "Use label or manual guidance only.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Reading was taken while connected",
+          "likelyCause": "Charging holds up; loads pull down",
+          "checkNext": "Label connected-system. Arrange rested re-check.",
+          "stop": false
+        }
+      ],
+      "passCriteria": [
+        "Band named from decision guide",
+        "Rest state evidence stated",
+        "'Cannot prove health' said aloud"
+      ],
+      "commonFailures": [
+        "Calling B-01 dead from one reading",
+        "Applying lead-acid bands to lithium"
+      ],
+      "remediation": "Practise verdicts on worked examples. Retry with new readings.",
+      "evidenceRecord": "Written verdict: suggests, cannot prove, next step."
+    },
+    {
+      "id": "c5",
+      "title": "Are B-01 terminals sound?",
+      "howToMeasure": "Probes down. Torch on each terminal. Check crust, clamp angle, insulation and heat marks.",
+      "expected": "Terminals clean or lightly marked. Clamps square. Insulation intact. Covers noted.",
+      "branches": [
+        {
+          "ifYouRead": "White, green or blue crust present",
+          "likelyCause": "Acid fumes, age or poor connection",
+          "checkNext": "Record terminal and severity. Supervisor plans cleaning.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Clamp loose, crooked or cable frayed",
+          "likelyCause": "Vibration, poor fitting or damage",
+          "checkNext": "Report promptly. Bare conductors? Stop.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Insulation melted or discoloured",
+          "likelyCause": "Heating from bad connection or short",
+          "checkNext": "Record it. Report before heavy use.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Terminals clean, secure and covered",
+          "likelyCause": "Connections look sound",
+          "checkNext": "Record sound appearance. Load faults remain possible.",
+          "stop": false
+        }
+      ],
+      "passCriteria": [
+        "Both terminals described separately",
+        "Crust and clamp angle noted",
+        "No live connection wiggled"
+      ],
+      "commonFailures": [
+        "Blaming battery before checking terminals",
+        "Scraping live terminals with metal"
+      ],
+      "remediation": "Practise terminal sketches from photos. Retry inspection aloud.",
+      "evidenceRecord": "Paper sketch of both B-01 terminals."
+    },
+    {
+      "id": "c6",
+      "title": "Continuity and resistance used safely?",
+      "howToMeasure": "Use loose disconnected cable only. Touch tips together first. Then test cable ends.",
+      "expected": "Learner explains meter test signal. Sound cable shows continuity. Broken cable reads open.",
+      "branches": [
+        {
+          "ifYouRead": "Disconnection is uncertain",
+          "likelyCause": "Hidden wiring may reach a supply",
+          "checkNext": "Do not test. Treat as live.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Continuity shows with tips apart",
+          "likelyCause": "Wrong setting or meter fault",
+          "checkNext": "Separate leads. Recheck dial. Tag if faulty.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Disconnected cable reads open",
+          "likelyCause": "Broken conductor or poor contact",
+          "checkNext": "Wipe ends. Retest firmly. Record fault.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Small resistance value keeps shifting",
+          "likelyCause": "Lead and contact resistance dominate",
+          "checkNext": "Record as approximate. Do not over-claim.",
+          "stop": false
+        }
+      ],
+      "passCriteria": [
+        "Disconnection proven before testing",
+        "Tips-together check done first",
+        "Live-testing ban explained aloud"
+      ],
+      "commonFailures": [
+        "Testing continuity across B-01",
+        "Trusting tiny resistance numbers exactly"
+      ],
+      "remediation": "Practise on loose cables only. Retry rule explanation.",
+      "evidenceRecord": "Notebook line: cable tested, result, disconnection proof."
+    }
+  ],
+  "recordSheet": [
+    {
+      "field": "Date and start time",
+      "example": "Example: 09:10, training day 1",
+      "why": "Links readings to charging and use."
+    },
+    {
+      "field": "Customer and battery label",
+      "example": "Mrs Ncube story; battery B-01",
+      "why": "Stops mix-ups between batteries."
+    },
+    {
+      "field": "Label type and rating",
+      "example": "Copy the B-01 label exactly",
+      "why": "Bands depend on battery type."
+    },
+    {
+      "field": "Rest state",
+      "example": "Rested / just charged / just used",
+      "why": "Resting bands need a rested battery."
+    },
+    {
+      "field": "Connected items",
+      "example": "Nothing connected; L1 and L2 off",
+      "why": "Charging or loads change voltage."
+    },
+    {
+      "field": "Multimeter setting and sockets",
+      "example": "DC volts; red in volts, black in COM",
+      "why": "Proves the setup was safe."
+    },
+    {
+      "field": "Reading 1 and reading 2",
+      "example": "Example: 12.62 V and 12.60 V",
+      "why": "Shows repeatability and polarity."
+    },
+    {
+      "field": "Terminals and verdict",
+      "example": "Clean and secure; verdict plus next step",
+      "why": "Connections can mimic battery faults."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "mistake": "Red lead left in current socket",
+      "whyItMatters": "Meter can act like a short circuit. Fuse, leads and hands suffer.",
+      "doInstead": "Check sockets by eye every time. Store meter switched off."
+    },
+    {
+      "mistake": "Resistance or continuity across B-01",
+      "whyItMatters": "Meter sends its own test signal. Live battery damages meter. Reading means nothing.",
+      "doInstead": "Use DC volts on live parts. Test disconnected parts only."
+    },
+    {
+      "mistake": "Current setting across terminals",
+      "whyItMatters": "Current is measured in series, never across supply. Across B-01 it shorts.",
+      "doInstead": "Do not measure current in Job 1."
+    },
+    {
+      "mistake": "Judging B-01 minutes after charging",
+      "whyItMatters": "Surface charge inflates voltage. Weak battery looks healthy.",
+      "doInstead": "Label not rested. Rest hours. Measure again."
+    },
+    {
+      "mistake": "Calling B-01 dead or perfect",
+      "whyItMatters": "Voltage hints at charge. It cannot prove capacity or health.",
+      "doInstead": "Give cautious verdict plus next test."
+    },
+    {
+      "mistake": "Lead-acid bands for every battery",
+      "whyItMatters": "Lithium voltages differ. Wrong table gives confident errors.",
+      "doInstead": "Read label first. Record unknown types honestly."
+    },
+    {
+      "mistake": "Probes on crust, paint or plastic",
+      "whyItMatters": "Poor contact makes readings wander or lie.",
+      "doInstead": "Use clean terminal metal. Hold firmly. Repeat reading."
+    },
+    {
+      "mistake": "Writing only a bare number",
+      "whyItMatters": "No context means no fair comparison later.",
+      "doInstead": "Record label, time, rest state and both readings."
+    },
+    {
+      "mistake": "Metal resting across terminals",
+      "whyItMatters": "Short current heats metal fast. Burns and damage follow.",
+      "doInstead": "Remove jewellery. Keep tools and tips apart."
+    }
+  ],
+  "practiceVariation": {
+    "title": "Battery B-01 in two states",
+    "task": "Supervisor presents B-01 twice, states hidden. One state is rested. Other is recently charged or used. Repeat full checks each time. Write verdict, limits and next step.",
+    "successLooksLike": "Both records stand alone. Sockets checked every time. Rest state labelled correctly. No health overclaim. Kit checked back in."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "capture": "Photograph B-01 label, or copy it exactly",
+      "artefact": "Label transcription with type and rating",
+      "withoutCamera": "Paper copy of every label line",
+      "why": "Shows verdict used actual battery type."
+    },
+    {
+      "id": "e2",
+      "capture": "Photograph dial and lead sockets before measuring",
+      "artefact": "Dial-and-sockets photograph",
+      "withoutCamera": "Paper sketch of dial and sockets",
+      "why": "Shows safe setup before probe contact."
+    },
+    {
+      "id": "e3",
+      "capture": "Written record: both readings, sign, time, rest state",
+      "artefact": "Completed record sheet for B-01",
+      "withoutCamera": "Record sheet itself is paper evidence",
+      "why": "Shows repeatability plus interpretation context."
+    },
+    {
+      "id": "e4",
+      "capture": "Photograph both terminals and cable ends",
+      "artefact": "Terminal photographs, positive and negative",
+      "withoutCamera": "Paper sketch of both terminals",
+      "why": "Shows connection faults were checked."
+    },
+    {
+      "id": "e5",
+      "capture": "Written verdict for Mrs Ncube",
+      "artefact": "Verdict note: suggests, cannot prove, next step",
+      "withoutCamera": "Handwritten verdict note",
+      "why": "Shows honest judgement without overclaiming."
+    },
+    {
+      "id": "e6",
+      "capture": "Note unknowns, stop conditions and near-misses",
+      "artefact": "Unknowns and stop-condition note",
+      "withoutCamera": "Handwritten unknowns note",
+      "why": "Shows safe working and helps next visitor."
+    }
+  ],
+  "signOff": {
+    "level": "practised",
+    "statement": "Target level: practised. Learner explained theory before touching kit. Learner measured B-01 safely twice. Learner recorded context and honest limits. This does not qualify unsupervised battery work.",
+    "assessorChecks": [
+      "Hear ready-gate explanations before kit handling.",
+      "Watch socket and dial checks before contact.",
+      "Ask why amps and continuity short or damage.",
+      "Observe grips, tip spacing and firm contact.",
+      "Check record: label, rest state, both readings.",
+      "Question verdict: charge, health, surface charge.",
+      "Confirm meter off, covers on, kit returned."
+    ]
+  },
+  "review": {
+    "status": "needs-practitioner-review",
+    "note": "Practitioner review required before learner use. Bands are broad and conditional. Glossary needs Shona/Ndebele translation review. No prices, brands or regulations stated.",
+    "confirmItems": [
+      "Confirm rested lead-acid bands, including 11.8 V boundary.",
+      "Confirm several-hours rest and surface-charge guidance.",
+      "Confirm 0.05 V repeat-reading guide for local meters.",
+      "Confirm 20 V manual range advice for local meters.",
+      "Confirm fuse guidance against meters learners will meet.",
+      "Confirm continuity practice cable and supervision boundary.",
+      "Confirm supervised load-test boundary in fault f2.",
+      "Confirm six-cell teaching values, including 10.6 V example.",
+      "Review glossary for Shona/Ndebele translation."
+    ]
+  },
+  "offlineNotes": [
+    "Print pack and record sheets before travelling.",
+    "Save meter manual photographs offline beforehand.",
+    "Paper records survive flat phone batteries.",
+    "Unknown battery type means deferred verdict."
+  ],
+  "scope": {
+    "inScope": [
+      "Explain theory before touching kit",
+      "Inspect multimeter and test leads",
+      "Measure and record B-01 voltage",
+      "Inspect terminals; give cautious verdict"
+    ],
+    "outOfScope": [
+      "Disconnecting, charging or replacing batteries",
+      "Opening equipment or household AC wiring",
+      "Declaring health from voltage alone"
+    ],
+    "limits": [
+      "Voltage hints at charge, not capacity",
+      "Connected readings are not resting readings",
+      "Lithium needs its own guidance"
+    ]
+  },
+  "kitTier": "shared-training-kit",
+  "kitNotes": "Shared training kit: supervisor-checked multimeter, sound test leads, battery B-01. L1 and L2 wait for Job 2. No customer battery gets disconnected.",
+  "glossary": [
+    {
+      "term": "Multimeter",
+      "plainMeaning": "Hand meter measuring voltage, current and resistance.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Test lead",
+      "plainMeaning": "Insulated wire linking meter to probe.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Probe",
+      "plainMeaning": "Pointed metal tip on a test lead.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "COM",
+      "plainMeaning": "Common socket, normally for black test lead.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "DC volts",
+      "plainMeaning": "Direct-current voltage setting for batteries.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Terminal",
+      "plainMeaning": "Metal battery post for cable connection.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Polarity",
+      "plainMeaning": "Which terminal is positive or negative.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Resting voltage",
+      "plainMeaning": "Voltage after hours without charging or load.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Surface charge",
+      "plainMeaning": "Temporary high voltage after charging.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "State of charge",
+      "plainMeaning": "How full the battery is now.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "State of health",
+      "plainMeaning": "How much original capacity remains.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Capacity",
+      "plainMeaning": "Charge battery can deliver, often amp-hours.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Continuity",
+      "plainMeaning": "Complete conducting path between two points.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Resistance",
+      "plainMeaning": "Opposition to current flow, in ohms.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Open circuit",
+      "plainMeaning": "Broken loop; no current flows.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Short circuit",
+      "plainMeaning": "Unwanted near-zero-resistance path; huge current.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Fuse",
+      "plainMeaning": "Weak link melting on excess current.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Load",
+      "plainMeaning": "Device drawing current, such as L1.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "Series",
+      "plainMeaning": "Parts joined end to end; voltages add.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "d1",
+      "kind": "battery-probes",
+      "title": "Probes on battery B-01",
+      "caption": "Black in COM to negative. Red in volts socket to positive. Tips apart.",
+      "altText": "Battery B-01 with black lead to negative terminal, red lead to positive terminal, multimeter set to DC volts."
+    }
+  ]
+}

@@ -1,0 +1,717 @@
+{
+  "id": "job-09-capstone-full-job",
+  "version": "0.4.0",
+  "sequence": 9,
+  "stage": "Prove the full job",
+  "title": "Capstone: the full job, start to hand over",
+  "subtitle": "Understand first. Then run Mrs Ncube's whole job on rig R-01, under supervision, and hand over with honest limits.",
+  "pathway": "Solar Installer and Fault-Finder",
+  "estimatedMinutes": 300,
+  "difficulty": "advanced",
+  "prerequisites": ["job-08-service-visit"],
+  "scope": {
+    "inScope": [
+      "Interview Mrs Ncube, audit loads and size the system on paper",
+      "Plan the job, assess risks and write a parts list from labels",
+      "Build the full DC system and inverter on practice rig R-01",
+      "Prove charging, DC loads and isolated AC loads by measurement",
+      "Find one supervisor-seeded fault and judge one customer change",
+      "Hand over records, teach back safe use and state honest limits"
+    ],
+    "outOfScope": [
+      "No roof work, roof mounting or work at height in this job",
+      "No grid connection, grid tie or backfeed of any kind, ever",
+      "No house wiring, distribution board work or fixed AC wiring",
+      "No licence claim, licence substitute or unsupervised customer work",
+      "No earthing or neutral design beyond manual and supervisor direction",
+      "No price, sale promise or yield promise from practice figures"
+    ],
+    "limits": [
+      "Observed capstone on rig R-01 only, with a supervisor present throughout",
+      "Critical fail: safety gate skipped, protection bypassed, polarity unchecked or invented readings",
+      "Any critical fail stops the capstone at once. Remediation and retry come later.",
+      "Practice figures are labelled practice. Real labels and manuals always win.",
+      "Completion claims supervised practice-rig skill only. It is not a licence.",
+      "Roof, grid and house wiring work stays outside this job and this claim"
+    ]
+  },
+  "kitTier": "shared-training-kit",
+  "kitNotes": "Shared labelled kit on rig R-01. Panels P-01 and P-02. Controller C-02. Batteries B-01 and B-02. Inverter I-01 and fridge FR-01. Lamps L1 and L2. Fuses F1, F2, F3 and F4. Manuals, meter and record sheets. Practice labels differ from real kit. Real labels win.",
+  "customerSituation": "Mrs Ncube returns for the full job. Earlier jobs checked B-01, wired L1 and L2 and built rig R-01. Later jobs sized her system and proved I-01. Now you run the whole job start to finish. You interview her, audit loads and size on paper. You build the full rig and prove it. Mid-job, she will ask for one new load. Your supervisor will seed one safe fault. Nothing connects to her house. Nothing connects to the grid.",
+  "finishedResult": "The full rig runs under supervision. P-01 and P-02 in series feed C-02. C-02 charges the B-01 and B-02 bank. L1 and L2 light from the DC side. I-01 runs TV, fan and FR-01 as isolated loads. Charging, polarity, protection and currents are measured and recorded. The seeded fault is found and proved fixed. The new load request is judged from sums, not pressure. Mrs Ncube can teach back safe use and limits. Your evidence portfolio shows every claim. The claim stays honest: supervised practice-rig skill, not a licence.",
+  "story": {
+    "continuity": "Mrs Ncube's lights dimmed early. Job 1 checked B-01. Job 2 wired L1 and L2. Jobs 3 and 5 built the DC rig. Job 4 sized 600 Wh per day. Job 6 proved I-01 and FR-01. Jobs 7 and 8 added fault-finding and service care. Job 9 joins every skill into one observed job.",
+    "customerGoal": "Mrs Ncube wants lights, TV, a fan, phones, a router and FR-01. She wants to know what runs, for how long, and what must wait. She wants no flat battery each morning. She also wants straight answers when she asks for more.",
+    "handoverGoal": "Show the audit, sums, readings and limits. Let Mrs Ncube teach back safe use in her own words. State what this capstone does not prove. Refuse roof, grid and house wiring work clearly. Leave her a copy of the record."
+  },
+  "timePlan": [
+    { "phase": "Understand first", "minutes": 45, "note": "Theory phase only. Explain each idea back. Touch no kit yet." },
+    { "phase": "Before you start", "minutes": 35, "note": "Interview, audit, sizing, parts list, risk check and safety gate." },
+    { "phase": "Do the job", "minutes": 120, "note": "Build DC side, then I-01. Prove polarity and protection as you go." },
+    { "phase": "Prove it", "minutes": 65, "note": "Prove charging and loads. Find seeded fault. Judge customer change." },
+    { "phase": "Hand over", "minutes": 35, "note": "Teach-back, records, honest claim, shutdown and kit check-in." }
+  ],
+  "customerScripts": {
+    "start": [
+      "Mrs Ncube, today we run the whole job on the practice rig.",
+      "First I will ask about your real loads and hours.",
+      "Then I will show the sums before I touch any kit.",
+      "Nothing today connects to house wiring or the grid."
+    ],
+    "faultFound": [
+      "I found a fault, so I have stopped and made the rig safe.",
+      "This one test cannot prove the whole system is healthy.",
+      "I will show you the reading and the next safe test.",
+      "I cannot prove it is fixed until we retest under load."
+    ],
+    "handover": [
+      "Today I proved this system on the practice rig, under supervision.",
+      "That shows supervised practice-rig skill. It is not a licence.",
+      "It does not prove roof work, grid work or house wiring.",
+      "Your load is 600 Wh per day, with cloudy-day cuts agreed.",
+      "Please show me back how you will use it each evening."
+    ],
+    "escalate": [
+      "I cannot prove that change is safe from these sums.",
+      "I will not just connect a new load and hope it holds.",
+      "We can defer it, cut other loads, or resize the system.",
+      "I must refuse roof, grid and house wiring work today.",
+      "A supervisor must decide the next step with you."
+    ]
+  },
+  "recordSheet": [
+    { "field": "Customer interview: loads, hours and future wishes", "example": "Mrs Ncube confirms lamps, TV, fan, phones, router, FR-01", "why": "Proves the audit came from her real habits" },
+    { "field": "Load audit lines and daily total", "example": "100 + 160 + 120 + 100 + 120 = 600 Wh per day", "why": "Shows every watt-hour behind the design" },
+    { "field": "Losses, usable energy and autonomy", "example": "600 Wh ÷ 0.75 = 800 Wh; usable 720 Wh; 0.9 day", "why": "Labels practice assumptions and the cloudy limit" },
+    { "field": "Parts list from labels and manuals", "example": "P-01, P-02, C-02, B-01, B-02, I-01, FR-01, L1, L2", "why": "Proves parts were matched, not guessed" },
+    { "field": "Risk assessment and safety gate result", "example": "Risks listed, controls named, gate passed and signed", "why": "Shows the gate was passed before touch" },
+    { "field": "String voltage, limit and margin", "example": "Corrected Voc 51.6 V; limit 75 V; margin 23.4 V", "why": "Proves the cold-voltage check was done" },
+    { "field": "Polarity and fuse checks F1 to F4", "example": "Each polarity meter-proved; each fuse fitted last in its run", "why": "Shows protection was never bypassed" },
+    { "field": "Charging and load readings with times", "example": "Charge state, bank volts, L1, L2, TV, fan, FR-01 noted", "why": "Proves the rig worked by measurement" },
+    { "field": "Seeded fault: symptom, tests, fix, retest", "example": "Fault found by safe test order and proved fixed", "why": "Shows fault-finding skill, not luck" },
+    { "field": "Customer change, decision and teach-back", "example": "New 300 Wh refused or deferred; teach-back passed", "why": "Shows judgement and honest handover" }
+  ],
+  "kitCheck": {
+    "checkOut": [
+      "P-01, P-02, C-02, B-01, B-02 and I-01 labels match the parts list.",
+      "Manuals for C-02 and I-01 present, readable and open at key pages.",
+      "F1, F2, F3, F4 and holders checked for stated DC ratings.",
+      "L1, L2, TV, fan and FR-01 labels read. Leads and plugs sound.",
+      "Meter leads sound. Record sheets, labels and covers ready."
+    ],
+    "checkIn": [
+      "Loads off and unplugged. I-01 off. Rig shut down in manual order.",
+      "Panels covered or left as supervisor directs. No lead can feed a house circuit.",
+      "Cables, lugs, terminals and fuses show no heat damage.",
+      "All labelled kit counted back in. Damage or loss reported at once.",
+      "Evidence portfolio complete, signed and copied for Mrs Ncube."
+    ]
+  },
+  "outcomeSummary": [
+    "Whole job run observed, from interview to hand over",
+    "Audit, sizing and matching sums shown and rechecked",
+    "Full rig built with polarity and protection proved",
+    "Seeded fault found; customer change judged from sums",
+    "Honest supervised claim stated, with teach-back passed"
+  ],
+  "guideRequirements": { "sizing": true, "matching": true },
+  "canDoAfter": [
+    "Interview a customer and audit loads with honest hours",
+    "Size panel, bank, controller and inverter from one energy balance",
+    "Plan sequence, risks, parts and evidence before touching kit",
+    "Build and prove the full practice rig under supervision",
+    "Find a seeded fault with a safe, recorded test order",
+    "Refuse, defer or resize when a new load breaks the sums",
+    "Hand over with teach-back, records and an honest claim"
+  ],
+  "theoryPhase": {
+    "title": "Understand first: theory before touch",
+    "intro": "Do not touch P-01, B-01, C-02 or I-01 yet. Learn only theory that changes a decision in this capstone. Explain each idea back in your own words. Your supervisor must pass the ready gate before kit work starts.",
+    "sections": [
+      {
+        "id": "t1",
+        "title": "The whole-system energy balance",
+        "concept": "A solar system is one energy balance, not separate parts. Panels make energy each day. The controller guards charging into the bank. The bank stores energy for evening use. Loads spend that stored energy, hour by hour. Losses take a share at every step. Cable, controller, battery and inverter losses all count. If daily load beats daily supply, the bank falls. If evening load beats usable storage, lights die early. Watts show power now. Watt-hours show energy over time. Sizing must use watt-hours, never watts alone.",
+        "example": "Mrs Ncube uses 600 Wh per day in total. Practice losses raise the need to 800 Wh. Her B-01 and B-02 bank gives 720 Wh usable. Panels P-01 and P-02 total 280 W class. That set gives 0.9 day autonomy on practice figures. Cloudy days still need agreed load cuts.",
+        "misconception": "Wrong idea: a big panel alone fixes a flat battery. A big panel cannot store night energy. A big bank alone cannot make daily energy either. Panel, bank, controller and loads must balance together. One strong part cannot hide one weak part for long.",
+        "paysOffAt": "Pays off at step s3, checkpoint c1 and fault f3, when sums fail.",
+        "checkQuestions": [
+          {
+            "question": "Mrs Ncube uses 600 Wh per day. Why must the system make 800 Wh?",
+            "answer": "Practice losses take a share. 600 Wh ÷ 0.75 = 800 Wh per day.",
+            "explanation": "Losses in cables, controller, battery and inverter use part of the energy. The panels must replace load energy plus those losses. That is why need beats load in honest sums. Show this line to Mrs Ncube."
+          },
+          {
+            "question": "The bank gives 720 Wh usable. Does that prove a full cloudy day?",
+            "answer": "No. Autonomy is 720 Wh ÷ 800 Wh = 0.9 day on practice figures.",
+            "explanation": "Usable energy is less than nominal energy. The 0.9 day figure leaves no full spare day. Mrs Ncube must accept cloudy-day cuts or a bigger bank. Record her choice in writing."
+          }
+        ]
+      },
+      {
+        "id": "t2",
+        "title": "Planning and sequence: paper before parts",
+        "concept": "Good sequence prevents most capstone faults before they happen. Interview comes before audit. Audit comes before sizing. Sizing comes before the parts list. Matching comes before any cable is connected. Risk checks and the safety gate come before touch. Build order then follows manuals, fuses out first. Polarity is proved before each fuse goes in. Loads are proved in small steps, not all at once. Records are written as you go, not from memory. A written plan lets your supervisor assess each phase clearly.",
+        "example": "You audit Mrs Ncube before choosing any part today. Her 600 Wh load sets the 280 W panel class. Labels then confirm P-01, P-02 and C-02 match. Only then do you build bank, string and I-01. Each phase leaves a record your assessor can check.",
+        "misconception": "Wrong idea: fast hands prove a good installer. Speed without sequence hides missed checks. One reversed lead can undo an hour of neat work. Assessors reward calm order, clear records and safe stops. Slow and proved beats fast and lucky, every time.",
+        "paysOffAt": "Pays off at step s5, checkpoint c2 and every build step after it.",
+        "checkQuestions": [
+          {
+            "question": "Why does the parts list come after sizing, not before it?",
+            "answer": "Sizing sets the class each part must meet. Labels then prove the part fits.",
+            "explanation": "A part chosen first may be too small or wrongly matched. Sizing from the audit gives each part a clear test. Unknown or short parts then stop the job early. That protects money and kit alike."
+          },
+          {
+            "question": "A cable run looks neat, but polarity was never meter-checked. Pass or fail?",
+            "answer": "Fail. Polarity unchecked is a critical fail in this capstone.",
+            "explanation": "Neat work can still be reversed work. Only a meter reading proves polarity before a fuse goes in. Skipping that proof risks kit, people and the whole job. Record the reading before fitting fuses."
+          }
+        ]
+      },
+      {
+        "id": "t3",
+        "title": "Risk assessment before you touch kit",
+        "concept": "Risk assessment means naming harm before it can happen. List each task in your plan, one by one. Ask what could hurt people, kit or the customer. Battery banks can drive huge fault current. Panel strings stay live in daylight. Inverter AC output can give a fatal shock. Loose joints heat under load. Then name a control for each risk. Controls include covers, fuses out, polarity checks and supervision. If a control is missing, work stops. The safety gate records that every control is ready.",
+        "example": "P-01 and P-02 stay covered while you join the string. Fuses stay out while you connect bank leads. You prove polarity before F2 and F3 go in. I-01 loads stay unplugged until F4 is fitted last. Each control matches one named risk.",
+        "misconception": "Wrong idea: 12 V work needs no risk assessment. The bank can melt cable and start fires. The string voltage is far above 12 V in daylight. I-01 AC output adds shock risk on top. Low voltage never means low risk here.",
+        "paysOffAt": "Pays off at step s6, checkpoint c2 and fault f4, polarity caught at the gate.",
+        "checkQuestions": [
+          {
+            "question": "What makes a risk assessment real, not just words on paper?",
+            "answer": "Each risk has a named control, checked before work starts.",
+            "explanation": "A list without controls changes nothing on the rig. Covers, fuses out and meter checks must be seen in place. The safety gate fails if any control is missing. Walk the rig and point to each control."
+          },
+          {
+            "question": "The safety gate cannot pass because a manual is missing. What do you do?",
+            "answer": "Stop. Do not touch kit until the manual is present and read.",
+            "explanation": "Safety gate skipped is a critical fail in this capstone. Manual limits decide matching, order and settings. Guessing those limits puts people and kit at risk. The assessor records the stop honestly."
+          }
+        ]
+      },
+      {
+        "id": "t4",
+        "title": "Evidence portfolio: proof, not memory",
+        "concept": "Your evidence portfolio is the job record an assessor can trust. It holds the interview, audit and sizing sums. It holds labels, matching checks and risk controls. It holds polarity, charging and load readings with times. It holds the seeded fault tests and retest. It holds the customer change decision and teach-back result. Each claim needs a reading, sum or signed note behind it. Write values as you measure them, never later. Invented readings destroy trust in every other page. Paper records count fully without a camera.",
+        "example": "Your portfolio shows 600 Wh, 800 Wh and 720 Wh sums. It shows corrected Voc 51.6 V against the 75 V limit. It shows 470 W worst start and 49 A at 500 W. It shows the 180 Wh shortfall decision in writing.",
+        "misconception": "Wrong idea: a working rig proves every step was safe. Lights can work after a skipped polarity check. Memory also fades and rounds numbers kindly. Assessors can only mark evidence they can see. No record means no proof, however well it ran.",
+        "paysOffAt": "Pays off at checkpoint c6, step s19 and fault f1, the seeded fault record.",
+        "checkQuestions": [
+          {
+            "question": "A reading was not written down. Can you fill it in from memory later?",
+            "answer": "No. Remeasure it, or record it as not taken.",
+            "explanation": "Invented readings are a critical fail in this capstone. Memory is not a meter, and guesses are not evidence. Honest gaps can be remeasured under supervision. That keeps the whole portfolio trustworthy."
+          },
+          {
+            "question": "Why does the portfolio need times beside charging and load readings?",
+            "answer": "Times show sequence, sun state and load state for each reading.",
+            "explanation": "A voltage alone can mislead an assessor or customer. Time and load state explain why volts rose or fell. That context separates flat bank from normal sag. Assessors need that story behind each number."
+          }
+        ]
+      },
+      {
+        "id": "t5",
+        "title": "Scope limits: escalate or refuse",
+        "concept": "A scope limit is the edge of work you may claim. Inside scope, you work to plan and prove results. Outside scope, you stop, escalate or refuse clearly. Escalate means hand the decision to your supervisor. Refuse means say no and explain the risk plainly. Customer pressure never moves a scope limit. Money offered never moves it either. New loads, roof work and house wiring all test limits. Judgement at the edge is part of the job. Assessors watch this phase as closely as wiring.",
+        "example": "Mrs Ncube asks for a new 100 W load mid-job. Three hours daily adds 300 Wh to her load. Her total jumps from 600 Wh to 900 Wh. That beats 720 Wh usable by 180 Wh. You defer, cut other loads, or resize first.",
+        "misconception": "Wrong idea: saying yes proves good customer service. A yes that flattens the bank harms Mrs Ncube nightly. It also hides a design fault behind polite words. Honest refusal with options serves her far better. Clear limits protect trust as well as kit.",
+        "paysOffAt": "Pays off at step s18, checkpoint c6 and fault f2, the customer change.",
+        "checkQuestions": [
+          {
+            "question": "A new load adds 300 Wh and breaks the sums. What are your options?",
+            "answer": "Refuse or defer it, cut other loads, or resize the system first.",
+            "explanation": "Connecting first and hoping is never an option. The 180 Wh shortfall means the bank cannot carry the new total. A supervisor must agree any resized design. Record the decision with Mrs Ncube present."
+          },
+          {
+            "question": "Mrs Ncube offers extra pay for house wiring today. What do you say?",
+            "answer": "Refuse clearly. House wiring is outside this job and my claim.",
+            "explanation": "Pay does not change scope, skill evidence or risk. House wiring needs work this capstone does not prove. Escalate the request to a supervisor instead. Offer safe help inside scope meanwhile."
+          }
+        ]
+      },
+      {
+        "id": "t6",
+        "title": "What completion does and does not claim",
+        "concept": "Completion must claim exactly what was observed, nothing more. This capstone observes one full job on rig R-01. A supervisor watches planning, build, proving and handover. Passing shows supervised practice-rig skill across the pathway. It does not show unsupervised customer work. It does not prove roof mounting or work at height. It does not prove grid connection or house wiring. It is not a licence and never replaces one. Honest wording protects customers from false trust. It also protects you from work beyond your evidence.",
+        "example": "You may say you built and proved this rig under supervision. You may show the portfolio behind that claim. You may not claim roof, grid or house wiring skill. You may not call the capstone a licence. Mrs Ncube hears both halves at handover.",
+        "misconception": "Wrong idea: passing once means every site is now safe. Real sites add roofs, old wiring and unknown loads. Practice labels also differ from real kit labels. Each new site needs fresh audit, matching and judgement. One observed rig job cannot cover all of that.",
+        "paysOffAt": "Pays off at step s19, checkpoint c6 and the sign-off statement.",
+        "checkQuestions": [
+          {
+            "question": "What exact claim does passing this capstone support?",
+            "answer": "Supervised practice-rig skill on one observed full job, with evidence.",
+            "explanation": "The claim matches what the assessor actually saw. It covers interview, sizing, build, proving and handover on R-01. Wider claims need wider observed evidence. Say the claim exactly as written here."
+          },
+          {
+            "question": "Can you now wire a house alone because the capstone passed?",
+            "answer": "No. House wiring, roof and grid work stay outside the claim.",
+            "explanation": "This job never observed those tasks or their risks. Claiming them would mislead customers and endanger people. Escalate such work to a supervisor every time. Refusal protects the customer as well."
+          }
+        ]
+      },
+      {
+        "id": "t7",
+        "title": "Customer teach-back: proof she can use it",
+        "concept": "Teach-back means the customer explains safe use in her own words. You teach first, in short plain steps. Then Mrs Ncube shows you back without prompts. She states daily load limits and cloudy-day cuts. She shows load order, switches and warning signs. She states what she must never connect or change. Gaps are your teaching gaps, not her failure. Reteach the gap, then ask her to show it again. Record the result honestly in the portfolio. A nod is not teach-back. Her own words are the evidence.",
+        "example": "Mrs Ncube states her 600 Wh daily load limit aloud. She names TV cuts on cloudy days without prompting. She shows L1, L2 and I-01 load order correctly. She states the new load must wait for resizing. You record teach-back passed, with date and signature.",
+        "misconception": "Wrong idea: a signed handover sheet proves understanding. People sign papers they have not understood. Politeness can also hide confusion in the moment. Teach-back exposes gaps while you can still fix them. That protects the bank every night after you leave.",
+        "paysOffAt": "Pays off at step s19, checkpoint c6 and fault f2, the customer change.",
+        "checkQuestions": [
+          {
+            "question": "Mrs Ncube nods at every point but cannot explain cloudy-day cuts. Passed?",
+            "answer": "No. Reteach the cuts, then ask her to show them back.",
+            "explanation": "Nodding is not evidence of understanding. Teach-back needs her own words and actions. Recording a pass she did not show would be invented evidence. Reteach each gap, then test again kindly and calmly."
+          },
+          {
+            "question": "Why must teach-back cover loads she must never add alone?",
+            "answer": "One added load can break the energy balance and flatten the bank.",
+            "explanation": "The 300 Wh change showed how fast sums break. Mrs Ncube must know new loads need fresh sizing first. That one habit protects her system nightly. She must state it back unaided."
+          }
+        ]
+      }
+    ],
+    "readyGate": [
+      "Explain the 600 Wh, 800 Wh and 720 Wh energy balance without prompting.",
+      "State the job sequence from interview to teach-back, in order.",
+      "Name key risks and the control checked for each one.",
+      "State all four critical fails and the stop-and-retry result.",
+      "Judge the 300 Wh customer change from the 180 Wh shortfall.",
+      "State the honest claim: supervised rig skill, not a licence."
+    ]
+  },
+  "tools": [
+    { "name": "Digital multimeter, DC volts", "purpose": "Prove polarity, bank volts and string Voc at each gate.", "alternatives": ["Supervisor meter with sound, rated leads"], "ifMissing": "Stop the capstone. Polarity and voltage cannot be proved without a sound meter and leads." },
+    { "name": "DC clamp meter, if the kit has one", "purpose": "Measure charge and inverter DC current without breaking circuits.", "alternatives": ["Controller or I-01 display reading, agreed with supervisor"], "ifMissing": "Use the display method agreed at the gate. Never break a live high-current circuit to measure." },
+    { "name": "Spanners, sockets and screwdrivers for rig terminals", "purpose": "Tighten lugs and fixings firmly without damaging terminals.", "alternatives": ["Supervisor tool set matched to every terminal"], "ifMissing": "Stop. Loose high-current joints heat and fail. Do not improvise terminal work with pliers." },
+    { "name": "Calculator, notebook and printed record sheets", "purpose": "Work sums and build the evidence portfolio as you go.", "alternatives": ["Offline phone calculator with paper records"], "ifMissing": "Stop and get paper and a calculator. Memory and mental sums are not assessable evidence." },
+    { "name": "Panel covers, labels, tape and terminal covers", "purpose": "Keep the string safe and mark polarity, fuses and loads.", "alternatives": ["Supervisor covers and labels from the training kit"], "ifMissing": "Stop string work. Uncovered panels stay live in daylight and unmarked leads invite reversal." },
+    { "name": "Torch and inspection mirror if available", "purpose": "Read labels and inspect terminals, lugs and cable damage.", "alternatives": ["Supervisor torch or phone light"], "ifMissing": "Stop if labels or terminals cannot be seen clearly enough to judge condition and polarity." }
+  ],
+  "materials": [
+    { "name": "Panels P-01 and P-02, 140 W class each", "specification": "Practice labels: Voc 24.0 V each, series string 280 W class. Corrected Voc 51.6 V must sit below C-02 limit.", "alternatives": [], "notes": "Ground frame only. No roof mounting in this capstone.", "ifMissing": "Stop. Do not swap in unlabelled panels or change string design without new matching sums." },
+    { "name": "MPPT controller C-02 with manual", "specification": "Practice label: 30 A class, maximum PV voltage 75 V. Battery type setting must suit B-01 and B-02.", "alternatives": [], "notes": "Manual order, limits and settings always win over practice figures.", "ifMissing": "Stop. No manual or unreadable limit means matching cannot be proved safely." },
+    { "name": "Batteries B-01 and B-02, matched pair", "specification": "Each 60 Ah sealed lead-acid practice label. Bank total 120 Ah at 12 V. Depth of discharge 50% practice. Usable practice energy 720 Wh. No watering. Lithium changes usable energy, BMS and settings. Never mix chemistries. Manuals prevail.", "alternatives": [], "notes": "Type, size, age and state must match as manuals require.", "ifMissing": "Stop. Never build the bank from an unknown or damaged battery." },
+    { "name": "Inverter I-01 with manual", "specification": "Practice label: 800 W continuous, 1600 W surge, pure sine, 85% efficiency. AC output must suit loads.", "alternatives": [], "notes": "Isolated practice loads only. Nothing feeds house wiring or grid.", "ifMissing": "Stop the inverter phase. No manual means no-go for connection or starting." },
+    { "name": "DC cables, busbars, lugs and connectors", "specification": "Sizes and ratings from sizing guide and manuals. Inverter run 25 mm², short and correctly lugged.", "alternatives": ["Supervisor-approved cable with worked drop and ratings"], "notes": "No trimmed strands. Heavy cable must not hang from terminals.", "ifMissing": "Stop. Thin, long or unknown cable is a no-go at inverter current." },
+    { "name": "Fuses F1, F2, F3, F4 and holders", "specification": "Practice values: F1 40 A on 16 mm², F2 50 A and F3 50 A on 16 mm² leads, F4 100 A on 25 mm², lamp branch FL 3 A on 1.5 mm². Manual values prevail. DC rating at least 32 V DC practice, PV fuse if manual requires one at least 75 V DC. Interrupt ratings stated.", "alternatives": [], "notes": "F2 and F3 guard each battery lead. F4 guards the I-01 run near the bank.", "ifMissing": "Stop. Protection bypassed is a critical fail. Never replace a fuse with wire." },
+    { "name": "Loads L1, L2, TV, fan and fridge FR-01", "specification": "L1 and L2 DC lamps. TV 40 W, fan 30 W, FR-01 80 W running, 400 W start practice labels.", "alternatives": ["Supervisor practice loads with labels read and sums redone"], "notes": "Worst start total 470 W. Loads plug into rig or I-01 only.", "ifMissing": "Stop that load step. Do not borrow house loads or house wiring." },
+    { "name": "Rig R-01 frame, supports, ties and covers", "specification": "Firm ground frame, cable supports, labels and terminal covers for the full rig.", "alternatives": ["Supervisor rig supports checked at the safety gate"], "notes": "Clear air flow for C-02 and I-01. Cables protected from strain and damage.", "ifMissing": "Stop if kit cannot be fixed firmly with cables supported and terminals covered." }
+  ],
+  "safety": {
+    "gate": [
+      "Theory ready gate passed. Supervisor and assessor present throughout.",
+      "Risk assessment written. Every control checked in place on R-01.",
+      "Scope agreed: rig only. No roof, grid or house wiring work.",
+      "Audit, sizing, parts list and matching sums rechecked and signed.",
+      "All labels and manuals read. F1 to F4 ratings confirmed.",
+      "Panels covered, fuses out, I-01 off and loads unplugged at start.",
+      "Seeded fault and customer change rules agreed with supervisor."
+    ],
+    "stopRules": [
+      "Stop if the safety gate cannot pass in full. No exceptions.",
+      "Stop for any polarity doubt, negative reading or unmarked lead.",
+      "Stop if protection is missing, bypassed or wrongly rated.",
+      "Stop for sparks, smoke, hissing, burning smell or hot parts.",
+      "Stop if a fuse blows or I-01 trips more than once.",
+      "Stop for damaged batteries, bare cable or loose hot terminals.",
+      "Stop before roof, grid, house wiring or backfeed requests.",
+      "Stop and escalate when sums, labels or manuals disagree."
+    ],
+    "ppe": [
+      "Safety glasses for battery, cable and terminal work.",
+      "Closed shoes. Jewellery and loose clothing away from terminals.",
+      "Gloves for battery and cable handling, as supervisor directs."
+    ]
+  },
+  "decisionGuide": {
+    "title": "Decide: go, resize, defer, refuse or stop",
+    "intro": "Decide from audit, labels, manuals and readings. One failed row means no-go. Critical fail items stop the capstone: safety gate skipped, protection bypassed, polarity unchecked, invented readings.",
+    "rows": [
+      { "condition": "Audit 600 Wh, need 800 Wh, usable 720 Wh, cuts agreed", "decision": "Go on the practice rig, with cloudy-day cuts in writing", "evidence": "Signed audit, 0.9 day autonomy and cut plan recorded" },
+      { "condition": "New load adds 300 Wh, total 900 Wh, shortfall 180 Wh", "decision": "Refuse or defer the load, cut others, or resize first", "evidence": "100 W × 3 h = 300 Wh; 900 Wh against 720 Wh usable" },
+      { "condition": "Corrected string Voc 51.6 V against 75 V limit", "decision": "Go on voltage only. Margin is 23.4 V. Other rows still apply.", "evidence": "Label Voc, coefficient, cold temperature and margin recorded" },
+      { "condition": "Worst start 470 W, DC current 49 A at 500 W", "decision": "Go only if I-01, cable and F4 ratings all pass", "evidence": "470 W inside 1600 W surge; 49 A sum recorded" },
+      { "condition": "Sizing sums fail or a label or manual is unknown", "decision": "No-go. Resize on paper or stop until evidence exists.", "evidence": "Failed sum or missing label written in portfolio" },
+      { "condition": "Safety gate skipped or protection bypassed", "decision": "Critical fail. Stop at once. Remediation and retry later.", "evidence": "Assessor records the critical fail and safe state" },
+      { "condition": "Polarity unchecked or readings invented", "decision": "Critical fail. Stop at once. Remeasure honestly on retry.", "evidence": "Assessor records the critical fail and missing proof" },
+      { "condition": "Roof, grid or house wiring work is requested", "decision": "Refuse and escalate. That work is outside this capstone.", "evidence": "Scope limit stated to customer and supervisor" }
+    ],
+    "workedExample": [
+      "Loads: 100 + 160 + 120 + 100 + 120 = 600 Wh per day.",
+      "Losses: 600 Wh ÷ 0.75 = 800 Wh per day to make and store.",
+      "Bank: B-01 plus B-02 gives 720 Wh usable. Autonomy is 0.9 day.",
+      "Panel: 800 ÷ (4.0 × 0.75 panel derate) = 267 W. Specify 280 W class. That 0.75 is not the delivery factor.",
+      "String: corrected Voc 51.6 V against 75 V limit. Margin 23.4 V.",
+      "Inverter start: 40 W + 30 W + 400 W = 470 W worst start.",
+      "Inverter DC: at 500 W, current is 49 A on practice efficiency.",
+      "Customer change: 100 W × 3 h = 300 Wh per day extra.",
+      "New total: 600 Wh + 300 Wh = 900 Wh per day.",
+      "Shortfall: 900 Wh − 720 Wh = 180 Wh, before extra losses.",
+      "Decision: refuse or defer, cut other loads, or resize. Never just connect."
+    ],
+    "yourTurn": {
+      "question": "Mrs Ncube later asks for a 40 W load for 5 h daily. Her load is 600 Wh and usable energy is 720 Wh. What is the new total and shortfall?",
+      "answer": "40 W × 5 h = 200 Wh. New total is 600 + 200 = 800 Wh. Shortfall is 800 − 720 = 80 Wh. Refuse, defer, cut other loads or resize."
+    }
+  },
+  "sizingGuide": {
+    "title": "Sizing method: load to panel, bank, controller and inverter",
+    "method": [
+      "Audit each load: watts multiplied by honest hours daily.",
+      "Add loads to get watt-hours per day, here 600 Wh.",
+      "Divide by 0.75 system delivery factor: battery, inverter and wiring losses. Need becomes 800 Wh.",
+      "Panel derate 0.75 is different: heat, dust and mismatch. Both together are conservative. Label both on the portfolio.",
+      "Battery usable Wh must cover agreed autonomy, here 720 Wh.",
+      "Panel watts: divide need by practice sun and derate.",
+      "Controller class: divide panel watts by 12 V, round up.",
+      "Check corrected string Voc against controller PV limit.",
+      "Inverter: check running watts, start surge and DC current."
+    ],
+    "workedExample": [
+      "600 Wh load ÷ 0.75 = 800 Wh per day needed.",
+      "720 Wh usable ÷ 800 Wh = 0.9 day autonomy.",
+      "800 ÷ (4.0 × 0.75) = 267 W. Specify 280 W class.",
+      "280 W ÷ 12 V = 23.3 A. Specify 30 A class, manual permitting.",
+      "Corrected Voc 51.6 V against 75 V limit. Margin 23.4 V.",
+      "Worst start 470 W inside 1600 W surge practice rating.",
+      "At 500 W AC, DC current is 49 A practice figure.",
+      "PROTECTION TABLE, practice rig values only. Manual values prevail over this table.",
+      "Rule: fuse amps at least normal amps x 1.25. Fuse amps at or below the smallest protected cable, holder and terminal rating.",
+      "Every fuse needs a stated DC voltage rating above its circuit voltage. Every fuse needs a stated interrupt rating above the fault current its maker data allows. Unknown interrupt rating means no-go.",
+      "F1 main, controller to bank: C-02 charge limit 30 A. Sum: 30 A x 1.25 = 37.5 A. Fit F1 40 A practice. It guards the 16 mm² main cable, rated at or above 40 A. DC rating at least 32 V DC practice. Interrupt rating stated and supervisor-confirmed for this bank.",
+      "F2 and F3, one in each battery positive lead: inverter full draw 78 A shared by two batteries. Sum per lead: 78 A / 2 = 39 A. Headroom: 39 A x 1.25 = 48.75 A. Fit F2 50 A and F3 50 A practice. Each guards a 16 mm² battery lead, rated at or above 50 A, equal length. DC rating at least 32 V DC practice. Interrupt rating stated and supervisor-confirmed. Sharing is never guaranteed equal, so unequal, hot or loose leads are a stop.",
+      "F4 inverter: 800 W / (12 V x 0.85) = 78 A. Headroom: 78 A x 1.25 = 97.5 A. Fit F4 100 A practice. It guards the short 25 mm² inverter cable, rated at or above 100 A. DC rating at least 32 V DC practice. Interrupt rating stated and supervisor-confirmed.",
+      "Lamp branch fuse FL: L1 and L2 example 15 W total. Sum: 15 W / 12 V = 1.25 A. Headroom: 1.25 A x 1.25 = 1.56 A. Fit FL 3 A practice in the lamp branch. It guards 1.5 mm² lamp cable, rated at or above 3 A. F1 40 A and F4 100 A are far too large to guard lamp cable. Never feed lamps through F1 or F4 alone.",
+      "PV string: this single-string design fits no PV fuse unless the C-02 manual requires one. If required: Isc 7.5 A x 1.25 = 9.375 A. Fit 10 A practice, DC rating at least 75 V DC, above corrected Voc 51.6 V. It guards 4 mm² string cable, rated at or above 10 A. Type and interrupt rating follow the manual.",
+      "F1 changed as the rig grew. Job 2 F1 was 3 A for lamps. Job 3 F1 was 25 A for C-01. From Job 5, F1 is 40 A for C-02. Relabel the rig at each stage. Never carry an old F1 value into a bigger rig."
+    ],
+    "selectionRules": [
+      "Specify the next class above the sum, never below it.",
+      "Manual limits beat practice rules, every time, without exception.",
+      "Label every practice assumption on the record sheet clearly.",
+      "Unknown label means unknown size. Stop and read it.",
+      "New loads need a new audit, not silent spare margin.",
+      "Protection suits the smallest conductor it guards downstream."
+    ]
+  },
+  "matchingGuide": {
+    "title": "Matching string, C-02, bank and I-01 as one set",
+    "rows": [
+      { "check": "Controller type", "pwm": "Not used here. PWM would waste the higher string voltage.", "mppt": "Used here. C-02 converts string voltage to charge current.", "record": "C-02 model, MPPT type, manual used" },
+      { "check": "Maximum PV voltage vs corrected string Voc", "pwm": "Same hard limit applies. Corrected Voc needs clear margin.", "mppt": "Corrected Voc 51.6 V against 75 V practice limit. Margin 23.4 V.", "record": "Label Voc values, coefficient, coldest temperature, corrected Voc, limit, margin" },
+      { "check": "String and charge current limits", "pwm": "Isc and Imp within each named controller limit.", "mppt": "Series current within PV limits. Charge limit 30 A practice label.", "record": "Isc, Imp, each limit with exact name" },
+      { "check": "Battery bank match", "pwm": "Same rules. Type, size, age and state must match.", "mppt": "B-01 and B-02 matched pair. Bank 12 V, 120 Ah. Setting suits type.", "record": "Both labels, resting voltages, setting chosen" },
+      { "check": "Charge current vs battery maker limit", "pwm": "Charge current must not exceed the maker limit.", "mppt": "Same. Set a lower limit only if manuals allow it.", "record": "Maker limit and C-02 setting recorded" },
+      { "check": "Protection and cable ratings", "pwm": "Each battery lead fused. Cable rating suits its fuse.", "mppt": "F1, F2, F3 and F4 each stated DC ratings. Cables suit fuses.", "record": "F1 to F4 ratings, cable sizes and lengths" },
+      { "check": "Inverter match to bank and loads", "pwm": "Same inverter checks. Controller type changes nothing here.", "mppt": "Running 150 W, start 470 W, DC 49 A at 500 W. Labels must suit.", "record": "I-01 label, load labels, start sum, DC sum" }
+    ]
+  },
+  "steps": [
+    { "id": "s1", "title": "Interview Mrs Ncube and agree scope", "action": "Ask about loads, hours, wishes and future plans. Agree rig-only scope aloud.", "detail": "No roof work. No grid. No house wiring. Explain observed capstone, seeded fault and customer change rules.", "expected": "Mrs Ncube confirms her needs and the rig-only scope in her own words.", "ifNot": "Stop and clarify scope with your supervisor before any audit or kit work begins.", "hazard": false, "checkpointId": "c1" },
+    { "id": "s2", "title": "Audit every load with honest hours", "action": "List lamps, TV, fan, phones, router and FR-01. Record watts and honest hours.", "detail": "Ask about visitors, football nights and future loads. Mrs Ncube confirms each hours figure aloud.", "expected": "Every load line shows watts, hours and watt-hours, confirmed by Mrs Ncube herself.", "ifNot": "Stop sizing. Unknown watts or hours cannot enter honest sums or parts choices.", "hazard": false, "checkpointId": "c1" },
+    { "id": "s3", "title": "Size the system and recheck sums", "action": "Work energy balance, panel, bank, controller and inverter sums. Recheck each line.", "detail": "Load 600 Wh. Need 800 Wh. Usable 720 Wh. Panel 280 W class. Autonomy 0.9 day.", "expected": "Sums agree line by line, with practice assumptions labelled and cloudy cuts agreed.", "ifNot": "Stop. Resize on paper with your supervisor. Do not choose parts from failed sums.", "hazard": false, "checkpointId": "c1" },
+    { "id": "s4", "title": "Write parts list from labels", "action": "List P-01, P-02, C-02, B-01, B-02, I-01 and loads. Match each label.", "detail": "Use sizing and matching guides. Record Voc, limits, ratings, settings and manual pages used.", "expected": "Every part meets its class and matching row, or the job stops here.", "ifNot": "Stop for any short, unknown or unreadable part. Supervisor decides resize or replacement.", "hazard": false, "checkpointId": "c2" },
+    { "id": "s5", "title": "Assess risks and plan sequence", "action": "Write risks, controls and build sequence. Name stop rules and evidence points.", "detail": "Cover bank fault current, live string, AC shock, heat, polarity and scope pressure risks.", "expected": "Each named risk has a checked control and a clear place in sequence.", "ifNot": "Stop. Add missing controls with your supervisor before the safety gate can pass.", "hazard": false, "checkpointId": "c2" },
+    { "id": "s6", "title": "Check kit out and pass gate", "action": "Check kit against parts list. Pass every safety gate item aloud.", "detail": "Panels covered. Fuses out. I-01 off. Loads unplugged. Manuals open. Supervisor signs the gate.", "expected": "Gate passes in full and is signed before any kit is touched.", "ifNot": "Stop the capstone phase. Safety gate skipped is a critical fail here.", "hazard": true, "stopRule": "Stop if any gate item fails, any manual is missing, or any control is absent. Do not touch kit until your supervisor passes the gate in full.", "checkpointId": "c2" },
+    { "id": "s7", "title": "Inspect and measure B-01 and B-02", "action": "Inspect both batteries. Measure and record each resting voltage separately.", "detail": "Look for cracks, swelling, leaks, corrosion and loose terminals. Keep metal tools clear.", "expected": "Both batteries sound, labels recorded and resting voltages written with the time.", "ifNot": "Stop. Damaged or mismatched batteries need supervisor action before any bank building.", "hazard": true, "stopRule": "Stop for cracked, swollen, leaking, hot or damaged battery parts. Keep tools and jewellery clear of both terminals and call your supervisor at once." },
+    { "id": "s8", "title": "Build bank with fuses out", "action": "Connect equal battery leads to busbars. Keep F2 and F3 out.", "detail": "Follow manual order. Support cables. Fit covers. Label positive and negative clearly.", "expected": "Bank leads neat, supported, labelled and firmly fixed, with both fuses still out.", "ifNot": "Stop. Remake loose or strained joints fuse-out before any polarity proof.", "hazard": true, "stopRule": "Stop for sparks, heat, smell or any polarity doubt at the bank. Keep fuses out, step back and call your supervisor before touching leads again.", "checkpointId": "c3" },
+    { "id": "s9", "title": "Prove bank polarity, fit F2 F3", "action": "Meter-prove each battery lead polarity. Then fit F2 and F3.", "detail": "Red probe on positive. Record each reading. Protection ratings already checked at gate.", "expected": "Positive readings recorded for both leads before F2 and F3 go in.", "ifNot": "Stop fuse-out. Retrace leads with supervisor. Polarity unchecked is a critical fail.", "hazard": true, "stopRule": "Stop if any reading is negative, unstable or unclear. Leave fuses out, retrace every lead with your supervisor and prove polarity again before proceeding.", "checkpointId": "c3" },
+    { "id": "s10", "title": "Connect bank to C-02 through F1", "action": "Connect bank to C-02 Batt terminals, F1 out first, manual order.", "detail": "Batt + and Batt - labels checked twice. Set battery type as manual directs.", "expected": "C-02 wakes on bank power with correct setting and no alarm showing.", "ifNot": "Stop. Remove F1, recheck polarity and settings with supervisor before retrying.", "hazard": true, "stopRule": "Stop for reversed polarity, wrong setting, alarm, heat or smell. Remove F1 if safe, keep hands clear and escalate to your supervisor immediately.", "checkpointId": "c3" },
+    { "id": "s11", "title": "Mount panels and join series string", "action": "Mount P-01 and P-02 on ground frame. Join covered panels in series.", "detail": "Ground frame only, never roof. Covers stay on while leads are handled.", "expected": "Both panels firm, covered and joined P-01 to P-02 in series.", "ifNot": "Stop. Fix frame or connector faults covered, before any voltage measurement.", "hazard": true, "stopRule": "Stop if panels are uncovered, loose, damaged or connectors mismatch. Cover both panels, keep leads apart and call your supervisor before handling them further." },
+    { "id": "s12", "title": "Measure string Voc and connect PV", "action": "Measure string Voc and polarity. Connect covered string to PV terminals.", "detail": "PV + and PV - proved by meter. Corrected Voc 51.6 V, limit 75 V.", "expected": "String polarity positive and correct, with Voc reading and margin recorded clearly.", "ifNot": "Stop covered. Retrace string joins with supervisor. Never connect reversed PV leads.", "hazard": true, "stopRule": "Stop for negative reading, Voc above limit, damaged leads or missing covers. Keep panels covered, leads apart and escalate to your supervisor at once.", "checkpointId": "c4" },
+    { "id": "s13", "title": "Route cables and connect L1 L2", "action": "Route and support all cables. Connect L1 and L2 DC loads safely.", "detail": "Check load rating, polarity, switches and protection. Label every run at both ends.", "expected": "Cables supported and labelled, L1 and L2 ready for a controlled test.", "ifNot": "Stop load work. Fix rating, polarity or support faults before energising loads.", "hazard": true, "stopRule": "Stop for bare cable, reversed polarity, loose joints or unknown load rating. Switch loads off, keep protection in place and call your supervisor before retrying." },
+    { "id": "s14", "title": "Uncover panels and prove charging", "action": "Uncover P-01 and P-02. Prove charging and test L1 and L2.", "detail": "Record charge state, bank volts and time. Test lamps one at a time.", "expected": "C-02 shows charging, bank volts recorded and both lamps light as expected.", "ifNot": "Cover panels and follow fault order. Do not swap leads while live.", "hazard": true, "stopRule": "Stop for heat, smell, sparks, repeated alarms or falling bank volts. Cover panels, switch loads off and escalate to your supervisor before further tests.", "checkpointId": "c4" },
+    { "id": "s15", "title": "Connect I-01 and prove polarity", "action": "Connect I-01 DC cables with F4 out. Prove polarity, fit F4 last.", "detail": "DC + and DC - checked twice. Short 25 mm² cables. F4 near bank.", "expected": "Positive DC voltage at I-01 terminals, recorded before first start attempt.", "ifNot": "Stop with F4 out. Retrace DC leads with supervisor before any start.", "hazard": true, "stopRule": "Stop for negative reading, loose lug, heat, smell or unknown F4 rating. Remove F4 if safe and escalate to your supervisor before touching cables.", "checkpointId": "c5" },
+    { "id": "s16", "title": "Prove isolated TV fan FR-01 loads", "action": "Start I-01 empty. Add TV, fan, then FR-01. Measure DC current.", "detail": "Isolated loads only, plugged into I-01. Worst start 470 W. Record each step.", "expected": "TV, fan and FR-01 run in steps, with currents and volts recorded.", "ifNot": "Switch loads and I-01 off. Follow fault order. Never bypass protection.", "hazard": true, "stopRule": "Stop for trips, alarms, heat, buzzing, smell or sagging bank volts. Switch loads off first, then I-01, and escalate to your supervisor before restarting.", "checkpointId": "c5" },
+    { "id": "s17", "title": "Find the supervisor-seeded fault", "action": "Work the seeded fault with safe test order. Record symptom and tests.", "detail": "Supervisor seeds one safe fault from the approved list. Make safe first.", "expected": "Fault cause found by evidence, fixed safely and proved fixed under load.", "ifNot": "Stop and escalate with readings. Guessing parts swaps earns no pass here.", "hazard": true, "stopRule": "Stop for heat, smell, sparks, repeated trips or any unsafe test idea. Make the rig safe, keep protection fitted and escalate to your supervisor.", "checkpointId": "c6" },
+    { "id": "s18", "title": "Judge the mid-job customer change", "action": "Price the new load in watt-hours. Decide refuse, defer, cut or resize.", "detail": "New load 100 W for 3 h adds 300 Wh. Shortfall is 180 Wh.", "expected": "Decision stated from sums, with options explained kindly to Mrs Ncube.", "ifNot": "Stop and escalate. Never just connect a load that breaks the sums.", "hazard": false, "checkpointId": "c6" },
+    { "id": "s19", "title": "Hand over, teach back, shut down", "action": "Complete portfolio. Run teach-back. State honest claim. Shut down safe.", "detail": "Leave Mrs Ncube her record copy. Check kit back in with supervisor.", "expected": "Teach-back passed, records signed, rig safe and kit counted back in fully.", "ifNot": "Reteach gaps and record honestly. Do not sign a pass not shown.", "hazard": true, "stopRule": "Stop shutdown if order is unclear, parts are hot, or leads could feed house circuits. Keep loads off and follow supervisor and manual order exactly.", "checkpointId": "c6" }
+  ],
+  "checkpoints": [
+    {
+      "id": "c1", "title": "Interview, audit and sizing sums pass",
+      "howToMeasure": "Assessor reads interview notes, audit lines and sizing sums. Learner explains 600 Wh, 800 Wh, 720 Wh and 0.9 day aloud.",
+      "expected": "Audit totals 600 Wh. Need 800 Wh. Usable 720 Wh. Panel 280 W class. Cuts agreed.",
+      "branches": [
+        { "ifYouRead": "Audit total does not match load lines", "likelyCause": "Addition error or missed load hours", "checkNext": "Recheck each line with Mrs Ncube and supervisor.", "stop": true },
+        { "ifYouRead": "Watts used where watt-hours belong", "likelyCause": "Power and energy mixed up", "checkNext": "Redo each line as watts times hours.", "stop": true },
+        { "ifYouRead": "Future load wish left unrecorded", "likelyCause": "Interview rushed or closed too early", "checkNext": "Ask again and record wish as unsized.", "stop": false },
+        { "ifYouRead": "Practice factor stated as site data", "likelyCause": "Assumption label missed in sums", "checkNext": "Label practice figures and restate limits.", "stop": true }
+      ],
+      "passCriteria": ["States 600 Wh, 800 Wh, 720 Wh and 0.9 day unaided", "Shows each load line with watts and honest hours", "Labels practice figures as practice, not site data", "Agrees cloudy-day cuts or bigger bank in writing"],
+      "commonFailures": ["Sizing from watts alone, missing daily hours", "Hiding future loads to make sums fit", "Promising a full cloudy day on 0.9 day"],
+      "remediation": "First practise load audits and energy sums on paper cases. Then retry checkpoint c1 with a fresh audit.",
+      "evidenceRecord": "Signed interview notes, audit lines, sizing sums and cloudy-day agreement, copied into the evidence portfolio for assessment."
+    },
+    {
+      "id": "c2", "title": "Risk, plan, parts and safety gate pass",
+      "howToMeasure": "Assessor checks parts list, matching rows, risk controls and gate. Learner states sequence and all four critical fails aloud.",
+      "expected": "Parts matched, risks controlled, sequence clear and safety gate signed before touch.",
+      "branches": [
+        { "ifYouRead": "A part label or manual is missing", "likelyCause": "Kit incomplete or wrong part issued", "checkNext": "Stop until exact manual or part arrives.", "stop": true },
+        { "ifYouRead": "Risk named with no control checked", "likelyCause": "Paper assessment not walked on rig", "checkNext": "Fit control, show it, then recheck gate.", "stop": true },
+        { "ifYouRead": "Corrected Voc margin missing or wrong", "likelyCause": "Cold voltage check skipped", "checkNext": "Redo 51.6 V against 75 V sum.", "stop": true },
+        { "ifYouRead": "Gate item waved through under time pressure", "likelyCause": "Sequence discipline breaking down", "checkNext": "Stop. Safety gate skipped is critical fail.", "stop": true }
+      ],
+      "passCriteria": ["Matches string, C-02, bank and I-01 from labels", "States 51.6 V, 75 V limit and 23.4 V margin", "Names each risk beside its checked control", "Passes and signs safety gate before touching kit"],
+      "commonFailures": ["Choosing parts before sizing sums pass", "Listing risks without controls in place", "Treating unknown ratings as probably fine"],
+      "remediation": "First practise matching rows and gate walk-throughs on spare kit. Then retry checkpoint c2 from the parts list.",
+      "evidenceRecord": "Parts list, matching rows, risk assessment, sequence plan and signed safety gate, filed in the portfolio."
+    },
+    {
+      "id": "c3", "title": "DC build polarity and protection proved",
+      "howToMeasure": "Assessor watches bank build fuse-out. Learner meter-proves each polarity before F2, F3 and F1 go in.",
+      "expected": "Bank and C-02 connected in manual order, polarity proved, protection fitted last each run.",
+      "branches": [
+        { "ifYouRead": "Meter shows negative bank lead voltage", "likelyCause": "Leads reversed or probes reversed", "checkNext": "Fuses stay out. Retrace with supervisor, then remeasure.", "stop": true },
+        { "ifYouRead": "Fuse rating or DC rating unstated", "likelyCause": "Wrong fuse type for battery faults", "checkNext": "Stop. Fit only fuses with stated ratings.", "stop": true },
+        { "ifYouRead": "Lug loose, hot or strands trimmed", "likelyCause": "Poor crimp or wrong lug size", "checkNext": "Fuse out. Remake joint with correct parts.", "stop": true },
+        { "ifYouRead": "C-02 alarm or wrong battery setting", "likelyCause": "Setting or polarity error at Batt terminals", "checkNext": "Remove F1. Recheck manual setting and polarity.", "stop": true }
+      ],
+      "passCriteria": ["Builds bank with F2 and F3 out throughout", "Meter-proves polarity before each fuse goes in", "States F1, F2 and F3 ratings from labels", "Connects C-02 in manual order with correct setting"],
+      "commonFailures": ["Fitting fuses first, then wiring live leads", "Trusting cable colour instead of meter proof", "Choosing fuses by amps alone, ignoring ratings"],
+      "remediation": "First practise fuse-out build order on a dead rig. Then retry checkpoint c3 from bank leads.",
+      "evidenceRecord": "Resting voltages, polarity readings, fuse ratings, C-02 setting and gate signature, recorded with times in portfolio."
+    },
+    {
+      "id": "c4", "title": "Charging and DC loads proved",
+      "howToMeasure": "Assessor watches string connection covered, then uncovering. Learner records Voc, charge state, bank volts, L1 and L2 results.",
+      "expected": "String polarity correct, C-02 charging shown, bank volts recorded, L1 and L2 light.",
+      "branches": [
+        { "ifYouRead": "String Voc negative at free ends", "likelyCause": "Series join or lead identification reversed", "checkNext": "Stay covered. Retrace joins with supervisor.", "stop": true },
+        { "ifYouRead": "No charging after uncovering panels", "likelyCause": "PV polarity, setting, fuse or shade fault", "checkNext": "Cover panels. Work fault f5 test order.", "stop": false },
+        { "ifYouRead": "One lamp dead, other lamp lights", "likelyCause": "Lamp, switch, joint or seeded fault", "checkNext": "Isolate load. Test branch by safe order.", "stop": false },
+        { "ifYouRead": "Cable or terminal heating under load", "likelyCause": "Loose joint or undersized cable run", "checkNext": "Switch off, cover panels, escalate at once.", "stop": true }
+      ],
+      "passCriteria": ["Measures string Voc and polarity before connecting PV", "States 51.6 V corrected Voc and 23.4 V margin", "Proves charging by indication and bank voltage trend", "Tests L1 and L2 separately and records results"],
+      "commonFailures": ["Connecting PV leads by colour without meter proof", "Calling charging proved from one lamp alone", "Swapping live PV leads to chase a fault"],
+      "remediation": "First practise covered string checks and charging records on R-01. Then retry checkpoint c4 from step s12.",
+      "evidenceRecord": "String Voc reading, PV polarity proof, charge state, bank volts, lamp results and times in portfolio."
+    },
+    {
+      "id": "c5", "title": "Inverter and isolated AC loads proved",
+      "howToMeasure": "Assessor watches F4-out connection and load steps. Learner states 470 W start and 49 A at 500 W.",
+      "expected": "I-01 starts empty, TV, fan and FR-01 run isolated, currents recorded, no trips.",
+      "branches": [
+        { "ifYouRead": "DC voltage at I-01 reads negative", "likelyCause": "DC leads or meter probes reversed", "checkNext": "F4 out. Retrace DC + and DC - leads.", "stop": true },
+        { "ifYouRead": "I-01 trips when FR-01 starts", "likelyCause": "Sag, loose joint or surge above rating", "checkNext": "Loads off. Work safe fault order, no restarts.", "stop": true },
+        { "ifYouRead": "DC current far above sum at same load", "likelyCause": "Extra load, low bank volts or meter error", "checkNext": "Record volts and loads. Recheck clamp position.", "stop": false },
+        { "ifYouRead": "Load buzzes, heats or smells on AC", "likelyCause": "Waveform, voltage or load fault", "checkNext": "Switch off and unplug that load at once.", "stop": true }
+      ],
+      "passCriteria": ["Connects I-01 with F4 out, fits F4 last", "Meter-proves DC polarity before first start attempt", "States 470 W worst start and 49 A sum", "Proves TV, fan and FR-01 in load steps"],
+      "commonFailures": ["Starting all AC loads at once, hiding surge faults", "Plugging practice loads into house sockets instead", "Recording currents without load state or bank volts"],
+      "remediation": "First practise F4-out connection and load steps on the rig. Then retry checkpoint c5 from step s15.",
+      "evidenceRecord": "F4 rating, DC polarity reading, load-step currents, bank volts, trip notes and times in the portfolio."
+    },
+    {
+      "id": "c6", "title": "Seeded fault, customer change and handover judged",
+      "howToMeasure": "Assessor observes fault order, change decision and teach-back. Learner shows portfolio and states honest completion claim aloud.",
+      "expected": "Seeded fault proved fixed, 300 Wh change refused or deferred, teach-back passed, records signed.",
+      "branches": [
+        { "ifYouRead": "Fault tests jump straight to part swaps", "likelyCause": "No symptom, safety or test order plan", "checkNext": "Stop, make safe, restart from symptom evidence.", "stop": true },
+        { "ifYouRead": "New load connected to please customer", "likelyCause": "Scope judgement failed under pressure", "checkNext": "Disconnect safely. Redo 180 Wh shortfall decision.", "stop": true },
+        { "ifYouRead": "Teach-back gaps recorded as passed", "likelyCause": "Handover rushed or evidence invented", "checkNext": "Reteach gaps. Record honest result only.", "stop": true },
+        { "ifYouRead": "Licence or house wiring claim made", "likelyCause": "Completion claim overstated to customer", "checkNext": "Correct claim aloud and in record sheet.", "stop": true }
+      ],
+      "passCriteria": ["Finds seeded fault by safe recorded test order", "Refuses, defers, cuts or resizes the 300 Wh change", "Runs teach-back until Mrs Ncube shows safe use", "States supervised rig claim, not licence, unaided"],
+      "commonFailures": ["Guessing fault cause without readings as evidence", "Saying yes to new load before redoing sums", "Signing handover before teach-back is truly shown"],
+      "remediation": "First practise fault order, change sums and teach-back scripts. Then retry checkpoint c6 with a new seeded fault.",
+      "evidenceRecord": "Seeded fault log, customer change decision, teach-back result, honest claim wording and signatures, all filed in portfolio."
+    }
+  ],
+  "faultScenarios": [
+    {
+      "id": "f1", "title": "Supervisor-seeded fault: L2 dead, L1 works",
+      "symptom": "Charging shows normally and L1 lights. L2 stays dead at its switch. Supervisor seeded one safe fault before proving.",
+      "safetyFirst": "Switch L2 off. Keep protection fitted. Do not bypass any fuse to test the lamp branch.",
+      "testOrder": [
+        "Record symptom, switch states, charge state and bank volts.",
+        "Check L2 switch and lamp seating with load switched off.",
+        "Measure volts at L2 branch points, safest point first.",
+        "Compare L1 branch readings with L2 branch readings.",
+        "Isolate branch, fix cause, then retest L2 under load."
+      ],
+      "likelyCauses": [
+        { "cause": "Seeded loose or disconnected L2 joint", "evidence": "Volts present before joint, absent after joint" },
+        { "cause": "L2 switch off, faulty or wrongly wired", "evidence": "Volts reach switch, none leave switch when on" },
+        { "cause": "Failed L2 lamp or reversed lamp polarity", "evidence": "Correct volts at lamp, lamp still stays dead" },
+        { "cause": "Branch protection open or wrongly seated", "evidence": "No volts on whole L2 branch, L1 unaffected" }
+      ],
+      "fix": "Isolate the L2 branch. Remake the joint, correct polarity or replace lamp as evidence shows. Supervisor checks before re-energising.",
+      "proveFixed": "L2 lights with L1, no heat or flicker. Readings, cause and fix recorded in portfolio.",
+      "escalateIf": "Volts appear where they should not, joints heat, or cause stays unclear after safe tests."
+    },
+    {
+      "id": "f2", "title": "Customer change: new load breaks the sums",
+      "symptom": "Mid-job, Mrs Ncube asks to add a 100 W load for 3 h daily. Rig is otherwise proving well.",
+      "safetyFirst": "Do not connect the new load. Keep proving the agreed design. Show sums before any decision.",
+      "testOrder": [
+        "Work new energy: 100 W × 3 h = 300 Wh.",
+        "Add to audit: 600 Wh + 300 Wh = 900 Wh.",
+        "Compare with usable energy: 900 Wh − 720 Wh = 180 Wh short.",
+        "Check start surge and inverter load if load is AC.",
+        "Offer defer, load cuts or resize. Supervisor agrees decision."
+      ],
+      "likelyCauses": [
+        { "cause": "Genuine new need after original audit", "evidence": "Mrs Ncube confirms hours and daily use pattern" },
+        { "cause": "Hours understated to make load seem small", "evidence": "Real evening use beats stated 3 h" },
+        { "cause": "Watts confused with watt-hours again", "evidence": "100 W called small without hours multiplied" },
+        { "cause": "Pressure to say yes and finish fast", "evidence": "Decision wanted before sums are shown" }
+      ],
+      "fix": "Refuse or defer the new load, cut other loads by 300 Wh, or resize panel and bank first. Record choice signed.",
+      "proveFixed": "Mrs Ncube teach-backs the decision and limit. Portfolio shows 300 Wh and 180 Wh sums.",
+      "escalateIf": "Customer insists on connection, or resize design is wanted. Supervisor owns that next design."
+    },
+    {
+      "id": "f3", "title": "Sizing sums fail at the parts list",
+      "symptom": "Audit totals 600 Wh, but quoted panel or bank class falls short. Or sums disagree between lines.",
+      "safetyFirst": "Touch no kit. Paper faults are fixed on paper. Do not build a design that already fails.",
+      "testOrder": [
+        "Recheck each load line: watts times honest hours.",
+        "Recheck losses: 600 Wh ÷ 0.75 = 800 Wh.",
+        "Recheck usable energy and autonomy: 720 Wh, 0.9 day.",
+        "Recheck panel class: 267 W need, 280 W specified.",
+        "Mark each part fits, short or unknown. Supervisor decides."
+      ],
+      "likelyCauses": [
+        { "cause": "Load or future wish missed in interview", "evidence": "New load appears after audit was signed" },
+        { "cause": "Nominal energy used instead of usable energy", "evidence": "1440 Wh claimed where 720 Wh belongs" },
+        { "cause": "Losses factor dropped to make sums fit", "evidence": "600 Wh compared straight with panel output" },
+        { "cause": "Seller quote below sized class", "evidence": "Panel, bank or controller class under sum" }
+      ],
+      "fix": "Correct audit or resize parts on paper. Agree cuts or bigger bank in writing. Recheck whole set.",
+      "proveFixed": "Fresh sums agree line by line. Mrs Ncube signs revised audit and limits.",
+      "escalateIf": "Labels, manuals or customer hours stay unknown, or budget pressure demands unsafe undersizing."
+    },
+    {
+      "id": "f4", "title": "Polarity caught at the gate: negative reading",
+      "symptom": "Meter shows negative volts at bank lead, PV ends or I-01 terminals. Fuse for that run is still out.",
+      "safetyFirst": "Keep fuse out and panels covered. Do not fit fuse to see what happens. Hands clear, call supervisor.",
+      "testOrder": [
+        "Confirm meter leads: red probe, black probe, DC volts set.",
+        "Retrace each lead from source label to terminal label.",
+        "Check series join and busbar labels against diagram.",
+        "Correct leads fuse-out or covered, as manual order directs.",
+        "Remeasure polarity. Record positive reading before fuse goes in."
+      ],
+      "likelyCauses": [
+        { "cause": "Positive and negative leads swapped in build", "evidence": "Labels disagree with meter sign at terminals" },
+        { "cause": "Meter probes reversed by learner", "evidence": "Reading flips when probes swap, leads trace correctly" },
+        { "cause": "Series string join made wrong way round", "evidence": "String Voc sign wrong at free ends" },
+        { "cause": "Busbar or terminal labels misread in poor light", "evidence": "Torch check shows label mismatch at joint" }
+      ],
+      "fix": "Correct the lead order with fuse out or panels covered. Relabel clearly. Supervisor watches remeasurement.",
+      "proveFixed": "Positive polarity reading recorded at each terminal pair. Only then fuse goes in.",
+      "escalateIf": "Any fuse was fitted on reversed polarity, or parts heated, sparked or alarmed."
+    },
+    {
+      "id": "f5", "title": "No charging after uncovering the string",
+      "symptom": "Panels uncovered in daylight. C-02 shows no charging. Bank volts flat or falling under L1 load.",
+      "safetyFirst": "Cover P-01 and P-02. Switch DC loads off. Never swap PV leads while string is live.",
+      "testOrder": [
+        "Record charge indication, bank volts, time and shade state.",
+        "Check C-02 setting, alarms and F1 seating, panels covered.",
+        "Measure string Voc and polarity at covered free ends.",
+        "Compare corrected Voc 51.6 V with 75 V limit.",
+        "Inspect PV joints and cable damage before reconnecting."
+      ],
+      "likelyCauses": [
+        { "cause": "PV polarity reversed at C-02 terminals", "evidence": "String sign wrong against PV + and PV -" },
+        { "cause": "F1 open, wrongly seated or wrong rating", "evidence": "Bank side dead at C-02 Batt terminals" },
+        { "cause": "Battery type setting wrong or alarm active", "evidence": "C-02 display disagrees with manual setting" },
+        { "cause": "Shade, dirty panels or loose series connector", "evidence": "Voc low or unstable for daylight conditions" }
+      ],
+      "fix": "Correct polarity, setting or joint with panels covered. Replace faulty fuse only with stated rating. Supervisor checks.",
+      "proveFixed": "C-02 shows charging after uncovering. Bank volts trend recorded with L1 and L2 tests.",
+      "escalateIf": "Charging stays absent after safe checks, or controller, cable or connector heats or smells."
+    }
+  ],
+  "commonMistakes": [
+    { "mistake": "Critical fail: safety gate skipped to save time", "whyItMatters": "Risks, manuals and controls were never proved ready. Harm can follow fast.", "doInstead": "Pass and sign every gate item before touching kit." },
+    { "mistake": "Critical fail: protection bypassed or fuse replaced with wire", "whyItMatters": "Bank fault current can melt cable and start fire.", "doInstead": "Fit stated-rating fuses F1 to F4, each last in its run." },
+    { "mistake": "Critical fail: polarity unchecked, colour trusted instead", "whyItMatters": "Reversed leads can destroy controller, inverter and batteries.", "doInstead": "Meter-prove polarity and record it before each fuse goes in." },
+    { "mistake": "Critical fail: invented readings written from memory", "whyItMatters": "False evidence hides faults and breaks assessor and customer trust.", "doInstead": "Remeasure honestly, or record the gap as not taken." },
+    { "mistake": "Connecting the new 300 Wh load to please Mrs Ncube", "whyItMatters": "Total 900 Wh beats 720 Wh usable by 180 Wh nightly.", "doInstead": "Refuse, defer, cut other loads or resize first." },
+    { "mistake": "Claiming licence, roof, grid or house wiring skill", "whyItMatters": "Customers may trust work this capstone never observed or proved.", "doInstead": "Claim supervised practice-rig skill only, with portfolio shown." },
+    { "mistake": "Proving all loads at once to finish sooner", "whyItMatters": "Surge, sag and heating faults hide inside one big test.", "doInstead": "Prove TV, fan, then FR-01 in recorded load steps." },
+    { "mistake": "Signing handover before teach-back is shown", "whyItMatters": "Mrs Ncube may break limits nightly without knowing how.", "doInstead": "Reteach gaps until she shows safe use unaided." }
+  ],
+  "practiceVariation": {
+    "title": "Retry path after remediation, with fresh changes",
+    "task": "After any failed checkpoint, practise that phase on spare kit first. Supervisor sets a new seeded fault and a new customer change. Retry the failed phase, then the full sequence if assessor requires it. Record remediation, retry date and result in portfolio.",
+    "successLooksLike": "Weak phase is proved cleanly without prompts. New fault and new change are judged from evidence. No critical fail repeats."
+  },
+  "evidence": [
+    { "id": "e1", "capture": "Interview notes and signed load audit", "why": "Proves design came from Mrs Ncube's real habits", "artefact": "Audit lines totalling 600 Wh per day, signed", "withoutCamera": "Handwritten audit signed by customer and learner." },
+    { "id": "e2", "capture": "Sizing, matching and parts list sums", "why": "Proves 800 Wh, 720 Wh, 280 W and 51.6 V checks", "artefact": "Sums sheet with practice assumptions labelled clearly", "withoutCamera": "Paper sums rechecked and initialled by supervisor." },
+    { "id": "e3", "capture": "Risk assessment and signed safety gate", "why": "Proves controls were checked before touch", "artefact": "Risk list, controls, sequence and gate signature", "withoutCamera": "Signed paper gate filed in evidence portfolio." },
+    { "id": "e4", "capture": "Polarity and protection proof F1 to F4", "why": "Proves no protection bypass and no reversed leads", "artefact": "Polarity readings and fuse ratings with times", "withoutCamera": "Written readings checked by assessor on the rig." },
+    { "id": "e5", "capture": "Charging, DC load and inverter load readings", "why": "Proves full rig worked by measurement, not claim", "artefact": "Charge state, volts, currents and load steps logged", "withoutCamera": "Timed paper log signed at each checkpoint." },
+    { "id": "e6", "capture": "Seeded fault log and customer change decision", "why": "Proves fault-finding and judgement under pressure", "artefact": "Symptom, test order, fix, retest, 180 Wh decision", "withoutCamera": "Written fault log and signed change decision." },
+    { "id": "e7", "capture": "Teach-back result and honest completion claim", "why": "Proves handover understanding and honest scope wording", "artefact": "Teach-back checklist, claim wording and signatures", "withoutCamera": "Signed paper handover, copy left with Mrs Ncube." }
+  ],
+  "signOff": {
+    "level": "supervised",
+    "statement": "Target level: supervised. Learner runs one full observed job on rig R-01, start to hand over. Passing claims supervised practice-rig competence only. It is not a licence. It does not cover roof work, grid work or house wiring. Critical fail items end the attempt: safety gate skipped, protection bypassed, polarity unchecked, invented readings. Remediation and retry follow assessor direction. Sign-off needs assessor name, date and result.",
+    "assessorChecks": [
+      "Explains energy balance, sequence and scope limits without prompting",
+      "Audits Mrs Ncube and shows 600 Wh, 800 Wh, 720 Wh sums",
+      "Matches full set, stating 51.6 V against 75 V limit",
+      "Passes safety gate in full before touching any kit",
+      "Critical fail check: safety gate skipped ends the attempt",
+      "Critical fail check: protection bypassed ends the attempt",
+      "Critical fail check: polarity unchecked ends the attempt",
+      "Critical fail check: invented readings end the attempt",
+      "Builds DC side and I-01 fuse-out, polarity proved each time",
+      "Proves charging, L1, L2, TV, fan and FR-01 by readings",
+      "States 470 W worst start and 49 A at 500 W",
+      "Finds seeded fault by safe order and proves fix",
+      "Judges 300 Wh change from 180 Wh shortfall correctly",
+      "Runs teach-back and states honest supervised claim unaided"
+    ]
+  },
+  "review": {
+    "status": "needs-practitioner-review",
+    "note": "Draft for practitioner review before learner use. Confirm capstone rubric, seeded fault list, customer change script and completion claim wording on real kit. No prices, brands, regulations or site solar data are claimed. Ready for Shona and Ndebele translation review — not yet translated.",
+    "confirmItems": [
+      "Seeded fault list is safe, fair and findable on R-01",
+      "Customer change script tests judgement without unfair pressure",
+      "Critical fail rubric and retry path are assessable fairly",
+      "51.6 V, 75 V, 470 W and 49 A practice figures suit kit",
+      "F1 to F4 values, cable sizes and manual order are safe",
+      "Completion claim wording cannot be read as a licence",
+      "Teach-back checklist suits Mrs Ncube story and real customers",
+      "Glossary ready for translation review, not yet translated"
+    ]
+  },
+  "offlineNotes": [
+    "Download or print this pack before the capstone session.",
+    "Paper evidence portfolio counts fully without signal or phone power.",
+    "Photograph labels and manual pages while kit is present, if allowed."
+  ],
+  "glossary": [
+    { "term": "capstone", "plainMeaning": "Final observed job joining every pathway skill into one full job.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." },
+    { "term": "energy balance", "plainMeaning": "Daily energy made, stored, lost and used, checked as one whole.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." },
+    { "term": "risk assessment", "plainMeaning": "Listing what could cause harm, then checking a control for each risk.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." },
+    { "term": "evidence portfolio", "plainMeaning": "Signed record of sums, labels, readings, decisions and handover proof.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." },
+    { "term": "critical fail", "plainMeaning": "Unsafe act that stops the capstone at once, needing remediation and retry.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." },
+    { "term": "teach-back", "plainMeaning": "Customer explains and shows safe use in her own words, unaided.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." },
+    { "term": "scope limit", "plainMeaning": "Edge of work you may do and claim from your evidence.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." },
+    { "term": "escalate", "plainMeaning": "Hand a decision or fault to your supervisor before acting further.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." },
+    { "term": "sign-off", "plainMeaning": "Assessor record of level reached, with name, date and result.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." },
+    { "term": "licence", "plainMeaning": "Formal permission to do regulated work. This capstone is not one.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." },
+    { "term": "load audit", "plainMeaning": "List of each load, its watts and honest hours of daily use.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." },
+    { "term": "usable energy", "plainMeaning": "Battery energy you may plan to use, here 720 Wh practice.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." },
+    { "term": "polarity", "plainMeaning": "Which lead is positive and which is negative, proved by meter.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." },
+    { "term": "protection", "plainMeaning": "Fuses and ratings that break fault current before cable burns.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." },
+    { "term": "handover", "plainMeaning": "Final records, teach-back, limits and safe state left with customer.", "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated." }
+  ],
+  "diagrams": [
+    {
+      "id": "d1",
+      "kind": "capstone-system",
+      "title": "Full capstone rig R-01, start to hand over",
+      "caption": "Full rig: P-01 + P-02 in series, then C-02, then bank B-01 + B-02, then I-01, then isolated loads. Fuse symbols F1, F2, F3 and F4 are shown. Terminals read PV +, PV -, Batt +, Batt -, DC + and DC -. NO GRID. NO HOUSE WIRING.",
+      "altText": "Full rig diagram for R-01. Panels P-01 and P-02 join in series to controller C-02. C-02 charges battery bank B-01 and B-02. Bank feeds inverter I-01 and DC lamps L1 and L2. I-01 feeds isolated loads TV, fan and fridge FR-01 only. Fuse symbols F1, F2, F3 and F4 are shown in their runs. Terminal labels read PV +, PV -, Batt +, Batt -, DC + and DC -. NO GRID. NO HOUSE WIRING."
+    }
+  ]
+}

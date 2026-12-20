@@ -16,7 +16,7 @@ describe("navigation model", () => {
   });
 
   it("keeps the tab bar to the four primary destinations", () => {
-    expect(bottomTabs.map((t) => t.label)).toEqual(["Home", "Courses", "Labs", "Progress"]);
+    expect(bottomTabs.map((t) => t.label)).toEqual(["Home", "Jobs", "Labs", "Progress"]);
   });
 
   it("reaches every destination from the More sheet", () => {
@@ -48,7 +48,11 @@ describe("navigation model", () => {
 
   it("gives the phone tabs the routes they cover", () => {
     expect(isTabRoute("#/home")).toBe(true);
-    expect(isTabRoute("#/lesson?id=ef-l1")).toBe(true);
+    // Pathway-first: Jobs owns a tab, including a single job pack.
+    expect(isTabRoute("#/jobs")).toBe(true);
+    expect(isTabRoute("#/job?id=job-01-multimeter-battery-checks")).toBe(true);
+    // Courses are reference now and live in the More sheet.
+    expect(isTabRoute("#/lesson?id=ef-l1")).toBe(false);
     expect(isTabRoute("#/lab?id=lamp-12v-open-fuse")).toBe(true);
     expect(isTabRoute("#/attempt?id=1")).toBe(true);
     // Everything else belongs in the More sheet.

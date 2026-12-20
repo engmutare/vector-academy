@@ -81,7 +81,8 @@ export const icons: Record<IconName, string> = {
   library: `<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4 V20"/><path d="M16 8 H20 V20"/><path d="M4 12 H8"/>`,
   user: `<circle cx="12" cy="8" r="3.5"/><path d="M4.5 21 C5 15.8 7.8 13 12 13 C15.2 13 18 15.8 18.5 21"/>`,
   search: `<circle cx="11" cy="11" r="6.5"/><path d="M16.2 16.2 L21 21"/>`,
-  bell: `<path d="M12 4.5 A2.5 2.5 0 0 0 9.5 7 V11 L7.5 13.5 H16.5 L14.5 11 V7 A2.5 2.5 0 0 0 12 4.5 Z"/><path d="M18.5 15.5 A2.2 2.2 0 0 0 16.3 13.5 H7.7 A2.2 2.2 0 0 0 5.5 15.5"/>`,
+  // A bell that reads as a bell at 20px: knob, dome, flared skirt, clapper.
+  bell: `<path d="M12 3v2"/><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>`,
   offline: `<path d="M5 12 A7 7 0 0 0 12 19"/><path d="M12 5 A7 7 0 0 1 19 12"/><path d="M5 12 H2.5 V19 H19 V12 H16.5 V9.5 A2.5 2.5 0 0 0 13.5 7"/><path d="M2.5 5 H19 V2.5 L16.5 5"/><path d="M19 19 H16.5 V21.5 H7.5 V19 H5 V16.5"/>`,
   online: `<circle cx="12" cy="12" r="8"/><path d="M8.5 12.2 L11 14.7 L15.5 9.5"/>`,
   "chevron-right": `<path d="M9 5.5 L15 12 L9 18.5"/>`,

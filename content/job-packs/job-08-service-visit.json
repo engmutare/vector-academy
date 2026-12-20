@@ -1,0 +1,1267 @@
+{
+  "canDoAfter": [
+    "Explain degradation, trend and load growth before touching kit",
+    "Walk the service route from panels to loads without skipping",
+    "Compare readings with baselines under like-for-like conditions",
+    "Clean panels safely and check connections per manual",
+    "Audit C-02 settings and the load list against records",
+    "Grade green, amber or red and defend each grade",
+    "Offer repair, replace or do nothing honestly, with limits"
+  ],
+  "checkpoints": [
+    {
+      "branches": [
+        {
+          "checkNext": "Agree a new baseline today. Mark trend as unknown.",
+          "ifYouRead": "Baseline records are missing or unreadable",
+          "likelyCause": "Records lost since handover",
+          "stop": true
+        },
+        {
+          "checkNext": "Restate limits kindly. Supervisor agrees any new scope.",
+          "ifYouRead": "Customer expects roof or house wiring work",
+          "likelyCause": "Scope was not explained clearly",
+          "stop": true
+        },
+        {
+          "checkNext": "Compare with care. Record conditions fully today.",
+          "ifYouRead": "Baseline conditions were not recorded",
+          "likelyCause": "Handover record was rushed",
+          "stop": false
+        }
+      ],
+      "commonFailures": [
+        "Copying numbers without light or load conditions",
+        "Starting inspection before scope is agreed"
+      ],
+      "evidenceRecord": "Report sheet baseline fields, copied and signed by supervisor.",
+      "expected": "Baseline sheet complete. Route and limits agreed before kit is touched.",
+      "howToMeasure": "Copy Jobs 5 and 6 baselines with conditions. Agree route, scope and limits with Mrs Ncube and supervisor.",
+      "id": "c1",
+      "passCriteria": [
+        "Copies baselines with conditions, not numbers alone",
+        "States route order panels to loads without prompting",
+        "States scope limits and honest no-sale aim"
+      ],
+      "remediation": "First practise copying a baseline sheet from old records. Then retry checkpoint c1 with supervisor watching.",
+      "title": "Baselines copied and visit plan agreed"
+    },
+    {
+      "branches": [
+        {
+          "checkNext": "Clean per manual. Note shade time. Remeasure charging.",
+          "ifYouRead": "Heavy dust or new shade on panels",
+          "likelyCause": "Soiling or shade growth since handover",
+          "stop": false
+        },
+        {
+          "checkNext": "Stop. Make safe. Supervisor plans repair or replacement.",
+          "ifYouRead": "Cable insulation cut or bitten through",
+          "likelyCause": "Sun damage, chafing or rodent damage",
+          "stop": true
+        },
+        {
+          "checkNext": "Do not clean roughly. Record, grade red, escalate.",
+          "ifYouRead": "Panel glass cracked or fixing loose",
+          "likelyCause": "Impact, storm or loosening over time",
+          "stop": true
+        }
+      ],
+      "commonFailures": [
+        "Scraping panels dry with harsh tools",
+        "Missing shade because visit time hides it"
+      ],
+      "evidenceRecord": "Panel and cable fields with before and after state noted.",
+      "expected": "Panels clean and sound. Cable route checked. Damage found or ruled out.",
+      "howToMeasure": "Inspect P-01, P-02, shade, fixings, cables and joints. Clean gently per manual. Record before and after state.",
+      "id": "c2",
+      "passCriteria": [
+        "Treats panels as live in daylight throughout",
+        "Cleans only by manual method, from safe ground",
+        "Records soiling, shade and cable state with times"
+      ],
+      "remediation": "First practise gentle cleaning and shade noting on the rig. Then retry checkpoint c2 with supervisor watching.",
+      "title": "Panels and cables inspected and cleaned safely"
+    },
+    {
+      "branches": [
+        {
+          "checkNext": "Record as found. Supervisor agrees reset per manual.",
+          "ifYouRead": "Battery type setting differs from record",
+          "likelyCause": "Settings drift from a past menu change",
+          "stop": true
+        },
+        {
+          "checkNext": "Compare with manual for this bank type. Escalate.",
+          "ifYouRead": "Charge limits differ from record",
+          "likelyCause": "Drift, or a past repair left new values",
+          "stop": true
+        },
+        {
+          "checkNext": "Record unknown. Grade amber. Supervisor supplies manual.",
+          "ifYouRead": "Menu or manual cannot be read",
+          "likelyCause": "Display fault or missing manual",
+          "stop": true
+        }
+      ],
+      "commonFailures": [
+        "Resetting settings before recording as-found values",
+        "Trusting a calm display as proof settings are right"
+      ],
+      "evidenceRecord": "Settings as found and as left, both written and signed.",
+      "expected": "Settings match record, or drift is recorded and supervisor agrees action.",
+      "howToMeasure": "Read C-02 settings as found. Compare each value with handover record and manual. Record before any change.",
+      "id": "c3",
+      "passCriteria": [
+        "Records settings as found before touching menus",
+        "Compares values with record and manual, not memory",
+        "Changes nothing without supervisor agreement"
+      ],
+      "remediation": "First practise menu reading and as-found recording on C-02. Then retry checkpoint c3 with supervisor watching.",
+      "title": "C-02 settings audited against the record"
+    },
+    {
+      "branches": [
+        {
+          "checkNext": "Stop if hot. Supervisor directs cleaning or remake.",
+          "ifYouRead": "Terminal corroded, loose or heat-marked",
+          "likelyCause": "Loosening and corrosion over time",
+          "stop": true
+        },
+        {
+          "checkNext": "Keep people back. Do not open. Escalate at once.",
+          "ifYouRead": "Case swollen, cracked or leaking",
+          "likelyCause": "Battery damage or end of life",
+          "stop": true
+        },
+        {
+          "checkNext": "Check settings, charging trend and load list first.",
+          "ifYouRead": "Loaded volts fall far below baseline",
+          "likelyCause": "Capacity fade, undercharging or heavy new loads",
+          "stop": false
+        }
+      ],
+      "commonFailures": [
+        "Judging bank health from resting volts alone",
+        "Leaving covers off after connection checks"
+      ],
+      "evidenceRecord": "Bank state, connection checks and both voltage readings recorded.",
+      "expected": "Cases sound, connections clean and firm per manual, volts recorded with conditions.",
+      "howToMeasure": "Inspect B-01 and B-02 outside. Check connections per manual. Measure volts resting and under known load.",
+      "id": "c4",
+      "passCriteria": [
+        "Never opens a sealed battery or guesses type",
+        "Checks connections per manual, refits covers",
+        "Records resting and loaded volts with conditions"
+      ],
+      "remediation": "First practise bank inspection and loaded voltage checks on the rig. Then retry checkpoint c4 with supervisor watching.",
+      "title": "Bank checked, connections sound, volts recorded"
+    },
+    {
+      "branches": [
+        {
+          "checkNext": "Work route order. Clean and check before blaming panels.",
+          "ifYouRead": "Charge current well below baseline",
+          "likelyCause": "Soiling, shade, settings drift or corroded joints",
+          "stop": false
+        },
+        {
+          "checkNext": "Show sums. Agree load cuts or future sizing talk.",
+          "ifYouRead": "Daily load total beats usable store",
+          "likelyCause": "Load growth since sizing",
+          "stop": false
+        },
+        {
+          "checkNext": "Record conditions honestly. Grade with stated doubt.",
+          "ifYouRead": "Conditions cannot match baseline today",
+          "likelyCause": "Cloud, season or different loads running",
+          "stop": false
+        },
+        {
+          "checkNext": "Stop load steps. Record reading. Escalate.",
+          "ifYouRead": "I-01 trips or alarms during load steps",
+          "likelyCause": "Overload, sagging bank or inverter fault",
+          "stop": true
+        }
+      ],
+      "commonFailures": [
+        "Comparing cloudy today with sunny baseline",
+        "Blaming B-01 before auditing new loads"
+      ],
+      "evidenceRecord": "Charge, load and trend figures with conditions, signed off.",
+      "expected": "Trend worked from like conditions. Load total compared with usable store. Grades follow evidence.",
+      "howToMeasure": "Measure charge current and DC load current. Work trend percent. Audit load list and daily energy total.",
+      "id": "c5",
+      "passCriteria": [
+        "Works drop and percent from baseline correctly",
+        "Lists loads now, with watts, hours and total",
+        "Separates fading parts from load growth honestly"
+      ],
+      "remediation": "First practise trend percent and load totals on practice figures. Then retry checkpoint c5 with supervisor watching.",
+      "title": "Charging and loads compared with baseline"
+    },
+    {
+      "branches": [
+        {
+          "checkNext": "Show grades and sums. Offer honest watch plan.",
+          "ifYouRead": "Customer wants a part evidence rejects",
+          "likelyCause": "Worry, or past sales pressure",
+          "stop": false
+        },
+        {
+          "checkNext": "Make safe. Escalate with written finding and date.",
+          "ifYouRead": "Red item cannot be fixed today",
+          "likelyCause": "Part, manual or skill missing",
+          "stop": true
+        },
+        {
+          "checkNext": "Say cannot prove yet. Plan next test visit.",
+          "ifYouRead": "Cause still unclear after safe checks",
+          "likelyCause": "Fault needs longer tests or other kit",
+          "stop": false
+        }
+      ],
+      "commonFailures": [
+        "Grading everything green to please the customer",
+        "Promising part life the visit cannot prove"
+      ],
+      "evidenceRecord": "Signed service report copy, grades and next visit date recorded.",
+      "expected": "Report complete and copied to customer. Actions, limits and return date agreed aloud.",
+      "howToMeasure": "Grade each part green, amber or red. Agree repair, replace, do nothing or watch. Set next visit plan.",
+      "id": "c6",
+      "passCriteria": [
+        "Defends each grade with reading or finding",
+        "Offers repair, replace or do nothing honestly",
+        "States cannot prove limits and next visit plan"
+      ],
+      "remediation": "First practise grading practice findings and defending grades aloud. Then retry checkpoint c6 with supervisor watching.",
+      "title": "Service report graded and handed over"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "doInstead": "Copy baselines first. Compare like conditions, then grade.",
+      "mistake": "Grading from one reading with no baseline",
+      "whyItMatters": "One moment hides slow fading. Trend against baseline shows real change."
+    },
+    {
+      "doInstead": "Clean gently by manual method, from safe ground.",
+      "mistake": "Cleaning panels roughly or dry-scraping",
+      "whyItMatters": "Harsh tools scratch glass. Scratched panels lose output for good."
+    },
+    {
+      "doInstead": "Record as found first. Supervisor agrees any reset.",
+      "mistake": "Resetting C-02 before recording as-found settings",
+      "whyItMatters": "Drift evidence vanishes. Cause and bank risk stay unknown."
+    },
+    {
+      "doInstead": "Read type and manual. Sealed stays sealed, always.",
+      "mistake": "Opening a sealed battery to check water",
+      "whyItMatters": "Sealed batteries are not serviceable. Opening ruins them and risks harm."
+    },
+    {
+      "doInstead": "List loads now. Work daily sums before grading B-01.",
+      "mistake": "Blaming the bank before auditing new loads",
+      "whyItMatters": "Load growth mimics battery failure. Wrong blame sells wrong parts."
+    },
+    {
+      "doInstead": "Connection checks follow the manual only, with supervisor.",
+      "mistake": "Inventing connection tightness values",
+      "whyItMatters": "Guessed values can crack terminals or leave joints loose."
+    },
+    {
+      "doInstead": "Offer repair, replace or do nothing honestly.",
+      "mistake": "Selling a part when cleaning would do",
+      "whyItMatters": "Dishonest sales waste customer money and destroy trust."
+    },
+    {
+      "doInstead": "Agree watch points and return date in the report.",
+      "mistake": "Leaving without a written next visit plan",
+      "whyItMatters": "Amber items get forgotten. They return as red failures."
+    }
+  ],
+  "customerScripts": {
+    "escalate": [
+      "That work is outside what I can do safely today.",
+      "I will not open a sealed battery or guess at settings.",
+      "A supervisor must decide the next step with you.",
+      "Doing nothing for now can be the honest choice.",
+      "I cannot prove a new part would fix this yet."
+    ],
+    "faultFound": [
+      "I found a problem, so I have stopped and made things safe.",
+      "I will show you the reading and the old baseline.",
+      "This test cannot prove the full cause yet.",
+      "We can repair, replace, or do nothing and watch it.",
+      "I will explain each choice and its risk honestly."
+    ],
+    "handover": [
+      "This part is green. It matches the old record well.",
+      "This part is amber. It works, but it is fading.",
+      "This part is red. It needs action before it fails.",
+      "I cannot prove how long any part will last.",
+      "The report says what we checked and what stays unknown."
+    ],
+    "start": [
+      "Mrs Ncube, today is a service visit, not a sales visit.",
+      "I will check panels, cables, controller, battery, inverter and loads.",
+      "I will compare today with the records from handover.",
+      "Then I will grade each part green, amber or red."
+    ]
+  },
+  "customerSituation": "Mrs Ncube's system worked at handover. Months have passed since then. Dust, shade, loose joints and new loads may have crept in. She asks for a service visit, not a sales visit. You check the whole system in route order. You compare today with the old baseline records. You report what is sound, what is fading, and what needs action.",
+  "decisionGuide": {
+    "intro": "Decide from baseline, trend and conditions. Practice figures below. One red item needs action or escalation.",
+    "rows": [
+      {
+        "condition": "Reading matches baseline in like conditions",
+        "decision": "Green. Record it. No sale, no change needed.",
+        "evidence": "Baseline, today reading and conditions side by side."
+      },
+      {
+        "condition": "Reading is down, part still works safely",
+        "decision": "Amber. Clean, check, watch, or plan small work.",
+        "evidence": "Trend figures and likely slow losses recorded."
+      },
+      {
+        "condition": "Heat, damage, swelling or bare conductor found",
+        "decision": "Red. Make safe. Repair, replace or escalate now.",
+        "evidence": "Finding, photo or sketch, and safe state recorded."
+      },
+      {
+        "condition": "Setting differs from handover record",
+        "decision": "Amber or red. Record as found. Supervisor agrees reset.",
+        "evidence": "As-found and recorded values written before change."
+      },
+      {
+        "condition": "New loads push daily energy past usable store",
+        "decision": "Amber. Show sums. Agree load cuts or future sizing talk.",
+        "evidence": "Load list now, watts, hours and daily total."
+      },
+      {
+        "condition": "Cause is unclear after safe checks",
+        "decision": "Say cannot prove yet. Plan next test or escalate.",
+        "evidence": "Tests done, readings taken, unknowns stated plainly."
+      },
+      {
+        "condition": "Customer asks for a part the evidence rejects",
+        "decision": "Honest no-sale. Show trend. Offer watch and return.",
+        "evidence": "Grades and sums shown and left in the report."
+      }
+    ],
+    "title": "Grade it: green, amber, red, and honest next steps",
+    "workedExample": [
+      "Practice figures only. Conditions matched for both readings.",
+      "Baseline charge current at handover: 14.0 A.",
+      "Charge current today, same practice conditions: 9.8 A.",
+      "Drop: 14.0 A - 9.8 A = 4.2 A.",
+      "Percent down: 4.2 / 14.0 = 0.30, so 30% down.",
+      "Grade amber. Check dust, shade, settings and joints first.",
+      "Practice loads at sizing used 600 Wh a day.",
+      "New fan added since: 60 W x 5 h = 300 Wh a day.",
+      "New daily total: 600 Wh + 300 Wh = 900 Wh a day.",
+      "Usable practice store is 720 Wh. Shortfall is 180 Wh a day.",
+      "Lights dim early. The budget explains it without blaming B-01."
+    ],
+    "yourTurn": {
+      "answer": "Drop: 12.0 A - 9.0 A = 3.0 A. Percent: 3.0 / 12.0 = 0.25, so 25% down. Grade amber. Check soiling, shade, settings and joints before selling any part.",
+      "question": "Practice baseline charge current was 12.0 A. Today it reads 9.0 A in like conditions. What is the drop, and what percent down is it?"
+    }
+  },
+  "diagrams": [
+    {
+      "altText": "Numbered inspection route across the system. 1 Panels P-01+P-02 -> 2 Cables -> 3 C-02 -> 4 Bank B-01+B-02 -> 5 I-01 -> 6 Loads, including L1, L2 and FR-01. Fuse symbols mark F1 near C-02 and F4 near the bank. Labels read Batt + and Batt - on the C-02 battery side. Labels read DC + and DC - on the I-01 input side. Walk the numbers in order and skip nothing.",
+      "caption": "Inspection route: 1 Panels P-01+P-02 -> 2 Cables -> 3 C-02 -> 4 Bank B-01+B-02 -> 5 I-01 -> 6 Loads. F1 and F4 fuse symbols shown. Batt + and Batt - at C-02. DC + and DC - at I-01.",
+      "id": "d1",
+      "kind": "service-route",
+      "title": "Service route: panels to loads, in order"
+    }
+  ],
+  "difficulty": "intermediate",
+  "estimatedMinutes": 180,
+  "evidence": [
+    {
+      "artefact": "Report baseline fields, signed by supervisor",
+      "capture": "Baselines copied with conditions from old records",
+      "id": "e1",
+      "why": "Proves trend comparison started from handover truth",
+      "withoutCamera": "Copy baseline values by hand and sign them."
+    },
+    {
+      "artefact": "Route inspection fields with times and places",
+      "capture": "Panel, cable and joint state along route",
+      "id": "e2",
+      "why": "Shows soiling, shade and damage were hunted",
+      "withoutCamera": "Sketch the route and mark each finding."
+    },
+    {
+      "artefact": "Settings audit fields, both value sets recorded",
+      "capture": "C-02 settings as found and as left",
+      "id": "e3",
+      "why": "Proves drift was seen, not hidden or guessed",
+      "withoutCamera": "Copy menu values by hand, line by line."
+    },
+    {
+      "artefact": "Bank fields with resting and loaded readings",
+      "capture": "Bank state, connection checks, volts with conditions",
+      "id": "e4",
+      "why": "Separates capacity fade from loose, corroded joints",
+      "withoutCamera": "Write readings with time, loads and light."
+    },
+    {
+      "artefact": "Trend and load sums shown line by line",
+      "capture": "Charge trend percent and load audit total",
+      "id": "e5",
+      "why": "Proves fading and load growth were separated",
+      "withoutCamera": "Work sums on paper and keep the sheet."
+    },
+    {
+      "artefact": "Signed service report copy left with customer",
+      "capture": "Grades, agreed actions, limits, next visit plan",
+      "id": "e6",
+      "why": "Customer leaves with honest plan, not promise",
+      "withoutCamera": "Handwritten report copy, read aloud together."
+    }
+  ],
+  "faultScenarios": [
+    {
+      "escalateIf": "Terminal is melted, cable is heat-damaged, or heat returns after the remake.",
+      "fix": "Supervisor directs cleaning or remaking the joint per manual. Refit covers. Never just tighten a melted terminal and hope.",
+      "id": "f1",
+      "likelyCauses": [
+        {
+          "cause": "Corroded joint resisting current flow",
+          "evidence": "Heat and discolouration at one terminal only"
+        },
+        {
+          "cause": "Loose connection from slow loosening",
+          "evidence": "Joint moves or shows fretting marks per manual check"
+        },
+        {
+          "cause": "Overload from new loads added since sizing",
+          "evidence": "Load audit total beats usable store badly"
+        }
+      ],
+      "proveFixed": "Same load runs with terminal cool. Loaded volts and DC current recorded against baseline.",
+      "safetyFirst": "Switch loads and I-01 off. Do not touch a hot terminal. Keep metal tools away from the bank.",
+      "symptom": "One bank terminal is warm and discoloured. Lights dim when FR-01 runs. Charging looks weak.",
+      "testOrder": [
+        "Record which terminal is warm and under what load.",
+        "Inspect for corrosion, looseness and heat marks by torch.",
+        "Measure bank volts resting, then under a small known load.",
+        "Compare readings with Jobs 5 and 6 baselines.",
+        "Check other joints on the route for the same signs."
+      ],
+      "title": "Corroded terminal heating under load"
+    },
+    {
+      "escalateIf": "Type or manual is unclear, case is swollen or leaking, or smell is strong.",
+      "fix": "Name the chemistry first: sealed lead-acid, flooded lead-acid, or lithium. Sealed lead-acid and lithium get no watering. Flooded lead-acid gets distilled water only as its manual directs. Follow the manual for the exact battery type only, with supervisor present. Never open a sealed battery. Clear blocked vents only as manual directs.",
+      "id": "f2",
+      "likelyCauses": [
+        {
+          "cause": "Sealed battery type needing no water checks",
+          "evidence": "Label and manual say sealed, do not open"
+        },
+        {
+          "cause": "Serviceable type due a manual-guided check",
+          "evidence": "Manual describes checks for this exact type"
+        },
+        {
+          "cause": "Overcharging from settings drift",
+          "evidence": "C-02 setting differs from handover record"
+        }
+      ],
+      "proveFixed": "Type, manual rule and action recorded. Settings audited. Customer can state the rule back.",
+      "safetyFirst": "Open nothing. Read battery type from the B-01 and B-02 labels. Keep flames and sparks away.",
+      "symptom": "Mrs Ncube asks about battery water. A vent looks blocked or odd. Bank type is not yet confirmed. Practice bank is sealed lead-acid: no watering, never open. Watering applies only to flooded lead-acid whose manual allows distilled water. Lithium needs no watering and has a BMS. Chemistry decides, never habit. Never mix lithium with lead-acid in one bank.",
+      "testOrder": [
+        "Read battery type and warnings from both labels.",
+        "Read the battery manual section on water and vents.",
+        "Inspect vents and cases from outside only.",
+        "Check charging settings against the record for this type.",
+        "Ask supervisor before any water or vent action."
+      ],
+      "title": "Battery water or vent worry"
+    },
+    {
+      "escalateIf": "Sums fit yet dimming stays, or bank shows damage signs.",
+      "fix": "Agree load cuts, shorter hours, or a future sizing talk. Do not sell a battery before sums prove need.",
+      "id": "f3",
+      "likelyCauses": [
+        {
+          "cause": "Load growth past the sized budget",
+          "evidence": "Daily total beats usable store on paper"
+        },
+        {
+          "cause": "Battery capacity fade with age",
+          "evidence": "Loaded volts fall faster than baseline trend"
+        },
+        {
+          "cause": "Undercharging from soiling or settings drift",
+          "evidence": "Charge current trend is well below baseline"
+        }
+      ],
+      "proveFixed": "Agreed load plan fits usable store. Evening run time checked at next visit.",
+      "safetyFirst": "No live work needed first. Start with questions, labels and sums. Keep the system running as agreed.",
+      "symptom": "Lights L1 and L2 dim early each evening. Charging readings look near baseline. A new fan runs daily.",
+      "testOrder": [
+        "Ask what loads were added since handover, and hours used.",
+        "Read labels for L1, L2, FR-01 and every new load.",
+        "Work watts times hours for each load line.",
+        "Compare daily total with usable store from records.",
+        "Check charge trend to rule out fading charging."
+      ],
+      "title": "New load added since sizing"
+    },
+    {
+      "escalateIf": "Manual values are unclear, or bank shows overcharge damage signs.",
+      "fix": "Supervisor agrees reset to recorded manual values. Record as found and as left. Explain menu care to Mrs Ncube.",
+      "id": "f4",
+      "likelyCauses": [
+        {
+          "cause": "Settings drift from a forgotten menu change",
+          "evidence": "As-found values differ from handover record"
+        },
+        {
+          "cause": "Past repair left temporary values behind",
+          "evidence": "Change dates match a repair visit story"
+        },
+        {
+          "cause": "Soiling or shade cutting charge input",
+          "evidence": "Settings match, but panel state is poor"
+        }
+      ],
+      "proveFixed": "Charging behaviour and current trend improve in like conditions. Settings sheet signed.",
+      "safetyFirst": "Record settings as found before touching menus. Change nothing without supervisor and manual.",
+      "symptom": "Charging stops early or bank seems undercharged. C-02 display looks calm. Nobody recalls a change.",
+      "testOrder": [
+        "Copy every C-02 setting exactly as found.",
+        "Compare each value with the handover record.",
+        "Check manual values for the B-01 and B-02 type.",
+        "Measure charge current and bank volts with conditions.",
+        "Ask who opened menus since handover, kindly."
+      ],
+      "title": "Controller setting changed since handover"
+    },
+    {
+      "escalateIf": "Conductor is bare, damage is widespread, or safe isolation is unclear.",
+      "fix": "Supervisor directs repair or replacement with rated cable and protection. Tape alone is not a lasting fix.",
+      "id": "f5",
+      "likelyCauses": [
+        {
+          "cause": "Sun damage to insulation over time",
+          "evidence": "Pale, cracked surface on sun-facing runs"
+        },
+        {
+          "cause": "Rodent bites along the cable route",
+          "evidence": "Tooth marks and chewed insulation in patches"
+        },
+        {
+          "cause": "Chafing on a sharp edge or loose support",
+          "evidence": "Wear at one rubbing point on the route"
+        }
+      ],
+      "proveFixed": "Route reinspected end to end. Covers and supports refitted. Readings recorded against baseline.",
+      "safetyFirst": "Treat panel cables as live in daylight. Do not handle bare conductor. Keep people and animals back.",
+      "symptom": "Cable insulation looks cracked, pale or bitten. System still works. Damage sits along the route.",
+      "testOrder": [
+        "Mark damage place and length without touching bare parts.",
+        "Inspect full route for more bites, cracks or chafing.",
+        "Check supports, clips and entry points for gaps.",
+        "Record readings only if safe with covers in place.",
+        "Ask supervisor to plan repair or cable replacement."
+      ],
+      "title": "Cable sun or rodent damage found"
+    }
+  ],
+  "finishedResult": "Panels P-01 and P-02 are inspected and cleaned safely. Cables, C-02, bank B-01 and B-02, I-01 and loads are checked in order. Settings and loads are audited against the records. Readings are compared with the Jobs 5 and 6 baselines. Each part is graded green, amber or red. Mrs Ncube gets an honest service report and a next visit plan.",
+  "glossary": [
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Handover record of good readings, with conditions noted.",
+      "term": "baseline"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Direction of change from baseline to today.",
+      "term": "trend"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Slow fading of parts and output over time.",
+      "term": "degradation"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Rust-like damage on metal joints that resists current.",
+      "term": "corrosion"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Dust and dirt building up on panel glass.",
+      "term": "soiling"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Menu settings changed over time and then forgotten.",
+      "term": "settings drift"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "New loads added after sizing, raising daily energy use.",
+      "term": "load growth"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Small early work that stops failures later.",
+      "term": "preventive work"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Works now, but fading. Needs plan or watch.",
+      "term": "amber"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Written grades, findings, actions and next visit plan.",
+      "term": "service report"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Battery stores less energy as it ages.",
+      "term": "capacity fade"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Shadow falling on panels and cutting charging.",
+      "term": "shading"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Fixing something after it has already failed.",
+      "term": "corrective repair"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Listing loads now, with watts, hours and total.",
+      "term": "load audit"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Paper left at install with readings and settings.",
+      "term": "handover record"
+    }
+  ],
+  "guideRequirements": {
+    "matching": false,
+    "sizing": false
+  },
+  "id": "job-08-service-visit",
+  "kitCheck": {
+    "checkIn": [
+      "System left in the agreed safe state, loads as agreed.",
+      "Covers refitted. No bare cable or loose joint left behind.",
+      "Meter, cloth, labels and tools returned complete.",
+      "Service report complete, signed and copy left with customer.",
+      "Amber and red items handed to the supervisor in writing."
+    ],
+    "checkOut": [
+      "Old Jobs 5 and 6 handover records are present and readable.",
+      "C-02 and I-01 manuals are present and readable.",
+      "Meter and leads are sound. Clamp meter present if kit has one.",
+      "Soft cloth, labels, marker and report sheets are packed.",
+      "P-01, P-02, B-01, B-02, I-01 and FR-01 labels are readable."
+    ]
+  },
+  "kitNotes": "Shared labelled kit: P-01 and P-02, C-02 MPPT with manual, B-01 and B-02 as a 120 Ah bank, I-01 inverter 800 W with manual, FR-01, lights L1 and L2, fuses F1 to F4, meter and old handover records.",
+  "kitTier": "shared-training-kit",
+  "materials": [
+    {
+      "alternatives": [],
+      "ifMissing": "Do not dry-scrape panels. Note cleaning as an agreed return task.",
+      "name": "Soft cloth and clean water",
+      "notes": "Gentle cleaning protects glass and output. Record before and after state.",
+      "specification": "Only as the P-01 and P-02 manual allows. No harsh chemicals or abrasive pads."
+    },
+    {
+      "alternatives": [
+        "Supervisor printed service pack"
+      ],
+      "ifMissing": "Stop and get sheets. A verbal report fades like the system did.",
+      "name": "Labels, marker and report sheets",
+      "notes": "The report is the product of this visit. Leave a copy behind.",
+      "specification": "Labels for settings found, grades and next visit date. Report sheets for customer copy."
+    },
+    {
+      "alternatives": [],
+      "ifMissing": "Do not leave bare terminals. Escalate to the supervisor before handover.",
+      "name": "Terminal covers and cable clips",
+      "notes": "Refit covers after checks. Support cables so joints carry no strain.",
+      "specification": "Supervisor-approved covers and clips matching the fitted kit. Ratings stated where relevant."
+    },
+    {
+      "alternatives": [],
+      "ifMissing": "Do not bypass any fuse. Record the finding and escalate.",
+      "name": "Spare fuses F1 to F4, matched ratings",
+      "notes": "Only for a fuse the supervisor agrees to replace. Never fit a bigger fuse.",
+      "specification": "Practice values F1 40 A, F2 50 A, F3 50 A, F4 100 A, lamp branch FL 3 A. Same value, DC rating at least 32 V DC practice, and stated interrupt rating as fitted fuses. Supervisor confirms each one. Never fit a bigger fuse to stop blowing."
+    }
+  ],
+  "offlineNotes": [
+    "Download or print this pack before the visit.",
+    "Bring old handover records on paper, not only on a phone.",
+    "Paper service reports count as evidence without signal."
+  ],
+  "outcomeSummary": [
+    "Theory explained before any kit is touched",
+    "Whole system inspected in panel-to-load route order",
+    "Readings compared with Jobs 5 and 6 baselines",
+    "Settings and loads audited, changes agreed honestly",
+    "Service report graded green, amber or red, with next visit"
+  ],
+  "pathway": "Solar Installer and Fault-Finder",
+  "practiceVariation": {
+    "successLooksLike": "Every planted finding is found in route order. Grades match evidence. No part is sold without proof. Report and next visit plan are complete.",
+    "task": "Supervisor plants practice findings before the visit. Dust, a changed setting and a new load may appear. Walk the route and find each one. Grade each part and defend the grade. Work trend and load sums from practice figures.",
+    "title": "Amber hunt: planted findings on the rig"
+  },
+  "prerequisites": [
+    "job-07-fault-find-dead-system"
+  ],
+  "recordSheet": [
+    {
+      "example": "Practice charge current 14.0 A at handover conditions",
+      "field": "Old baselines copied from Jobs 5 and 6 records",
+      "why": "Today means little without the old record beside it"
+    },
+    {
+      "example": "P-01 dusty, P-02 clean, new shade noted with time",
+      "field": "Panel state: dust, shade, damage, fixings",
+      "why": "Soiling and shade growth cut charging slowly"
+    },
+    {
+      "example": "Covers sound, one joint corroded, no bare cable seen",
+      "field": "Cable and joint state along the whole route",
+      "why": "Damage found early is cheap and safe to fix"
+    },
+    {
+      "example": "Setting found differs from record, supervisor agreed change",
+      "field": "C-02 settings found, and settings left",
+      "why": "Settings drift must be seen, not hidden"
+    },
+    {
+      "example": "Cases sound, terminals clean, checks per manual done",
+      "field": "Bank B-01 and B-02 state and connection checks",
+      "why": "Loose or corroded joints waste energy and heat up"
+    },
+    {
+      "example": "Practice charge current 9.8 A, light and loads noted",
+      "field": "Charge and load readings today, with conditions",
+      "why": "Trend needs like-for-like conditions to mean anything"
+    },
+    {
+      "example": "New practice fan 60 W for 5 h each day",
+      "field": "Load list now: L1, L2, FR-01 and any new load",
+      "why": "Load growth is a common cause of early dimming"
+    },
+    {
+      "example": "Bank amber, clean done, return visit date agreed",
+      "field": "Grades, agreed actions and next visit plan",
+      "why": "The customer leaves with a plan, not a promise"
+    }
+  ],
+  "review": {
+    "confirmItems": [
+      "Panel cleaning method suits common panel manuals",
+      "Connection check wording needs no invented tightness values",
+      "Battery water and vent rules cover sealed and serviceable types",
+      "Green, amber and red grading thresholds are fair",
+      "Trend percent practice figures teach without misleading",
+      "Honest no-sale and cannot prove wording is firm",
+      "Glossary ready for translation review, not yet translated"
+    ],
+    "note": "Draft for practitioner review before learner use. Confirm cleaning method, connection checks, battery type rules and grading wording on real kit. Practice figures are labelled practice. No prices, brands or regulation claims are made. Ready for Shona/Ndebele translation review, not yet translated.",
+    "status": "needs-practitioner-review"
+  },
+  "safety": {
+    "gate": [
+      "Theory ready gate passed. Job 7 complete. Supervisor present.",
+      "Old baselines and manuals present. Scope and limits agreed aloud.",
+      "Panels treated as live in daylight. Cleaning method per manual.",
+      "No roof work, grid work, board work or house wiring today.",
+      "Sealed batteries stay sealed. Battery type read from label.",
+      "Work area dry, clear and well lit. Shutdown order known."
+    ],
+    "ppe": [
+      "Safety glasses for battery, cable and terminal work.",
+      "Closed shoes. Jewellery and loose clothing away from terminals.",
+      "Gloves for battery and cable handling, as supervisor directs."
+    ],
+    "stopRules": [
+      "Stop for sparks, burning smell, hissing, smoke or hot parts.",
+      "Stop if a terminal is hot, melted or badly corroded.",
+      "Stop if cable insulation is cut through to bare conductor.",
+      "Stop if battery case is swollen, cracked or leaking.",
+      "Stop if settings or manuals cannot be read clearly.",
+      "Stop before opening any sealed battery, for any reason.",
+      "Stop if asked to do roof, grid or house wiring work."
+    ]
+  },
+  "scope": {
+    "inScope": [
+      "Inspect panels, cables, C-02, bank, I-01 and loads in route order",
+      "Compare readings with the Jobs 5 and 6 handover baselines",
+      "Clean and protect safely, following each manual",
+      "Audit settings and loads, then grade green, amber or red",
+      "Write a service report and agree the next visit plan"
+    ],
+    "limits": [
+      "This visit checks and reports. It does not rebuild the system.",
+      "One visit cannot prove how long parts will last.",
+      "Settings and connection checks follow the manual only.",
+      "A supervisor must agree any repair, part or setting change."
+    ],
+    "outOfScope": [
+      "No roof work in this job",
+      "No grid, board or house AC wiring work",
+      "No opening a sealed battery, ever",
+      "No new sizing, selling or redesign in this visit",
+      "No repair beyond the manual and supervisor direction"
+    ]
+  },
+  "sequence": 8,
+  "signOff": {
+    "assessorChecks": [
+      "Explains theory gate ideas without prompting",
+      "Walks route panels to loads without skipping parts",
+      "Compares readings with baselines in like conditions",
+      "Cleans panels safely and checks connections per manual",
+      "Audits settings and loads, recording as-found values",
+      "Works trend percent and daily load sums correctly",
+      "Grades green, amber or red from evidence",
+      "Offers repair, replace or do nothing honestly",
+      "Leaves signed report, limits and next visit plan"
+    ],
+    "level": "supervised",
+    "statement": "Target level: supervised. Learner explains theory first, then inspects, compares, grades and reports under supervision. Sign-off needs assessor name, date and result. Roof, grid, board and house wiring work are not included."
+  },
+  "stage": "Keep a solar home system alive",
+  "steps": [
+    {
+      "action": "Read Jobs 5 and 6 baselines aloud. Agree visit scope.",
+      "checkpointId": "c1",
+      "detail": "Copy baseline readings and conditions onto the report. State limits: no roof, grid or house wiring. Supervisor confirms the plan.",
+      "expected": "Baselines copied. Mrs Ncube agrees scope and limits.",
+      "hazard": false,
+      "id": "s1",
+      "ifNot": "Stop if records are missing. Agree how to rebuild a baseline with the supervisor.",
+      "title": "Read old records and agree scope"
+    },
+    {
+      "action": "Ask about new loads, shade, settings and symptoms.",
+      "detail": "Ask when lights dim and what changed since handover. Note new loads, visitors and menu changes. Listen before measuring anything.",
+      "expected": "Changes and symptoms noted in her own words.",
+      "hazard": false,
+      "id": "s2",
+      "ifNot": "Ask gentle follow-ups. Note unknown as unknown, not as fine.",
+      "title": "Ask Mrs Ncube what changed"
+    },
+    {
+      "action": "Inspect panel faces, fixings and shade from safe ground.",
+      "detail": "Look for dust, damage, loose fixings and new shade. Note shade with the time of day. Treat panel cables as live.",
+      "expected": "Panel state and shade recorded for P-01 and P-02.",
+      "hazard": true,
+      "id": "s3",
+      "ifNot": "Stop if access needs a roof or leaning over live joints. Escalate.",
+      "stopRule": "Stop if safe ground access is impossible. Panels are live in daylight and roof work is out of scope.",
+      "title": "Inspect panels P-01 and P-02"
+    },
+    {
+      "action": "Clean P-01 and P-02 gently, manual method only.",
+      "checkpointId": "c2",
+      "detail": "Use soft cloth and clean water if the manual allows. No harsh tools, no stepping on panels. Record state before and after.",
+      "expected": "Panels clean, undamaged, before and after state noted.",
+      "hazard": true,
+      "id": "s4",
+      "ifNot": "Stop if the manual forbids the method or glass is damaged. Record and escalate.",
+      "stopRule": "Stop for cracked glass, bare cable or unsafe footing. Panel cables stay live in daylight at all times.",
+      "title": "Clean panels safely per manual"
+    },
+    {
+      "action": "Follow cables panel to controller. Check joints and supports.",
+      "checkpointId": "c2",
+      "detail": "Look for sun damage, rodent bites, chafing and loose supports. Check joint covers are fitted. Touch nothing bare or damaged.",
+      "expected": "Cable route state recorded, damage marked clearly.",
+      "hazard": true,
+      "id": "s5",
+      "ifNot": "Stop at bare conductor or hot joint. Make safe and escalate.",
+      "stopRule": "Stop if insulation is cut to bare conductor. Do not handle damaged live cable with bare hands.",
+      "title": "Inspect cables and joints on route"
+    },
+    {
+      "action": "Read C-02 display and settings. Compare with record.",
+      "checkpointId": "c3",
+      "detail": "Record every setting as found first. Compare with handover values and manual. Change nothing without supervisor agreement.",
+      "expected": "Settings as found recorded. Drift found or ruled out.",
+      "hazard": true,
+      "id": "s6",
+      "ifNot": "Stop if menus or manual cannot be read. Record unknown and escalate.",
+      "stopRule": "Stop before changing any setting alone. Wrong settings can harm B-01 and B-02 every day.",
+      "title": "Audit C-02 settings against record"
+    },
+    {
+      "action": "Inspect cases, labels, vents and surroundings. Open nothing.",
+      "detail": "Read battery type from labels. Look for swelling, cracks, leaks and blocked vents. Sealed batteries stay sealed, always.",
+      "expected": "Bank outside state and battery type recorded.",
+      "hazard": true,
+      "id": "s7",
+      "ifNot": "Stop for swelling, cracks or leaks. Keep people back and escalate.",
+      "stopRule": "Stop for swollen, cracked or leaking cases. Never open a sealed battery for any reason.",
+      "title": "Inspect bank B-01 and B-02 outside"
+    },
+    {
+      "action": "Check terminals and covers as the manual directs.",
+      "checkpointId": "c4",
+      "detail": "Look for corrosion, looseness and heat marks. Connection checks follow the manual only. Refit covers when done.",
+      "expected": "Connections sound or findings recorded. Covers refitted.",
+      "hazard": true,
+      "id": "s8",
+      "ifNot": "Stop at hot, melted or badly corroded terminals. Escalate before touching.",
+      "stopRule": "Stop if a terminal is hot or melted. Short circuits here can melt cable and burn hands.",
+      "title": "Check bank connections per manual"
+    },
+    {
+      "action": "Measure bank volts resting, then under known load.",
+      "checkpointId": "c4",
+      "detail": "Note time, loads and charging state with each reading. Compare with baseline conditions. One reading alone proves little.",
+      "expected": "Resting and loaded volts recorded with conditions.",
+      "hazard": true,
+      "id": "s9",
+      "ifNot": "Check meter leads and polarity. Stop if readings make no sense.",
+      "stopRule": "Stop if probes might short terminals. Keep metal tools and jewellery away from the bank.",
+      "title": "Measure bank volts, rest and load"
+    },
+    {
+      "action": "Inspect I-01 case, air vents, DC cables and F4.",
+      "detail": "Check vents are clear and cables sound. Confirm F4 and holder show no heat damage. Loads stay isolated practice loads.",
+      "expected": "I-01 state recorded. Vents clear, cables and F4 sound.",
+      "hazard": true,
+      "id": "s10",
+      "ifNot": "Stop for heat damage, smell or blocked vents. Switch off and escalate.",
+      "stopRule": "Stop for burning smell or hot cables. Never bypass F4 or fit a bigger fuse.",
+      "title": "Inspect I-01, vents, cables and F4"
+    },
+    {
+      "action": "List every load now used, with watts and hours.",
+      "detail": "Read labels for L1, L2 and FR-01. Ask about new loads and daily hours. Mark loads added since sizing.",
+      "expected": "Load list now complete, new loads marked clearly.",
+      "hazard": false,
+      "id": "s11",
+      "ifNot": "Note unknown watts as unknown. Do not guess label values.",
+      "title": "List loads L1, L2, FR-01, new loads"
+    },
+    {
+      "action": "Add watts times hours. Compare with usable store.",
+      "checkpointId": "c5",
+      "detail": "Use practice usable store from the records. Show each load line and the daily total. Compare with the sizing total.",
+      "expected": "Daily total worked and compared with usable store.",
+      "hazard": false,
+      "id": "s12",
+      "ifNot": "Redo sums line by line. Supervisor checks before grading.",
+      "title": "Work mini load sums against store"
+    },
+    {
+      "action": "Measure charge current. Note light, loads, bank state.",
+      "checkpointId": "c5",
+      "detail": "Use clamp meter or agreed display method. Match baseline conditions as closely as possible. Work the drop and percent.",
+      "expected": "Charge current, conditions and trend percent recorded.",
+      "hazard": true,
+      "id": "s13",
+      "ifNot": "Wait for matching light or record conditions honestly. Do not force a match.",
+      "stopRule": "Stop if measuring needs breaking a live circuit. Use clamp or display method only.",
+      "title": "Measure charge current, compare baseline"
+    },
+    {
+      "action": "Run known loads. Measure DC current. Compare baseline.",
+      "checkpointId": "c5",
+      "detail": "Use the Job 6 load steps and readings. Note which loads run. Watch bank volts while loads run.",
+      "expected": "DC current per load step recorded against baseline.",
+      "hazard": true,
+      "id": "s14",
+      "ifNot": "Stop load steps for alarms, heat or trips. Record and escalate.",
+      "stopRule": "Stop for trips, alarms or hot parts. Do not keep restarting loads to force a reading.",
+      "title": "Measure DC load current, compare baseline"
+    },
+    {
+      "action": "Grade panels, cables, C-02, bank, I-01, loads.",
+      "checkpointId": "c6",
+      "detail": "Use trend, condition and safety for each grade. Defend each grade with a reading or finding. Supervisor challenges weak grades.",
+      "expected": "Every part graded, each grade backed by evidence.",
+      "hazard": false,
+      "id": "s15",
+      "ifNot": "Mark unclear items amber with a next test. Never grade green on hope.",
+      "title": "Grade each part green amber red"
+    },
+    {
+      "action": "Agree honest action per finding, with next visit plan.",
+      "checkpointId": "c6",
+      "detail": "Offer repair, replace, do nothing and watch, where honest. State costs only if known. Agree watch points and return date.",
+      "expected": "Actions agreed. Next visit plan and date recorded.",
+      "hazard": false,
+      "id": "s16",
+      "ifNot": "Escalate choices beyond your scope. Record what stays undecided.",
+      "title": "Agree repair replace or do nothing"
+    },
+    {
+      "action": "Hand over service report. Leave system in agreed state.",
+      "checkpointId": "c6",
+      "detail": "Walk Mrs Ncube through grades and limits. Say what cannot be proved. Check covers, cables and final state.",
+      "expected": "Report copy left. System safe. Limits understood aloud.",
+      "hazard": true,
+      "id": "s17",
+      "ifNot": "Do not leave bare terminals or unclear state. Fix or escalate first.",
+      "stopRule": "Stop handover if final state is unsafe or unclear. The next person must know exactly what was left.",
+      "title": "Hand over report, leave system safe"
+    }
+  ],
+  "story": {
+    "continuity": "Mrs Ncube's lights dimmed early. Earlier jobs checked B-01, wired L1 and L2, and built the rig. Job 5 proved charging with P-01, P-02 and C-02. Job 6 measured DC current with I-01 and FR-01. Job 7 found faults on a dead system. Now the same system needs a service visit.",
+    "customerGoal": "Mrs Ncube wants the system to keep working well. She wants honest news, not a forced sale.",
+    "handoverGoal": "Show what is green, amber and red. Say what this visit cannot prove. Agree repair, replace, do nothing, or watch and return."
+  },
+  "subtitle": "Understand first. Then walk the route, compare with old records, and grade the system honestly.",
+  "theoryPhase": {
+    "intro": "Do not touch panels, batteries or cables yet. Learn only theory that changes a decision in this job. Explain each idea back in your own words. Your supervisor must pass the ready gate before kit work.",
+    "readyGate": [
+      "Explain degradation with three slow losses, without prompting.",
+      "Explain baseline and trend with the practice current figures.",
+      "Explain settings drift and why audit beats assuming.",
+      "Work out watts times hours for a new load.",
+      "Explain preventive work, amber grades and honest no-sale.",
+      "State why panels stay live and how cleaning stays safe."
+    ],
+    "sections": [
+      {
+        "checkQuestions": [
+          {
+            "answer": "Battery capacity fade, loose or corroded joints, and dust or growing shade on panels.",
+            "explanation": "Each loss is small alone. Together they cut charging and storage. That is why the visit checks the whole route.",
+            "question": "Name three slow losses a service visit hunts for. What are they?"
+          },
+          {
+            "answer": "Slow fading needs no breakage. Dust, corrosion and shade each steal a little energy daily.",
+            "explanation": "Degradation is gradual. The system still works, but worse each month. Early checks catch it while fixes stay small.",
+            "question": "Mrs Ncube says nothing broke, so all is well. Why might she still lose energy?"
+          }
+        ],
+        "concept": "A solar system rarely fails all at once. It fades slowly, in small steps. Batteries lose capacity with age and hard use. Joints loosen and corrode over time. Dust builds up on panels. Trees and new buildings grow shade. Each small loss steals a little energy. Together, they make lights dim early. A service visit hunts these small losses early.",
+        "example": "Practice figures: charging was 14.0 A at handover. Today it reads 9.8 A in like conditions. No single part looks broken. Dust, shade and one corroded joint share the blame.",
+        "id": "t1",
+        "misconception": "Wrong idea: if nothing is broken, nothing is wrong. Slow fading is real loss. It just has no single dramatic fault.",
+        "paysOffAt": "Pays off at step s3, step s5 and fault f1 on corroded joints.",
+        "title": "Systems fade slowly: degradation"
+      },
+      {
+        "checkQuestions": [
+          {
+            "answer": "Readings move with conditions. Like-for-like conditions make the trend fair and believable.",
+            "explanation": "A cloudy reading cannot be compared with a sunny baseline. Matching conditions separates real fading from weather.",
+            "question": "Why record light and loads beside every reading?"
+          },
+          {
+            "answer": "One reading is one moment. Health is the trend against the handover baseline over time.",
+            "explanation": "A fading system can still read well at noon. The baseline comparison shows whether it is slipping.",
+            "question": "Today reads well once. Why is that not proof of health?"
+          }
+        ],
+        "concept": "One reading today tells you very little. A baseline is the record from handover day. It says what good looked like, and under what conditions. A trend compares today with that baseline. The trend shows direction and speed of change. Conditions must match for a fair comparison. Light, loads and battery state all move readings. Record conditions with every number you take.",
+        "example": "Practice figures: baseline charge current was 14.0 A. Today it is 9.8 A at the same practice conditions. The drop is 4.2 A. That trend earns an amber grade.",
+        "id": "t2",
+        "misconception": "Wrong idea: a single good reading proves the system is healthy. It proves one moment only. The trend against baseline proves far more.",
+        "paysOffAt": "Pays off at step s1, checkpoint c1 and checkpoint c5 on trend.",
+        "title": "Baseline and trend beat one reading"
+      },
+      {
+        "checkQuestions": [
+          {
+            "answer": "Record the setting as found, and the recorded correct value, before touching the menu.",
+            "explanation": "The as-found record proves drift happened. It also lets the supervisor judge cause and risk.",
+            "question": "What do you record before changing any setting back?"
+          },
+          {
+            "answer": "Wrong charge limits can undercharge or overcharge the bank every day, with no alarm.",
+            "explanation": "The harm is slow and daily. Capacity fades while the display looks calm. Audit catches it.",
+            "question": "Why can wrong settings harm B-01 and B-02 quietly?"
+          }
+        ],
+        "concept": "Controllers and inverters hold settings in menus. Settings can be changed and then forgotten. A visitor, a child or a past repair may change them. Wrong battery type settings can harm the bank. Wrong limits can stop charging too early. The display may still look normal. Only an audit against the record reveals drift. Record settings found before changing anything.",
+        "example": "The handover record lists the C-02 battery setting. Today the menu shows a different setting. Nobody recalls changing it. That is settings drift, found by audit.",
+        "id": "t3",
+        "misconception": "Wrong idea: settings stay as the installer left them. Menus get opened and values get changed. Audit, do not assume.",
+        "paysOffAt": "Pays off at step s6, checkpoint c3 and fault f4 on changed settings.",
+        "title": "Settings drift: changed and forgotten"
+      },
+      {
+        "checkQuestions": [
+          {
+            "answer": "60 W x 5 h = 300 Wh a day, added on top of the old load list.",
+            "explanation": "Watts times hours gives watt-hours. Small loads run for hours add up fast against storage.",
+            "question": "A practice load is 60 W for 5 h. How much energy a day is that?"
+          },
+          {
+            "answer": "New loads and new habits explain many service complaints. The audit starts with her story.",
+            "explanation": "Load growth hides in daily life. Asking first saves blaming healthy parts later.",
+            "question": "Why ask Mrs Ncube what changed since handover?"
+          }
+        ],
+        "concept": "Systems are sized for a known load list. Homes change after handover. A fan, a bigger TV or a neighbour charging phones appears. Each new load draws energy every day. The panels and bank did not grow with it. So the bank empties earlier each evening. A mini load re-audit lists loads as they are now. Energy per day is watts times hours.",
+        "example": "Practice figures: old loads used 600 Wh a day. A new 60 W fan runs 5 h. That adds 300 Wh a day. The budget no longer fits.",
+        "id": "t4",
+        "misconception": "Wrong idea: dim lights always mean a faulty battery. Often the loads grew. The battery is blamed for a budget problem.",
+        "paysOffAt": "Pays off at step s11, checkpoint c5 and fault f3 on new loads.",
+        "title": "Load growth eats the energy budget"
+      },
+      {
+        "checkQuestions": [
+          {
+            "answer": "It removes a growing loss before failure. Nothing has broken yet, and that is the point.",
+            "explanation": "Preventive work acts on amber. Corrective work waits for red and pays more.",
+            "question": "What makes cleaning preventive rather than corrective?"
+          },
+          {
+            "answer": "Amber means works now, fading measurably. It needs a plan, a watch, or small work.",
+            "explanation": "Calling amber fine hides the trend. The grade forces an honest next step.",
+            "question": "Why grade amber instead of calling it fine?"
+          }
+        ],
+        "concept": "Preventive work stops small losses becoming failures. Cleaning, tightening per manual and shade checks are preventive. Corrective repair fixes something already failed. It costs more and often comes too late. A service visit is mostly preventive work. It finds amber items while they are cheap. Waiting turns amber into red. Red usually means failure, cost and dark evenings.",
+        "example": "Cleaning P-01 and P-02 today is preventive work. Replacing a bank ruined by months of undercharging is corrective. The visit aims to prevent the second.",
+        "id": "t5",
+        "misconception": "Wrong idea: service visits are wasted money if all works. Prevention is the point. Amber found early is the saving.",
+        "paysOffAt": "Pays off at step s4, step s15 and checkpoint c6 on grading.",
+        "title": "Preventive work versus corrective repair"
+      },
+      {
+        "checkQuestions": [
+          {
+            "answer": "When the part works, the trend is slow, and watching with a return date is safe.",
+            "explanation": "Do nothing must still be a plan. It needs a grade, a watch point and a next visit.",
+            "question": "When is do nothing the honest recommendation?"
+          },
+          {
+            "answer": "Say plainly that this visit cannot prove how long any part will last.",
+            "explanation": "Trend shows direction, not a death date. Promising life you cannot measure misleads the customer.",
+            "question": "What must you say about part life at handover?"
+          }
+        ],
+        "concept": "Every finding has more than one honest response. Repair fixes the part in place. Replace swaps it for a new part. Do nothing watches it and accepts the risk. Each choice has a cost and a risk. Selling a part is not always the answer. Sometimes cleaning and watching is right. State what you cannot prove. Never promise life you cannot measure.",
+        "example": "A corroded joint can be cleaned and remade. A faded bank may need replacing one day. A dusty panel needs cleaning, not a new panel.",
+        "id": "t6",
+        "misconception": "Wrong idea: a good technician always sells a part. Honest no-sale advice builds trust. It also protects the customer budget.",
+        "paysOffAt": "Pays off at step s16, checkpoint c6 and the handover script.",
+        "title": "Honest choices: repair, replace, do nothing"
+      },
+      {
+        "checkQuestions": [
+          {
+            "answer": "No. Panels are live in daylight. Treat their cables as live and follow the manual.",
+            "explanation": "Light makes the power, not the load switch. Safe cleaning respects live panel cables.",
+            "question": "Loads are off at noon. Are P-01 cables safe to grab bare-handed?"
+          },
+          {
+            "answer": "Only the method the panel manual allows, with soft materials and safe footing.",
+            "explanation": "Harsh tools can scratch glass and cut output for good. Manual method protects panel and person.",
+            "question": "What cleaning method do you use on P-01 and P-02?"
+          }
+        ],
+        "concept": "Panels make power whenever light falls on them. There is no off switch on a panel. Cables from P-01 and P-02 stay live in daylight. Cleaning must respect that fact. Use only the method the manual allows. Soft cloth and clean water are typical practice. Never use harsh tools or step on panels. Work from a safe place, never leaning over live joints.",
+        "example": "Dust on P-01 cuts charging every sunny hour. You clean it gently per manual, from safe ground. You record before and after readings with conditions.",
+        "id": "t7",
+        "misconception": "Wrong idea: switching loads off makes panels safe to handle roughly. Panels stay live in light. Treat panel cables as live always.",
+        "paysOffAt": "Pays off at step s3, step s4 and checkpoint c2 on safe cleaning.",
+        "title": "Panels are live in daylight: clean safely"
+      }
+    ],
+    "title": "Understand first: theory before touch"
+  },
+  "timePlan": [
+    {
+      "minutes": 40,
+      "note": "Theory phase only. Explain each idea back. Touch no kit yet.",
+      "phase": "Understand first"
+    },
+    {
+      "minutes": 20,
+      "note": "Read old baselines. Agree scope. Check kit and safety gate.",
+      "phase": "Before you start"
+    },
+    {
+      "minutes": 65,
+      "note": "Walk the route. Panels, cables, C-02, bank, I-01, loads.",
+      "phase": "Do the job"
+    },
+    {
+      "minutes": 30,
+      "note": "Compare readings with baselines. Audit loads. Grade each part.",
+      "phase": "Prove it"
+    },
+    {
+      "minutes": 25,
+      "note": "Write the service report. Agree next steps and next visit.",
+      "phase": "Hand over"
+    }
+  ],
+  "title": "Service visit: keep it alive",
+  "tools": [
+    {
+      "alternatives": [
+        "Supervisor meter with sound leads"
+      ],
+      "ifMissing": "Stop. Do not grade the bank without voltage readings and conditions.",
+      "name": "Digital multimeter, DC volts",
+      "purpose": "Measure bank volts at rest and under load."
+    },
+    {
+      "alternatives": [
+        "C-02 or I-01 display reading, agreed with supervisor"
+      ],
+      "ifMissing": "Use the display method and record it. Never break a circuit just to measure current.",
+      "name": "DC clamp meter, if the kit has one",
+      "purpose": "Measure charge and load current without breaking circuits."
+    },
+    {
+      "alternatives": [
+        "Supervisor tool set matched to the terminals"
+      ],
+      "ifMissing": "Stop connection work. Loose joints overheat. Do not improvise with pliers.",
+      "name": "Spanners or sockets for terminal checks",
+      "purpose": "Check connections as each manual directs."
+    },
+    {
+      "alternatives": [
+        "Supervisor torch or phone light"
+      ],
+      "ifMissing": "Stop if joints or damage cannot be seen clearly.",
+      "name": "Torch",
+      "purpose": "Inspect joints, cable runs and labels in poor light."
+    },
+    {
+      "alternatives": [
+        "Offline record on a phone, printed later"
+      ],
+      "ifMissing": "Stop and get paper. Memory is not a service report.",
+      "name": "Notebook, pen and printed service report",
+      "purpose": "Record baselines, readings, grades and agreed actions."
+    },
+    {
+      "alternatives": [
+        "Soft cloth only, as the manual directs"
+      ],
+      "ifMissing": "Clean with cloth only if the manual allows. Never use harsh tools.",
+      "name": "Soft brush for dry dust, per manual",
+      "purpose": "Loosen dry dust before gentle cleaning, if allowed."
+    }
+  ],
+  "version": "0.4.0"
+}

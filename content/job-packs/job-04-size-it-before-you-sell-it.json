@@ -1,0 +1,1264 @@
+{
+  "id": "job-04-size-it-before-you-sell-it",
+  "version": "0.4.0",
+  "sequence": 4,
+  "stage": "Size a solar home system",
+  "title": "Size it before you sell it",
+  "subtitle": "Understand first. Then audit Mrs Ncube's loads and size panel, battery and controller on paper. No installation.",
+  "pathway": "Solar Installer and Fault-Finder",
+  "estimatedMinutes": 145,
+  "difficulty": "beginner",
+  "prerequisites": [
+    "job-03-panel-controller-battery-rig"
+  ],
+  "story": {
+    "continuity": "Mrs Ncube's lights dim early. Job 1 checked B-01. Job 2 wired L1 and L2. Job 3 charged B-01 on rig R-01. Job 4 asks the bigger question. Is the system big enough for her real loads?",
+    "customerGoal": "Mrs Ncube wants lights, TV, a fan, phones and a fridge. She wants a price she can trust. She also wants no flat battery every morning.",
+    "handoverGoal": "Show the load list, the sums and the limits. Say clearly what the paper size cannot prove. Agree cloudy-day load cuts, or a bigger bank, before any sale."
+  },
+  "customerSituation": "Mrs Ncube asks for a bigger system. She wants four lamps, a TV, a fan, phone charging, a router and fridge FR-01. A seller has quoted a small kit. You must check the quote on paper first. You will audit her loads honestly. You will size panel, battery and controller from practice label cards. Battery B-01 and its pair B-02 are the bank on paper. Panels P-01 and P-02 are the panel pair on paper. You install nothing in this job. You promise nothing the sums cannot support.",
+  "finishedResult": "You have a signed load audit totalling 600 Wh per day. You have shown 800 Wh per day after practice losses. You have checked usable battery energy of 720 Wh. You have specified a 280 W class panel pair. You have specified a 30 A class controller, subject to manual limits. You have told Mrs Ncube the cloudy-day limit plainly. She has accepted load cuts, or chosen a bigger bank. No kit was sold on a guess.",
+  "outcomeSummary": [
+    "Load audit done honestly, item by item, with hours",
+    "Daily energy worked out in watt-hours, not watts",
+    "Losses, usable capacity and autonomy checked on paper",
+    "Panel and controller class specified from the sums",
+    "Cloudy-day limit agreed with Mrs Ncube before any sale"
+  ],
+  "timePlan": [
+    {
+      "phase": "Understand first",
+      "minutes": 40,
+      "note": "Theory phase only. Explain each idea back. Touch no kit yet."
+    },
+    {
+      "phase": "Before you start",
+      "minutes": 15,
+      "note": "Agree scope. Lay out label cards, manuals and record sheet."
+    },
+    {
+      "phase": "Do the job",
+      "minutes": 50,
+      "note": "Audit loads. Do the sums. Size battery, panel and controller."
+    },
+    {
+      "phase": "Prove it",
+      "minutes": 25,
+      "note": "Recheck sums. Test fault scenarios. Challenge the quote."
+    },
+    {
+      "phase": "Hand over",
+      "minutes": 15,
+      "note": "Explain limits. Agree next step. File the record sheet."
+    }
+  ],
+  "guideRequirements": {
+    "sizing": true,
+    "matching": true
+  },
+  "canDoAfter": [
+    "Audit real loads with honest hours of use",
+    "Turn watts and hours into watt-hours per day",
+    "Allow for losses before sizing panel or battery",
+    "Check usable battery energy, not just amp-hours",
+    "Specify panel watts and controller amps from sums",
+    "State autonomy and cloudy-day limits without guessing",
+    "Refuse a sale the sums cannot support"
+  ],
+  "theoryPhase": {
+    "title": "Understand first: energy, not guesswork",
+    "intro": "Sizing is theory with money attached. A wrong sum sells a flat battery. Learn each idea before you audit. Every idea pays off in a step, checkpoint or fault below.",
+    "sections": [
+      {
+        "id": "t1",
+        "title": "Watts are speed. Watt-hours are amount.",
+        "concept": "A watt, written W, is power right now. It is how fast energy flows. A watt-hour, written Wh, is energy used over time. Energy equals power multiplied by hours. A big load for a short time can use little energy. A small load all night can use much energy. Batteries store energy, so batteries care about watt-hours. Panels make energy over a day. Sizing must compare watt-hours with watt-hours.",
+        "example": "Example: one lamp uses 5 W. In 5 hours it uses 5 × 5 = 25 Wh. Four lamps use 100 Wh. A 40 W TV for 4 hours uses 160 Wh.",
+        "misconception": "Wrong idea: a 280 W panel gives 280 Wh each day. It gives 280 W only in strong sun. Daily energy depends on sun hours and losses.",
+        "paysOffAt": "You need this at step s3, checkpoint c2 and fault f5.",
+        "checkQuestions": [
+          {
+            "question": "A fan uses 30 W for 4 hours. How much energy is that?",
+            "answer": "30 × 4 = 120 Wh.",
+            "explanation": "Multiply watts by hours. The answer is energy in watt-hours. That energy must come from panel and battery."
+          },
+          {
+            "question": "Mrs Ncube says her TV is only 40 W, so it is small. What is missing?",
+            "answer": "Hours of use are missing.",
+            "explanation": "Watts alone say nothing about daily energy. Four hours makes 160 Wh. That is her second biggest load."
+          }
+        ]
+      },
+      {
+        "id": "t2",
+        "title": "The load audit: list, hours, honest use",
+        "concept": "A load audit lists every load the customer will use. For each load, record watts and hours per day. Ask about real habits, not best behaviour. Ask who else plugs things in. Ask about visitors, weekends and school holidays. Diversity means not every load runs at once. Diversity helps peak power sums. It does not cut daily energy unless hours truly fall. Never shrink hours just to make a quote fit.",
+        "example": "Example: lamps 100 Wh, TV 160 Wh, fan 120 Wh. Phones and router add 100 Wh. Fridge allowance adds 120 Wh. Total is 600 Wh per day.",
+        "misconception": "Wrong idea: the customer will surely switch things off early. Plan for the use she describes. Hope is not a sizing method.",
+        "paysOffAt": "You need this at step s2, checkpoint c1 and fault f1.",
+        "checkQuestions": [
+          {
+            "question": "Mrs Ncube first says TV for 2 hours. Later she says news, football and a film. What do you record?",
+            "answer": "Record the honest longer use, then recheck the total.",
+            "explanation": "Understated hours undersize everything. Ask about real evenings. Write the agreed hours beside her name."
+          },
+          {
+            "question": "Lamps and TV rarely run together. Can you halve their watt-hours?",
+            "answer": "No. Diversity does not halve energy.",
+            "explanation": "Each load still uses its own watt-hours. Diversity affects peak watts. Daily energy is the sum of each load."
+          }
+        ]
+      },
+      {
+        "id": "t3",
+        "title": "Usable capacity: not all stored energy is yours",
+        "concept": "Battery size is often given in amp-hours, written Ah. Energy in watt-hours is volts multiplied by amp-hours. But you should not use all of it. Depth of discharge is the share you take out. Taking too much shortens lead-acid battery life. This pack uses a practice rule. Use only half the nominal energy. That is 50% depth of discharge. The battery manual wins over any practice rule. Other chemistries allow different depths. Always read the manual first.",
+        "example": "Example: B-01 and B-02 are 60 Ah each. Together they are 120 Ah at 12 V. Nominal energy is 120 × 12 = 1,440 Wh. Usable energy at half is 720 Wh.",
+        "misconception": "Wrong idea: a 120 Ah battery gives 120 Ah every day, safely. Deep daily discharge damages lead-acid batteries. Usable capacity is the honest number.",
+        "paysOffAt": "You need this at step s7, checkpoint c3 and fault f4.",
+        "checkQuestions": [
+          {
+            "question": "A bank is 100 Ah at 12 V. What is nominal energy?",
+            "answer": "100 × 12 = 1,200 Wh.",
+            "explanation": "Volts multiplied by amp-hours gives watt-hours. Then apply the allowed depth of discharge. Nominal is not usable."
+          },
+          {
+            "question": "Why not use 90% of a lead-acid bank daily?",
+            "answer": "It shortens battery life badly.",
+            "explanation": "Deep discharge wears lead-acid plates. The manual limit protects the customer's money. Usable capacity keeps the bank alive."
+          }
+        ]
+      },
+      {
+        "id": "t4",
+        "title": "Autonomy: cloudy days are part of the design",
+        "concept": "Autonomy is how long the battery alone carries the load. One day of autonomy means one sunless day covered. More autonomy needs a bigger bank. A bigger bank costs more money. So autonomy is a customer choice, explained honestly. Never hide a short autonomy inside a cheap quote. State it in days, in plain words. Then agree what gets switched off on cloudy days.",
+        "example": "Example: usable energy here is 720 Wh. Daily need after losses is 800 Wh. Autonomy is 720 ÷ 800 = 0.9 day. That is not a full extra cloudy day.",
+        "misconception": "Wrong idea: sunshine every day makes autonomy pointless. Cloudy spells happen. The customer must choose: bigger bank, or load cuts.",
+        "paysOffAt": "You need this at step s8, checkpoint c3 and the decision guide.",
+        "checkQuestions": [
+          {
+            "question": "Usable energy is 720 Wh and daily need is 800 Wh. Is one full cloudy day covered?",
+            "answer": "No. Autonomy is 0.9 day.",
+            "explanation": "Divide usable energy by daily need. Below one day means load cuts. Say so before selling anything."
+          },
+          {
+            "question": "Mrs Ncube refuses load cuts and refuses a bigger bank. What do you do?",
+            "answer": "Do not sell that design. Escalate or walk away.",
+            "explanation": "The sums cannot support her demand. Selling anyway guarantees complaints. Honest refusal protects her and you."
+          }
+        ]
+      },
+      {
+        "id": "t5",
+        "title": "Panel yield: peak sun hours, as a practice assumption",
+        "concept": "Panel watts are measured in strong standard sun. Real days give less. Peak sun hours squash a day of sun into full-sun hours. Daily panel energy is roughly watts multiplied by peak sun hours. Then losses reduce it further. This pack uses 4.0 peak sun hours. That is a practice assumption only. It is not measured Zimbabwe data. Real design needs local data and site checks. Shade, tilt, dust and season all change yield.",
+        "example": "Example: need is 800 Wh per day. Practice sun is 4.0 peak sun hours. Practice derate is 0.75. Panel watts needed: 800 ÷ (4.0 × 0.75) = 267 W.",
+        "misconception": "Wrong idea: 4.0 peak sun hours is a fact for every roof. It is a classroom number here. Real sites need real data.",
+        "paysOffAt": "You need this at step s10, checkpoint c4 and fault f5.",
+        "checkQuestions": [
+          {
+            "question": "A 280 W panel gets 4.0 peak sun hours. What is gross daily energy?",
+            "answer": "280 × 4.0 = 1,120 Wh before losses.",
+            "explanation": "Multiply panel watts by peak sun hours. Then apply the derate. Gross energy is never delivered energy."
+          },
+          {
+            "question": "A seller promises full yield under a tree. What is wrong?",
+            "answer": "Shade cuts panel yield hard.",
+            "explanation": "Peak sun hours assume good sun access. Shade, tilt and dust reduce real yield. Site checks come before promises."
+          }
+        ]
+      },
+      {
+        "id": "t6",
+        "title": "Losses: energy leaks at every step",
+        "concept": "No system delivers every watt-hour it makes. Panels run hot. Cables drop voltage. Controllers and batteries waste some energy. Loads and inverters waste more. This pack uses one practice factor. Divide the load by 0.75. That means 75 Wh delivered needs 100 Wh made. The factor is a teaching assumption. Real losses depend on kit and design. Ignoring losses undersizes panel and battery together.",
+        "example": "Example: Mrs Ncube needs 600 Wh per day. Divide by 0.75. The system must make and store 800 Wh per day. The extra 200 Wh covers practice losses.",
+        "misconception": "Wrong idea: losses are small enough to ignore. Here they add a third again. Ignoring them sells a system that fades nightly.",
+        "paysOffAt": "You need this at step s6, checkpoint c2 and fault f1.",
+        "checkQuestions": [
+          {
+            "question": "Load is 300 Wh per day. What must the system make, at 0.75?",
+            "answer": "300 ÷ 0.75 = 400 Wh per day.",
+            "explanation": "Divide by the efficiency factor. Do not multiply. Dividing grows the number, as losses require."
+          },
+          {
+            "question": "A quote sizes the panel for exactly 600 Wh. What happens?",
+            "answer": "Delivered energy falls short every day.",
+            "explanation": "Losses eat part of the 600 Wh. The battery slowly empties. Undersizing by losses is still undersizing."
+          }
+        ]
+      },
+      {
+        "id": "t7",
+        "title": "Too small kills batteries. Too big wastes money.",
+        "concept": "An undersized system drains the battery deeply, daily. Deep discharge shortens lead-acid life. The customer pays twice: kit, then early replacement. An oversized system wastes money up front. Panels and batteries sit partly unused. Good sizing fits the audited load, with honest margin. Margin covers cloudy days and small growth. It does not cover unlisted future loads. Future loads need a new audit. Write that limit on the record sheet.",
+        "example": "Example: the strict battery target is about 133 Ah. So specify at least 140 Ah class for full autonomy. The 120 Ah kit bank gives 0.9 day. That gap must be agreed, not hidden.",
+        "misconception": "Wrong idea: bigger is always safer. Oversizing wastes scarce money. Undersizing kills batteries. The audit decides, not fear or sales pressure.",
+        "paysOffAt": "You need this at step s12, checkpoint c5 and fault f3.",
+        "checkQuestions": [
+          {
+            "question": "Mrs Ncube later adds a second fridge. Is the design still valid?",
+            "answer": "No. Audit again and resize.",
+            "explanation": "Future loads change daily energy. The old sums no longer hold. A new audit protects battery and customer."
+          },
+          {
+            "question": "Why not sell double-size everything, just in case?",
+            "answer": "It wastes the customer's money.",
+            "explanation": "Unused capacity still cost full price. Honest margin is enough. Spend the savings on quality and protection."
+          }
+        ]
+      }
+    ],
+    "readyGate": [
+      "Explain watts versus watt-hours, with Mrs Ncube's lamps.",
+      "Explain usable capacity and the 50% practice rule.",
+      "Explain autonomy in days, and the 0.9 day result.",
+      "Explain peak sun hours as a practice assumption.",
+      "Explain why losses mean dividing by 0.75.",
+      "Explain why undersizing kills batteries."
+    ]
+  },
+  "customerScripts": {
+    "start": [
+      "Mrs Ncube, today we size on paper first. No installation, and no price until sums are done.",
+      "I need your real evening habits. Honest hours protect your battery and your money."
+    ],
+    "faultFound": [
+      "The quote is short by these watt-hours. Here is the gap, line by line.",
+      "This paper size cannot prove fridge starting. Job 6 must check surge before any promise."
+    ],
+    "handover": [
+      "Your load is 600 Wh per day. With losses, the system must make 800 Wh.",
+      "The bank gives 0.9 day autonomy. Cloudy days need the load cuts we agreed."
+    ],
+    "escalate": [
+      "I cannot prove this design covers your demand. I must ask my supervisor before selling.",
+      "If labels or manuals are missing, I must stop. Guessing sizes wastes your money."
+    ]
+  },
+  "recordSheet": [
+    {
+      "field": "Load list with counts",
+      "example": "4 lamps, TV, fan, phones, router, FR-01",
+      "why": "Proves what was sized, and what was not"
+    },
+    {
+      "field": "Watts and hours per load",
+      "example": "TV 40 W × 4 h",
+      "why": "Shows honest use behind every sum"
+    },
+    {
+      "field": "Daily load energy",
+      "example": "600 Wh per day",
+      "why": "The number everything else serves"
+    },
+    {
+      "field": "Losses factor and need",
+      "example": "600 ÷ 0.75 = 800 Wh",
+      "why": "Labels the practice assumption clearly"
+    },
+    {
+      "field": "Battery usable energy",
+      "example": "B-01 + B-02: 720 Wh usable",
+      "why": "Separates usable from nominal energy"
+    },
+    {
+      "field": "Autonomy and cloudy plan",
+      "example": "0.9 day; TV cut on cloudy days",
+      "why": "Records the limit Mrs Ncube accepted"
+    },
+    {
+      "field": "Panel and controller class",
+      "example": "280 W class; 30 A class",
+      "why": "Ties purchase to sums, not sales talk"
+    },
+    {
+      "field": "Unproven items",
+      "example": "FR-01 surge; real sun hours",
+      "why": "Stops paper being read as a guarantee"
+    }
+  ],
+  "kitCheck": {
+    "checkOut": [
+      "Record sheets and pen ready",
+      "Calculator checked with a known sum",
+      "Practice label cards: B-01, B-02, P-01, P-02",
+      "Manuals or manual extracts for controller limits"
+    ],
+    "checkIn": [
+      "Signed record sheet filed",
+      "Mrs Ncube copy left with her",
+      "Label cards and manuals returned",
+      "Unproven items and next job recorded"
+    ]
+  },
+  "decisionGuide": {
+    "title": "Decide: sell, resize, or refuse",
+    "intro": "Use the pinned sums. Load 600 Wh per day. Need after losses 800 Wh per day. Usable battery energy 720 Wh. Panel 280 W class. Controller current 23.3 A, so 30 A class.",
+    "rows": [
+      {
+        "condition": "Audit totals 600 Wh and Mrs Ncube accepts cloudy-day cuts",
+        "decision": "Go, with 120 Ah bank and written load-cut plan",
+        "evidence": "Signed audit, 720 Wh usable, 0.9 day autonomy stated"
+      },
+      {
+        "condition": "Mrs Ncube wants a full cloudy day with no cuts",
+        "decision": "Resize: specify at least 140 Ah class bank",
+        "evidence": "Strict target 133 Ah from 800 Wh at 50% usable"
+      },
+      {
+        "condition": "Panel quote below 267 W need",
+        "decision": "No-go until panel reaches 280 W class",
+        "evidence": "800 ÷ (4.0 × 0.75) = 267 W on practice sun"
+      },
+      {
+        "condition": "Controller below 23.3 A, or manual limits unknown",
+        "decision": "No-go. Specify 30 A class and read manual",
+        "evidence": "280 W ÷ 12 V = 23.3 A, plus job 3 matching checks"
+      },
+      {
+        "condition": "FR-01 starting must be guaranteed today",
+        "decision": "Refuse promise. Book job 6 surge checks",
+        "evidence": "120 Wh allowance covers energy, not starting surge"
+      },
+      {
+        "condition": "Loads, hours or labels unknown",
+        "decision": "Stop. Audit or read labels before sizing",
+        "evidence": "Unknown watts cannot enter honest sums"
+      }
+    ],
+    "workedExample": [
+      "Loads: 100 + 160 + 120 + 100 + 120 = 600 Wh per day.",
+      "Losses: 600 ÷ 0.75 = 800 Wh per day to make and store.",
+      "Battery: B-01 plus B-02 usable is 720 Wh. Autonomy is 0.9 day.",
+      "Strict bank target: 800 ÷ 0.5 ÷ 12 V = 133 Ah. Specify 140 Ah class.",
+      "Panel: 800 ÷ (4.0 × 0.75) = 267 W. Specify 280 W class.",
+      "Controller: 280 W ÷ 12 V = 23.3 A. Specify 30 A class, manual permitting."
+    ],
+    "yourTurn": {
+      "question": "A smaller home needs 300 Wh per day. Losses factor is 0.75. Practice sun is 4.0 peak sun hours, derate 0.75. What panel watts are needed?",
+      "answer": "300 ÷ 0.75 = 400 Wh per day. Then 400 ÷ (4.0 × 0.75) = 133 W. Specify the next class above 133 W."
+    }
+  },
+  "tools": [
+    {
+      "name": "Calculator",
+      "purpose": "Do and recheck every sizing sum.",
+      "alternatives": [
+        "Phone calculator, if charged"
+      ],
+      "ifMissing": "Do sums by hand twice. Do not skip the recheck."
+    },
+    {
+      "name": "Notebook and record sheets",
+      "purpose": "Capture audit, sums, limits and signatures.",
+      "alternatives": [
+        "Ruled exercise book with copied fields"
+      ],
+      "ifMissing": "Stop. Unrecorded sizing cannot be checked later."
+    },
+    {
+      "name": "Pen and ruler",
+      "purpose": "Write clearly and rule load tables.",
+      "alternatives": [
+        "Pencil, rewritten in pen later"
+      ],
+      "ifMissing": "Borrow before starting. Faint records fail assessors."
+    },
+    {
+      "name": "Practice label cards",
+      "purpose": "B-01, B-02, P-01, P-02 and FR-01 data for paper sizing.",
+      "alternatives": [
+        "Real labels and manuals, read directly"
+      ],
+      "ifMissing": "Use real labels only. Never size from memory."
+    },
+    {
+      "name": "Controller manual extract",
+      "purpose": "Check PV voltage, current and battery type limits.",
+      "alternatives": [
+        "Full manual from the training kit"
+      ],
+      "ifMissing": "Specify class only. Mark manual check as outstanding."
+    }
+  ],
+  "materials": [
+    {
+      "name": "Record sheet set, two copies",
+      "specification": "Fields for loads, sums, autonomy, classes, limits, signatures.",
+      "alternatives": [
+        "Copied fields in an exercise book"
+      ],
+      "notes": "One copy stays with Mrs Ncube.",
+      "ifMissing": "Make copies before the audit. Memory is not evidence."
+    },
+    {
+      "name": "Practice label card set",
+      "specification": "B-01 and B-02 at 60 Ah each. P-01 and P-02 at 140 W each. FR-01 allowance card.",
+      "alternatives": [
+        "Real kit labels, photographed or copied"
+      ],
+      "notes": "Practice values only. Real labels win on real jobs.",
+      "ifMissing": "Read real labels. Mark every practice value as assumed."
+    }
+  ],
+  "safety": {
+    "gate": [
+      "Scope agreed: paper sizing, no installation",
+      "Theory ready gate explained back correctly",
+      "Label cards or real labels present",
+      "Record sheets ready, two copies",
+      "Mrs Ncube present for honest hours"
+    ],
+    "stopRules": [
+      "Stop if asked to guarantee FR-01 starting today",
+      "Stop if autonomy is short and no cuts are accepted",
+      "Stop if labels or manuals are missing for a specification",
+      "Stop if sales pressure demands a price before sums",
+      "Stop if battery damage is reported or seen"
+    ],
+    "ppe": [
+      "Closed shoes for site walking",
+      "Sun hat and water for outdoor discussion"
+    ]
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Agree the job: paper sizing, no installation",
+      "action": "Agree scope aloud: audit and sizing on paper only.",
+      "detail": "No roof work. No wiring. No sale today. The output is a record sheet Mrs Ncube can check. Read the scope limits together.",
+      "expected": "Mrs Ncube agrees to paper sizing first.",
+      "ifNot": "If she demands a price now, slow down. Explain that sums come before prices.",
+      "hazard": false,
+      "warning": "A price before an audit is a guess with a currency sign."
+    },
+    {
+      "id": "s2",
+      "title": "List every load Mrs Ncube will use",
+      "action": "Write every load on the record sheet, with counts.",
+      "detail": "Lamps, TV, fan, phones, router and fridge FR-01. Ask about visitors and future loads. Ask what else gets plugged in. Leave nothing to memory.",
+      "expected": "Each load has a count and a name.",
+      "ifNot": "If a load has no label, mark it unknown. Do not invent watts. Plan to measure or read its label.",
+      "hazard": false,
+      "checkpointId": "c1"
+    },
+    {
+      "id": "s3",
+      "title": "Record watts and honest hours for each load",
+      "action": "Record label watts and agreed hours beside each load.",
+      "detail": "Ask about real evenings, not best behaviour. Football nights count. School holidays count. Mrs Ncube confirms each hours figure aloud.",
+      "expected": "Every load shows watts, hours and her agreement.",
+      "ifNot": "If hours keep changing, pause and re-ask. Record the honest figure. Note the disagreement on the sheet.",
+      "hazard": false
+    },
+    {
+      "id": "s4",
+      "title": "Work out watt-hours for each load",
+      "action": "Multiply watts by hours for every load, showing working.",
+      "detail": "Lamps: 4 × 5 W × 5 h = 100 Wh. TV: 40 W × 4 h = 160 Wh. Fan: 30 W × 4 h = 120 Wh. Phones and router: 20 W × 5 h = 100 Wh.",
+      "expected": "Each load shows its watt-hours per day.",
+      "ifNot": "If a result looks odd, redo it aloud. Check watts against hours. A calculator error here sizes everything wrong.",
+      "hazard": false,
+      "checkpointId": "c2"
+    },
+    {
+      "id": "s5",
+      "title": "Add the fridge allowance, with its limit stated",
+      "action": "Add FR-01 at 120 Wh per day practice allowance.",
+      "detail": "This allowance covers daily energy only, on paper. It does not prove FR-01 will start. Fridge starting surge is handled in job 6. Write that limit beside FR-01.",
+      "expected": "FR-01 shows 120 Wh and the surge limit.",
+      "ifNot": "If Mrs Ncube needs a starting promise, refuse it. Explain job 6 checks surge. Do not guess compressor behaviour.",
+      "hazard": true,
+      "stopRule": "Stop if asked to promise FR-01 starting. Paper energy cannot prove surge. Escalate to job 6 checks.",
+      "warning": "A fridge can fail to start on a system with enough daily energy."
+    },
+    {
+      "id": "s6",
+      "title": "Total the load, then allow for losses",
+      "action": "Add all loads, then divide the total by 0.75.",
+      "detail": "Total load is 600 Wh per day. Practice losses factor is 0.75. System must make and store 800 Wh per day. Label 0.75 as a practice assumption.",
+      "expected": "Sheet shows 600 Wh and 800 Wh, clearly labelled.",
+      "ifNot": "If you multiplied by 0.75, start this step again. Dividing grows the number. Losses always grow the requirement.",
+      "hazard": false
+    },
+    {
+      "id": "s7",
+      "title": "Check usable battery energy from B-01 and B-02",
+      "action": "Work out usable watt-hours for B-01 plus B-02.",
+      "detail": "Each battery is 60 Ah on its practice label card. Together: 120 Ah at 12 V. Nominal energy is 1,440 Wh. Usable at 50% practice rule is 720 Wh. Manual limit wins if it differs.",
+      "expected": "Sheet shows 120 Ah, 1,440 Wh and 720 Wh usable.",
+      "ifNot": "If labels differ from practice cards, use real labels. Redo every sum. Never size from memory.",
+      "hazard": false,
+      "checkpointId": "c3"
+    },
+    {
+      "id": "s8",
+      "title": "State autonomy honestly, in days",
+      "action": "Divide usable energy by daily need. State autonomy aloud.",
+      "detail": "720 Wh ÷ 800 Wh = 0.9 day. That covers the 600 Wh load with 120 Wh margin. It is not a full extra cloudy day. Say both facts plainly.",
+      "expected": "Mrs Ncube can repeat the 0.9 day limit.",
+      "ifNot": "If she expected two cloudy days, stop the sale talk. Offer a bigger bank or agreed load cuts.",
+      "hazard": true,
+      "stopRule": "Stop if autonomy is below the agreed need and no load cuts are accepted. Do not sell the design."
+    },
+    {
+      "id": "s9",
+      "title": "Compare with the strict battery target",
+      "action": "Work out the strict target: 800 Wh at 50% usable.",
+      "detail": "Nominal need is 800 ÷ 0.5 = 1,600 Wh. At 12 V that is 133 Ah. Specify at least 140 Ah class for full one-day autonomy. The 120 Ah kit bank falls short of that target.",
+      "expected": "Sheet shows 133 Ah target and 140 Ah class.",
+      "ifNot": "If the kit bank is presented as full autonomy, correct it. 720 Wh usable is 0.9 day. Honesty here prevents nightly complaints.",
+      "hazard": false
+    },
+    {
+      "id": "s10",
+      "title": "Size the panel from practice sun hours",
+      "action": "Divide 800 Wh by 4.0 peak sun hours and 0.75 derate.",
+      "detail": "800 ÷ (4.0 × 0.75) = 267 W. Specify 280 W class. P-01 and P-02 practice cards are 140 W each. Together they make 280 W. Label 4.0 hours as practice only.",
+      "expected": "Sheet shows 267 W needed and 280 W specified.",
+      "ifNot": "If real panel labels differ, resize from real labels. Shade or poor tilt needs site data. Do not promise yield.",
+      "hazard": false,
+      "checkpointId": "c4"
+    },
+    {
+      "id": "s11",
+      "title": "Size the controller class from panel watts",
+      "action": "Divide panel watts by battery volts. Specify controller class.",
+      "detail": "280 W ÷ 12 V = 23.3 A approximately. Specify 30 A class. Then check manual limits: maximum PV voltage, current and battery type. Job 3 matching rules still apply.",
+      "expected": "Sheet shows 23.3 A and 30 A class, manual check noted.",
+      "ifNot": "If manual limits are lower, the manual wins. Choose another controller. Never exceed stated PV limits.",
+      "hazard": false,
+      "checkpointId": "c5"
+    },
+    {
+      "id": "s12",
+      "title": "Challenge the seller quote against your sums",
+      "action": "Compare every quoted item against your specified classes.",
+      "detail": "Panel watts, battery amp-hours, controller amps. Mark each item: fits, short, or unknown. Unknown means read the label. A brand name is not a specification.",
+      "expected": "Each quoted item has a verdict with evidence.",
+      "ifNot": "If the quote is short, show the gap in watt-hours. Do not argue brands. Argue numbers Mrs Ncube can check.",
+      "hazard": false
+    },
+    {
+      "id": "s13",
+      "title": "Agree cloudy-day behaviour before any sale",
+      "action": "Agree which loads switch off on cloudy days.",
+      "detail": "For the 120 Ah bank, agree cuts in writing. TV or fan hours fall first. Lamps and phones stay. Or Mrs Ncube chooses the 140 Ah class bank instead.",
+      "expected": "Written cloudy-day plan, or bigger bank chosen.",
+      "ifNot": "If she accepts neither, do not sell. Record her decision. Escalate to your supervisor.",
+      "hazard": true,
+      "stopRule": "Stop the sale if no cloudy-day plan is agreed. Undersized selling kills B-01 and B-02 early."
+    },
+    {
+      "id": "s14",
+      "title": "Recheck every sum with fresh eyes",
+      "action": "Recheck each sum from the load list, unaided.",
+      "detail": "Totals, losses, usable energy, autonomy, panel, controller. Check units on every line. Wh, W, Ah and A are different things. Initial each rechecked line.",
+      "expected": "All sums agree on second working.",
+      "ifNot": "If sums disagree, find the error before handover. Do not average two answers. One working is wrong.",
+      "hazard": false,
+      "checkpointId": "c6"
+    },
+    {
+      "id": "s15",
+      "title": "Explain the design and its limits to Mrs Ncube",
+      "action": "Walk Mrs Ncube through load, sums, sizes and limits.",
+      "detail": "Use the customer scripts. State what paper cannot prove. Fridge starting, real sun and battery health need later checks. Invite her questions.",
+      "expected": "She can explain the 0.9 day limit back.",
+      "ifNot": "If she cannot explain it, teach again more simply. Do not rush sign-off. Understanding is the product here.",
+      "hazard": false
+    },
+    {
+      "id": "s16",
+      "title": "File the record and agree the next job",
+      "action": "File the signed record sheet. Agree the next step.",
+      "detail": "Next steps may include site checks and job 6 fridge work. Record what remains unproven. Check kit back in. Leave Mrs Ncube her copy.",
+      "expected": "Signed record filed, copy left, next step agreed.",
+      "ifNot": "If she has no copy, make one before leaving. Paper evidence protects both sides.",
+      "hazard": false
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "c1",
+      "title": "Load list is complete and honest",
+      "howToMeasure": "Read the list back to Mrs Ncube, item by item. Ask what else plugs in. Ask about visitors and weekends.",
+      "expected": "Lamps, TV, fan, phones, router and FR-01 listed. Counts and names recorded. Future loads noted separately.",
+      "branches": [
+        {
+          "ifYouRead": "A load appears later in talk",
+          "likelyCause": "Audit questions were too narrow",
+          "checkNext": "Add it and redo all sums",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Hours sound like best behaviour",
+          "likelyCause": "Customer pleasing the seller",
+          "checkNext": "Ask about football nights and holidays",
+          "stop": false
+        },
+        {
+          "ifYouRead": "A load has no watts label",
+          "likelyCause": "Label missing or unreadable",
+          "checkNext": "Mark unknown. Measure or find manual",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Customer demands a fixed price now",
+          "likelyCause": "Sales pressure before evidence",
+          "checkNext": "Pause. Sums first, price after",
+          "stop": true
+        }
+      ],
+      "passCriteria": [
+        "List read back and confirmed aloud",
+        "Future loads recorded separately",
+        "Unknown watts marked, not invented"
+      ],
+      "commonFailures": [
+        "Forgetting phone charging and router",
+        "Recording hoped-for hours, not real hours"
+      ],
+      "remediation": "Practise the audit questions on a partner. Then retry with a fresh household list.",
+      "evidenceRecord": "Record sheet load list, confirmed by Mrs Ncube, with future loads noted."
+    },
+    {
+      "id": "c2",
+      "title": "Daily energy: 600 Wh load, 800 Wh with losses",
+      "howToMeasure": "Show each multiplication. Add the five load energies. Divide the total by 0.75. Label the practice factor.",
+      "expected": "100 + 160 + 120 + 100 + 120 = 600 Wh. Then 600 ÷ 0.75 = 800 Wh per day to make and store.",
+      "branches": [
+        {
+          "ifYouRead": "Total below 600 Wh",
+          "likelyCause": "A load or hours figure dropped",
+          "checkNext": "Recheck each line against the audit",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Result 450 Wh after losses step",
+          "likelyCause": "Multiplied by 0.75 instead of dividing",
+          "checkNext": "Divide: 600 ÷ 0.75 = 800 Wh",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Units show W, not Wh",
+          "likelyCause": "Watts and energy confused",
+          "checkNext": "Multiply by hours. Relabel every line",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Fridge surge promised from 120 Wh",
+          "likelyCause": "Energy confused with starting power",
+          "checkNext": "Withdraw promise. Job 6 checks surge",
+          "stop": true
+        }
+      ],
+      "passCriteria": [
+        "Each load energy shown with working",
+        "Total is 600 Wh per day",
+        "Losses step gives 800 Wh, labelled practice"
+      ],
+      "commonFailures": [
+        "Multiplying by 0.75",
+        "Dropping the fridge allowance"
+      ],
+      "remediation": "Practise five load sums on paper. Then retry the full total unaided.",
+      "evidenceRecord": "Record sheet energy lines: five loads, 600 Wh total, 800 Wh after losses."
+    },
+    {
+      "id": "c3",
+      "title": "Battery usable energy and autonomy",
+      "howToMeasure": "Add B-01 and B-02 amp-hours. Multiply by 12 V. Halve for usable energy. Divide by 800 Wh for autonomy.",
+      "expected": "120 Ah at 12 V. Nominal 1,440 Wh. Usable 720 Wh. Autonomy 0.9 day. Strict target 133 Ah, so 140 Ah class.",
+      "branches": [
+        {
+          "ifYouRead": "Usable energy shown as 1,440 Wh",
+          "likelyCause": "Depth of discharge ignored",
+          "checkNext": "Halve it: usable is 720 Wh",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Autonomy claimed as two days",
+          "likelyCause": "Nominal energy used, losses ignored",
+          "checkNext": "720 ÷ 800 = 0.9 day. Restate limit",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Amp-hours compared across voltages",
+          "likelyCause": "Ah confused with energy",
+          "checkNext": "Convert to Wh first. Then compare",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Manual allows less than 50%",
+          "likelyCause": "Practice rule overrides manual",
+          "checkNext": "Manual wins. Resize or stop",
+          "stop": true
+        }
+      ],
+      "passCriteria": [
+        "Nominal and usable energy both shown",
+        "Autonomy stated as 0.9 day",
+        "140 Ah class target recorded"
+      ],
+      "commonFailures": [
+        "Calling nominal energy usable",
+        "Hiding the autonomy gap"
+      ],
+      "remediation": "Practise Ah to Wh conversions at 12 V and 24 V. Then retry autonomy unaided.",
+      "evidenceRecord": "Record sheet battery lines: 120 Ah, 1,440 Wh, 720 Wh, 0.9 day."
+    },
+    {
+      "id": "c4",
+      "title": "Panel size from practice sun",
+      "howToMeasure": "Divide 800 Wh by 4.0 peak sun hours and 0.75 derate. Compare with P-01 plus P-02 practice cards.",
+      "expected": "800 ÷ (4.0 × 0.75) = 267 W needed. Specify 280 W class. P-01 and P-02 cards total 280 W.",
+      "branches": [
+        {
+          "ifYouRead": "Panel specified at 200 W",
+          "likelyCause": "Losses or derate forgotten",
+          "checkNext": "Redo: 800 ÷ 3.0 = 267 W",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Daily yield promised as 280 Wh",
+          "likelyCause": "Panel watts confused with energy",
+          "checkNext": "Restate: watts times sun hours, less losses",
+          "stop": false
+        },
+        {
+          "ifYouRead": "4.0 hours quoted as local fact",
+          "likelyCause": "Practice assumption oversold",
+          "checkNext": "Label it practice only. Site data needed",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Heavy shade at the site",
+          "likelyCause": "Yield assumption invalid",
+          "checkNext": "Stop. Site assessment before sizing",
+          "stop": true
+        }
+      ],
+      "passCriteria": [
+        "267 W need shown with working",
+        "280 W class specified",
+        "Practice assumption labelled clearly"
+      ],
+      "commonFailures": [
+        "Forgetting the derate",
+        "Promising yield without site data"
+      ],
+      "remediation": "Practise panel sums with three sun values. Then retry the 267 W sum unaided.",
+      "evidenceRecord": "Record sheet panel lines: 800 Wh, 4.0 hours practice, 267 W, 280 W class."
+    },
+    {
+      "id": "c5",
+      "title": "Controller class and manual limits",
+      "howToMeasure": "Divide 280 W by 12 V. Round up to a class. Then read manual PV voltage, current and battery type limits.",
+      "expected": "280 ÷ 12 = 23.3 A approximately. Specify 30 A class, subject to manual limits from job 3 matching.",
+      "branches": [
+        {
+          "ifYouRead": "Controller specified at 20 A",
+          "likelyCause": "No headroom above 23.3 A",
+          "checkNext": "Specify 30 A class. Check manual",
+          "stop": false
+        },
+        {
+          "ifYouRead": "PV voltage limit unknown",
+          "likelyCause": "Manual not read",
+          "checkNext": "Read manual before specifying",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Battery type not listed",
+          "likelyCause": "Wrong controller or setting",
+          "checkNext": "Choose listed type, or stop",
+          "stop": true
+        },
+        {
+          "ifYouRead": "PWM and MPPT treated as identical",
+          "likelyCause": "Matching rules forgotten",
+          "checkNext": "Apply job 3 matching guide",
+          "stop": false
+        }
+      ],
+      "passCriteria": [
+        "23.3 A shown with working",
+        "30 A class specified",
+        "Manual limits checked and recorded"
+      ],
+      "commonFailures": [
+        "Sizing by price, not amps",
+        "Skipping manual PV limits"
+      ],
+      "remediation": "Practise controller sums for three panel sizes. Then retry with manual checks.",
+      "evidenceRecord": "Record sheet controller lines: 23.3 A, 30 A class, manual limits noted."
+    },
+    {
+      "id": "c6",
+      "title": "Whole design rechecked and agreed",
+      "howToMeasure": "Redo every sum from the load list. Compare panel, battery and controller classes. Read limits back to Mrs Ncube.",
+      "expected": "600 Wh, 800 Wh, 720 Wh, 0.9 day, 280 W, 23.3 A all agree. Cloudy-day plan signed, or bigger bank chosen.",
+      "branches": [
+        {
+          "ifYouRead": "Second working disagrees",
+          "likelyCause": "Arithmetic error somewhere",
+          "checkNext": "Find the line. Never average answers",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Quote items marked unknown",
+          "likelyCause": "Labels not read",
+          "checkNext": "Read labels or remove items",
+          "stop": false
+        },
+        {
+          "ifYouRead": "No cloudy-day agreement",
+          "likelyCause": "Limit hidden to close sale",
+          "checkNext": "Agree cuts, bigger bank, or no sale",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Future loads added verbally",
+          "likelyCause": "Design scope creep",
+          "checkNext": "New audit before any promise",
+          "stop": false
+        }
+      ],
+      "passCriteria": [
+        "All pinned numbers rechecked",
+        "Cloudy-day plan signed in writing",
+        "Limits explained back by Mrs Ncube"
+      ],
+      "commonFailures": [
+        "Skipping the recheck",
+        "Leaving without her copy"
+      ],
+      "remediation": "Practise a full recheck on a partner's sheet. Then retry your own sheet unaided.",
+      "evidenceRecord": "Signed record sheet with recheck initials and cloudy-day agreement."
+    }
+  ],
+  "faultScenarios": [
+    {
+      "id": "f1",
+      "title": "Understated load: the audit missed real use",
+      "symptom": "System sized on paper, yet battery is flat by morning. Mrs Ncube says evenings run longer than recorded.",
+      "safetyFirst": "Paper fault first. Touch no wiring. Re-audit before blaming kit or customer.",
+      "testOrder": [
+        "Re-read the signed load list with Mrs Ncube.",
+        "Ask about football nights, visitors and holidays.",
+        "Check each hours figure against real habits.",
+        "Redo energy, losses, battery and panel sums."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "TV hours understated",
+          "evidence": "Real evenings exceed recorded 4 hours"
+        },
+        {
+          "cause": "Extra loads plugged in",
+          "evidence": "Phones, decoder or lights missing from list"
+        },
+        {
+          "cause": "Fridge allowance too low",
+          "evidence": "FR-01 runs longer in hot weather"
+        }
+      ],
+      "fix": "Correct the audit. Resize honestly. Agree load cuts or bigger kit in writing.",
+      "proveFixed": "New signed audit. Sums rechecked. Mrs Ncube explains new autonomy limit back.",
+      "escalateIf": "Escalate if real load far exceeds budget. A supervisor must agree options before resale."
+    },
+    {
+      "id": "f2",
+      "title": "Fridge will not start, though energy sums fit",
+      "symptom": "FR-01 hums and trips, or never starts. Daily energy allowance looked fine on paper.",
+      "safetyFirst": "Do not keep retrying starts. Repeated stalls can damage FR-01 and inverter. Switch off and escalate.",
+      "testOrder": [
+        "Stop repeated start attempts at once.",
+        "Check what else was running at start time.",
+        "Read FR-01 label and manual surge data.",
+        "Record symptoms for job 6 surge checks."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Starting surge above inverter ability",
+          "evidence": "Trip happens at compressor start"
+        },
+        {
+          "cause": "Battery voltage sag under surge",
+          "evidence": "Lights dip hard at start attempt"
+        },
+        {
+          "cause": "Other loads running together",
+          "evidence": "Starts only when TV and fan are off"
+        }
+      ],
+      "fix": "No paper fix. Job 6 tests surge properly. Resize inverter or stagger loads only on evidence.",
+      "proveFixed": "FR-01 starts reliably under job 6 test conditions. Results recorded with loads running.",
+      "escalateIf": "Escalate at once if cables heat, smells appear, or protection trips repeatedly."
+    },
+    {
+      "id": "f3",
+      "title": "Future loads quietly added after sizing",
+      "symptom": "Months later, a second TV and freezer appear. Battery dies early. Customer blames the original design.",
+      "safetyFirst": "Paper check first. Do not just add panels. New loads need a new audit and matching checks.",
+      "testOrder": [
+        "Compare present loads with signed audit.",
+        "List every added load and its hours.",
+        "Redo daily energy and autonomy sums.",
+        "Check controller and cable limits before changes."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Unlisted future loads",
+          "evidence": "Present list exceeds signed audit"
+        },
+        {
+          "cause": "Hours crept upward",
+          "evidence": "Same loads, longer evenings"
+        },
+        {
+          "cause": "Battery aged from deep discharge",
+          "evidence": "Usable energy now below 720 Wh"
+        }
+      ],
+      "fix": "New audit, new sums, written options. Bigger bank, more panel, or load discipline.",
+      "proveFixed": "Signed new audit. Autonomy restated. Customer accepts limits or upgrade in writing.",
+      "escalateIf": "Escalate if battery shows swelling, heat or damage. Do not keep cycling a damaged bank."
+    },
+    {
+      "id": "f4",
+      "title": "Amp-hour confusion: 12 V versus 24 V energy",
+      "symptom": "A seller offers 60 Ah at 24 V as half the bank. Or 120 Ah at 12 V as double. Prices look wrong.",
+      "safetyFirst": "Paper fault. Convert everything to watt-hours before comparing. Touch no kit.",
+      "testOrder": [
+        "Write volts and amp-hours for each offer.",
+        "Multiply to get nominal watt-hours.",
+        "Apply allowed depth of discharge.",
+        "Compare usable watt-hours, then price."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Ah compared without volts",
+          "evidence": "60 Ah at 24 V equals 1,440 Wh nominal"
+        },
+        {
+          "cause": "Nominal compared with usable",
+          "evidence": "One quote hides depth of discharge"
+        },
+        {
+          "cause": "Series and parallel confused",
+          "evidence": "Volts or Ah added wrongly"
+        }
+      ],
+      "fix": "Restate both offers in usable watt-hours. B-01 plus B-02 usable is 720 Wh. Compare like with like.",
+      "proveFixed": "Both offers shown in usable Wh. Mrs Ncube can explain why Ah alone misleads.",
+      "escalateIf": "Escalate if seller refuses labels or manuals. Unknown specification means no purchase."
+    },
+    {
+      "id": "f5",
+      "title": "Panel watts confused with daily watt-hours",
+      "symptom": "Quote promises 280 Wh daily from a 280 W panel. Or claims 100 W panel covers 600 Wh load.",
+      "safetyFirst": "Paper fault. No promises until yield sums are shown. Shade and season still need site checks.",
+      "testOrder": [
+        "Write panel watts from the label card.",
+        "Multiply by practice peak sun hours.",
+        "Apply the 0.75 derate.",
+        "Compare yield with 800 Wh daily need."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Watts read as watt-hours",
+          "evidence": "280 W treated as 280 Wh per day"
+        },
+        {
+          "cause": "Derate forgotten",
+          "evidence": "Gross yield quoted as delivered"
+        },
+        {
+          "cause": "Shade ignored",
+          "evidence": "Practice sun assumed under trees"
+        }
+      ],
+      "fix": "Show the yield sum: 280 W class meets 267 W need on practice assumptions. Label assumptions clearly.",
+      "proveFixed": "Yield working on record sheet. Mrs Ncube repeats that sun hours are practice values.",
+      "escalateIf": "Escalate if site shade is heavy. Real yield needs site assessment, not classroom numbers."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "mistake": "Sizing from watts, ignoring hours",
+      "whyItMatters": "Daily energy stays unknown. Battery and panel guesswork follows.",
+      "doInstead": "Multiply watts by honest hours. Work in watt-hours."
+    },
+    {
+      "mistake": "Multiplying by 0.75 for losses",
+      "whyItMatters": "Requirement shrinks instead of growing. System fades nightly.",
+      "doInstead": "Divide by 0.75. 600 Wh becomes 800 Wh."
+    },
+    {
+      "mistake": "Calling nominal battery energy usable",
+      "whyItMatters": "Deep daily discharge kills lead-acid batteries early.",
+      "doInstead": "Apply depth of discharge. 1,440 Wh nominal gives 720 Wh usable."
+    },
+    {
+      "mistake": "Comparing amp-hours across voltages",
+      "whyItMatters": "60 Ah at 24 V holds double the energy of 60 Ah at 12 V.",
+      "doInstead": "Convert to watt-hours first. Then compare usable energy."
+    },
+    {
+      "mistake": "Reading panel watts as daily watt-hours",
+      "whyItMatters": "Yield is wildly overstated. Cloudy days expose the lie.",
+      "doInstead": "Multiply by peak sun hours. Then apply derate."
+    },
+    {
+      "mistake": "Hiding short autonomy to close a sale",
+      "whyItMatters": "Customer discovers the limit as a flat battery.",
+      "doInstead": "State 0.9 day plainly. Agree cuts or a bigger bank."
+    },
+    {
+      "mistake": "Promising fridge starting from energy sums",
+      "whyItMatters": "Surge failure strands food and trust together.",
+      "doInstead": "Record the limit. Book job 6 surge checks."
+    }
+  ],
+  "practiceVariation": {
+    "title": "Size a neighbour's smaller home on paper",
+    "task": "Audit a practice household: 2 lamps at 5 W for 4 hours, radio 10 W for 6 hours, phones 10 W for 3 hours. Total the watt-hours. Divide by 0.75. Size panel watts at 4.0 practice peak sun hours and 0.75 derate. State autonomy for B-01 alone, usable 360 Wh. Write the cloudy-day limit in one plain sentence.",
+    "successLooksLike": "Load total, losses sum and panel watts all shown. Autonomy stated in days. Practice assumptions labelled. No starting or yield promises made."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "capture": "Signed load audit with watts and hours",
+      "why": "Proves sizing started from real use",
+      "artefact": "Record sheet load table, confirmed by Mrs Ncube",
+      "withoutCamera": "Paper record sheet counts fully. No photo needed."
+    },
+    {
+      "id": "e2",
+      "capture": "Energy sums: 600 Wh and 800 Wh lines",
+      "why": "Proves losses were allowed, not ignored",
+      "artefact": "Record sheet energy lines with working shown",
+      "withoutCamera": "Handwritten working, initialled after recheck."
+    },
+    {
+      "id": "e3",
+      "capture": "Battery, autonomy, panel and controller lines",
+      "why": "Proves classes came from sums",
+      "artefact": "720 Wh, 0.9 day, 280 W, 23.3 A, 30 A class lines",
+      "withoutCamera": "Paper lines plus label card copies."
+    },
+    {
+      "id": "e4",
+      "capture": "Cloudy-day agreement or bigger-bank choice",
+      "why": "Proves the limit was agreed, not hidden",
+      "artefact": "Signed cloudy-day plan on record sheet",
+      "withoutCamera": "Signature or mark, witnessed on paper."
+    },
+    {
+      "id": "e5",
+      "capture": "Unproven items list",
+      "why": "Stops paper sizing being oversold",
+      "artefact": "FR-01 surge and real sun noted as unproven",
+      "withoutCamera": "Written list left with Mrs Ncube."
+    }
+  ],
+  "signOff": {
+    "level": "supervised",
+    "statement": "Target level: supervised. Learner audits loads and sizes on paper under supervision. Sign-off needs assessor name, date and result. Installation, fridge surge guarantees and yield promises are not included.",
+    "assessorChecks": [
+      "Explains watts versus watt-hours without prompting",
+      "Audits loads with honest hours and future loads noted",
+      "Shows 600 Wh, 800 Wh, 720 Wh and 0.9 day working",
+      "Specifies 280 W class and 30 A class from sums",
+      "States practice assumptions as practice, not local data",
+      "Refuses fridge-start and yield promises on paper evidence",
+      "Agrees cloudy-day cuts or bigger bank in writing",
+      "Rechecks sums and files signed record with copy left"
+    ]
+  },
+  "review": {
+    "status": "needs-practitioner-review",
+    "note": "Draft for practitioner review before learner use. Confirm practice factors, autonomy framing and controller class method. No prices, brands or local sun data are claimed. Ready for Shona and Ndebele translation review — not yet translated.",
+    "confirmItems": [
+      "0.75 losses factor and derate suit training kit",
+      "50% lead-acid practice rule wording matches manuals used",
+      "4.0 peak sun hours clearly practice, not Zimbabwe data",
+      "FR-01 120 Wh allowance and job 6 surge boundary are safe",
+      "Controller 23.3 A to 30 A class method matches manual limits",
+      "Autonomy and cloudy-day sales ethics are assessable",
+      "Glossary ready for translation review, not yet translated"
+    ]
+  },
+  "offlineNotes": [
+    "Download or print this pack before the session.",
+    "Paper record sheets work without signal or phone power.",
+    "Photograph real labels while kit is present, if possible."
+  ],
+  "scope": {
+    "inScope": [
+      "Load audit with honest hours",
+      "Paper sizing of battery, panel and controller class",
+      "Autonomy statement and cloudy-day agreement"
+    ],
+    "outOfScope": [
+      "Installation, roof work or wiring of any kind",
+      "Fridge surge testing or starting guarantees",
+      "Site yield measurement or sun data claims"
+    ],
+    "limits": [
+      "Practice factors are teaching assumptions, not site data",
+      "Manual limits beat every practice rule",
+      "Future loads need a new audit"
+    ]
+  },
+  "kitTier": "shared-training-kit",
+  "kitNotes": "Shared training kit, paper only: practice label cards for B-01, B-02, P-01, P-02 and FR-01, controller manual extract, calculator and record sheets. Practice cards differ from rig labels. Real labels win on real jobs.",
+  "glossary": [
+    {
+      "term": "load audit",
+      "plainMeaning": "A list of every load, its watts and honest hours per day.",
+      "localLanguageNote": "Awaiting Shona and Ndebele translation review. Do not guess a translation."
+    },
+    {
+      "term": "watt-hour",
+      "plainMeaning": "Energy used over time. Watts multiplied by hours gives watt-hours.",
+      "localLanguageNote": "Awaiting Shona and Ndebele translation review. Do not guess a translation."
+    },
+    {
+      "term": "depth of discharge",
+      "plainMeaning": "The share of battery energy you take out before recharging.",
+      "localLanguageNote": "Awaiting Shona and Ndebele translation review. Do not guess a translation."
+    },
+    {
+      "term": "autonomy",
+      "plainMeaning": "How long the battery alone carries the load, in days.",
+      "localLanguageNote": "Awaiting Shona and Ndebele translation review. Do not guess a translation."
+    },
+    {
+      "term": "peak sun hours",
+      "plainMeaning": "A day of sun squashed into hours of full-strength sun.",
+      "localLanguageNote": "Awaiting Shona and Ndebele translation review. Do not guess a translation."
+    },
+    {
+      "term": "diversity",
+      "plainMeaning": "Not every load runs at once. It affects peak power, not daily energy.",
+      "localLanguageNote": "Awaiting Shona and Ndebele translation review. Do not guess a translation."
+    },
+    {
+      "term": "efficiency",
+      "plainMeaning": "Useful energy out, divided by energy in. Losses lower it.",
+      "localLanguageNote": "Awaiting Shona and Ndebele translation review. Do not guess a translation."
+    },
+    {
+      "term": "surge",
+      "plainMeaning": "A short, high power demand, such as a fridge starting.",
+      "localLanguageNote": "Awaiting Shona and Ndebele translation review. Do not guess a translation."
+    },
+    {
+      "term": "amp-hour",
+      "plainMeaning": "Battery charge capacity. Multiply by volts to get watt-hours.",
+      "localLanguageNote": "Awaiting Shona and Ndebele translation review. Do not guess a translation."
+    },
+    {
+      "term": "usable capacity",
+      "plainMeaning": "Energy you may take out safely, after depth of discharge limits.",
+      "localLanguageNote": "Awaiting Shona and Ndebele translation review. Do not guess a translation."
+    },
+    {
+      "term": "nominal capacity",
+      "plainMeaning": "Total nameplate energy, before usable limits are applied.",
+      "localLanguageNote": "Awaiting Shona and Ndebele translation review. Do not guess a translation."
+    },
+    {
+      "term": "derate",
+      "plainMeaning": "A factor that cuts ideal output to expected real output.",
+      "localLanguageNote": "Awaiting Shona and Ndebele translation review. Do not guess a translation."
+    },
+    {
+      "term": "load",
+      "plainMeaning": "Anything that uses electrical energy, such as a lamp or TV.",
+      "localLanguageNote": "Awaiting Shona and Ndebele translation review. Do not guess a translation."
+    },
+    {
+      "term": "controller class",
+      "plainMeaning": "Controller size band, such as 30 A class, checked against manual limits.",
+      "localLanguageNote": "Awaiting Shona and Ndebele translation review. Do not guess a translation."
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "d1",
+      "kind": "load-energy-balance",
+      "title": "Daily energy balance: load, losses, battery, panel",
+      "caption": "Load 600 Wh. Need 800 Wh after practice losses. Usable battery 720 Wh. Panel 280 W class.",
+      "altText": "Flow diagram with four boxes. Loads total 600 watt-hours per day. Losses raise need to 800 watt-hours. Battery B-01 plus B-02 gives 720 watt-hours usable, which is 0.9 day autonomy. Panels P-01 plus P-02 total 280 watts class and refill the battery in practice sun."
+    }
+  ],
+  "matchingGuide": {
+    "title": "Controller choice after sizing: PWM versus MPPT",
+    "rows": [
+      {
+        "check": "Panel voltage choice",
+        "pwm": "Panel voltage must suit 12 V battery closely. Job 3 matching applies.",
+        "mppt": "Higher panel voltage may be allowed. Manual maximum PV voltage decides.",
+        "record": "Panel Voc, Vmp, controller PV limit"
+      },
+      {
+        "check": "Charge current class",
+        "pwm": "Current near panel current. Still specify 30 A class here.",
+        "mppt": "Current can exceed panel current at 12 V. 23.3 A sum still guides class.",
+        "record": "23.3 A sum, 30 A class, manual current limit"
+      },
+      {
+        "check": "Yield claims",
+        "pwm": "No yield bonus claimed on paper. Practice derate stands.",
+        "mppt": "Any yield gain needs manual and site evidence. Do not shrink panel on a claim.",
+        "record": "Claim source, or no claim made"
+      },
+      {
+        "check": "Future expansion",
+        "pwm": "Adding panels quickly hits current and voltage limits.",
+        "mppt": "More headroom may exist, within manual limits only.",
+        "record": "Expansion limit from manual"
+      },
+      {
+        "check": "Battery type setting",
+        "pwm": "B-01 type must be listed and set correctly.",
+        "mppt": "Same rule. Wrong type setting damages batteries.",
+        "record": "Battery type, setting chosen, manual page"
+      }
+    ]
+  },
+  "sizingGuide": {
+    "title": "Sizing method: load to panel, battery and controller",
+    "method": [
+      "Audit each load: watts multiplied by honest hours.",
+      "Add loads to get watt-hours per day.",
+      "Divide by 0.75 system delivery factor. That factor covers battery round trip, inverter and wiring losses.",
+      "Panel derate 0.75 is a different factor. It covers heat, dust and mismatch against panel nameplate watts.",
+      "Using both is conservative on purpose. Say so on the record. Real factors come from kit data and site evidence.",
+      "Battery: usable Wh must cover agreed autonomy.",
+      "Convert usable Wh using depth of discharge and volts.",
+      "Panel: divide daily Wh by peak sun hours and derate.",
+      "Controller: divide panel watts by battery volts, round up."
+    ],
+    "workedExample": [
+      "600 Wh load ÷ 0.75 system delivery factor = 800 Wh per day needed.",
+      "Panel: 800 Wh ÷ (4.0 peak sun hours x 0.75 panel derate) = 267 W. The two 0.75 factors are different losses, not one loss counted twice.",
+      "720 Wh usable ÷ 800 Wh = 0.9 day autonomy.",
+      "800 ÷ (4.0 × 0.75) = 267 W. Specify 280 W class.",
+      "280 W ÷ 12 V = 23.3 A. Specify 30 A class."
+    ],
+    "selectionRules": [
+      "Specify the next class above the sum, never below.",
+      "Manual limits beat practice rules, every time.",
+      "Label practice assumptions on the record sheet.",
+      "Unknown label means unknown size. Stop and read it.",
+      "Future loads need a new audit, not silent margin."
+    ]
+  }
+}

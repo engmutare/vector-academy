@@ -1,4 +1,4 @@
-﻿import "./styles/vector.css";
+import "./styles/vector.css";
 import "./styles/theme.css";
 import "./styles/premium.css";
 // Version 2 visual language: warm ivory, deep navy, strong blue and lime.
@@ -16,11 +16,15 @@ import "./styles/mobile.css";
 // The motion layer is imported last of all: it is the single authority on
 // how the interface moves.
 import "./styles/motion.css";
+// Field design system: loaded last, authoritative for tokens, buttons,
+// cards, navigation and the job workflow. See docs/DESIGN_SYSTEM.md.
+import "./styles/field.css";
 import { renderLampLab } from "./views/labLamp";
 import { renderPvLab } from "./views/labPv";
 import { renderPvDesignLab } from "./views/labPvDesign";
 import { renderElectronicsLab } from "./views/labElectronics";
 import { renderLabDocs } from "./views/labDocs";
+import { jobPathwaySummary, prototypeWarning, renderJobPack, renderJobs, KIT_LABELS, LOCK_ICON, SIGN_OFF_SHORT_LABELS } from "./views/jobs";
 import scenarioJson from "../content/scenarios/lamp-12v-open-fuse.json";
 import { CourseSchema } from "../schemas/course";
 import type { Course } from "../schemas/course";
@@ -29,6 +33,8 @@ import { listAttempts, getAttempt, initStorage, getProgress, setProgress, getNot
 import { installCoursePackage, removeCoursePackage, getCoursePackage, verifyCoursePackage } from "./packageStore";
 import { icon, icons, type IconName } from "./ui/icons";
 import { isTabRoute, matchesRoute, navItemById, renderBottomNav, renderMoreSheet } from "./ui/navigation";
+import { isPilotRoute, PILOT_HOME_ROUTE } from "./data/pilotScope";
+import { jobPacks } from "./data/jobPacks";
 import { moveNavIndicator, observeNavIndicator, runExit } from "./ui/motion";
 import { badge, emptyState, progressBar, progressText, alert, formatDate, formatDateTime } from "./ui/components";
 import { engineeringCompetencies, labs, virtualLabs, pathways, subjectRegister } from "./data/program";
@@ -213,6 +219,8 @@ function setTopbar(path: string, query: string): void {
     : path === "#/practice" ? "Practice Studio"
     : path === "#/leaderboard" ? "Leaderboard"
     : path === "#/question" ? "Practice Question"
+    : path === "#/jobs" ? "Jobs"
+    : path === "#/job" ? "Job Pack"
     : path === "#/home" ? "Learner Home"
     : path === "#/learning" ? "My Learning"
     : path === "#/library" ? "Course Library"
@@ -232,6 +240,8 @@ function setTopbar(path: string, query: string): void {
     : path === "#/practice" ? "Learner Workspace / Practice Studio"
     : path === "#/leaderboard" ? "Learner Workspace / Leaderboard"
     : path === "#/question" ? "Learner Workspace / Practice Question"
+    : path === "#/jobs" ? "Learner Workspace / Jobs"
+    : path === "#/job" ? "Jobs / Job Pack"
     : path === "#/home" ? "Learner Workspace / Home"
     : path === "#/learning" ? "Learner Workspace / My Learning"
     : path === "#/library" ? "Learner Workspace / Course Library"
@@ -317,12 +327,12 @@ function renderNotifications(): void {
   const node = document.getElementById("notificationList");
   if (!node) return;
   const items: string[] = [];
-  const next = allLessons().find((l) => !isLessonComplete(l.id));
-  if (next) items.push(`<button class="menu-item" type="button" data-route="#/lesson?id=${next.id}"><span data-nav-icon="activity"></span><span class="grow">${next.title}</span><span class="badge">Next</span></button>`);
-  if (progress.completedLabs.length) items.push(`<div class="menu-item" style="cursor:default"><span data-nav-icon="check"></span><span class="grow">Practical evidence recorded for ${progress.completedLabs.join(", ")}</span></div>`);
-  if (courseCompleted()) items.push(`<div class="menu-item" style="cursor:default"><span data-nav-icon="check"></span><span class="grow">Course content completed</span></div>`);
+  // Pilot scope: notifications point at the next job only — no legacy
+  // lessons, labs or courses.
+  const { next } = jobPathwaySummary();
+  if (next) items.push(`<button class="menu-item" type="button" data-route="#/job?id=${encodeURIComponent(next.pack.id)}"><span data-nav-icon="activity"></span><span class="grow">Job ${next.pack.sequence} — ${next.pack.title}</span><span class="badge">Next</span></button>`);
   items.push(`<div class="menu-item" style="cursor:default"><span data-nav-icon="offline"></span><span class="grow">Offline learning shell available</span></div>`);
-  node.innerHTML = items.length ? items.join("") : `<div class="menu-item" style="cursor:default"><span data-nav-icon="info"></span><span class="grow">No new notifications</span></div>`;
+  node.innerHTML = items.join("");
 }
 
 function isCommandPaletteOpen(): boolean {
@@ -402,9 +412,8 @@ function renderSearchResults(query: string): void {
   const input = document.getElementById("searchInput") as HTMLInputElement;
   const results = document.getElementById("searchResults")!;
   const q = input.value.trim().toLowerCase();
-  const all: Array<{ id: string; title: string; type: string; route: string; group: string }> = allLessons().map((l) => ({ id: l.id, title: l.title, type: l.type, route: `#/lesson?id=${l.id}`, group: "Lessons" }));
-  all.push({ id: labs[0]?.id ?? "lamp", title: labs[0]?.title ?? "Practical lab", type: "lab", route: "#/lab?id=lamp-12v-open-fuse", group: "Practice" });
-  for (const c of courses) all.push({ id: c.id, title: c.title, type: "course", route: `#/course?id=${c.id}`, group: "Course" });
+  // Pilot scope: search indexes only the Solar Installer job packs.
+  const all: Array<{ id: string; title: string; type: string; route: string; group: string }> = jobPacks.map((pack) => ({ id: pack.id, title: pack.title, type: `Job ${pack.sequence}`, route: `#/job?id=${encodeURIComponent(pack.id)}`, group: "Solar Installer" }));
   const filtered = q ? all.filter((x) => `${x.title} ${x.group} ${x.type}`.toLowerCase().includes(q)) : all;
   if (!filtered.length) {
     results.innerHTML = `<div class="empty"><strong>No results</strong><p>Try a broader term such as “fuse”, “safety” or “measurement”.</p></div>`;
@@ -580,10 +589,20 @@ function route(): void | Promise<void> {
   // of the view as well: on a phone the shell can be its own scroll box.
   resetScrollPosition(view);
   const hash = location.hash || "#/home";
+  const [path, query] = hash.split("?");
+  // Pilot scope guard: legacy courses/labs/projects/assessments/staff
+  // routes are not fixed for the pilot. Typing one redirects to the
+  // jobs pathway instead of rendering unfixed content.
+  if (!isPilotRoute(path)) {
+    if (location.hash !== PILOT_HOME_ROUTE) location.hash = PILOT_HOME_ROUTE;
+    return renderJobs(view);
+  }
   progress.lastRoute = hash; saveProgress(progress);
   const sheetProgress = document.getElementById("sheetProgress");
-  if (sheetProgress) sheetProgress.textContent = `${progress.completedLessons.length} / ${allLessons().length}`;
-  const [path, query] = hash.split("?");
+  if (sheetProgress) {
+    const summary = jobPathwaySummary();
+    sheetProgress.textContent = `${summary.completedJobs} / ${summary.entries.length}`;
+  }
   const params = new URLSearchParams(query || "");
   setActiveNav(path);
   setTopbar(path, query);
@@ -601,6 +620,8 @@ function route(): void | Promise<void> {
   if (path === "#/leaderboard") return renderLeaderboard();
   if (path === "#/question") return renderQuestion();
   if (path === "#/home") return renderHome();
+  if (path === "#/jobs") return renderJobs(view);
+  if (path === "#/job") return renderJobPack(view, params.get("id") || "");
   if (path === "#/learning") return renderLearning();
   if (path === "#/library") return renderLibrary();
   if (path === "#/paths") return renderPaths();
@@ -638,101 +659,74 @@ function el(html: string): void { view.innerHTML = html; }
 function badgeHtml(value: string, tone: "neutral" | "success" | "warning" | "error" | "info" = "neutral"): string { return badge(value, tone); }
 
 function renderHome(): void {
-  const lessons = allLessons();
-  const done = progress.completedLessons.length;
-  const next = lessons.find((l) => !isLessonComplete(l.id)) ?? lessons[0];
-  const nextCourse = next ? courseForLesson(next.id) : null;
-  const activeCourse = nextCourse ?? primaryCourse;
-  const activeLessons = activeCourse.modules.flatMap((m) => m.lessons);
-  const activeDone = activeLessons.filter((l) => isLessonComplete(l.id)).length;
-  const activePct = activeLessons.length ? Math.round((activeDone / activeLessons.length) * 100) : 0;
-  const module = activeCourse.modules.find((m) => next && m.lessons.some((l) => l.id === next.id)) ?? activeCourse.modules[0];
-  const nextHref = next?.type === "lab" && next.labId ? `#/lab?id=${next.labId}` : `#/lesson?id=${next?.id ?? ""}`;
-  const today = new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
-  const startedCourses = courses
-    .map((c) => {
-      const cls = c.modules.flatMap((m) => m.lessons);
-      const complete = cls.filter((l) => isLessonComplete(l.id)).length;
-      return { course: c, complete, total: cls.length, pct: cls.length ? Math.round((complete / cls.length) * 100) : 0 };
+  // Pilot home: only the Solar Installer pathway. Legacy reference
+  // courses are hidden until fixed (src/data/pilotScope.ts).
+  const { entries, next, completedJobs } = jobPathwaySummary();
+  const pathwayPct = entries.length ? Math.round((completedJobs / entries.length) * 100) : 0;
+
+  const hero = next
+    ? `
+      <article class="card home-hero">
+        <span class="eyebrow"><span class="eyebrow-part">Solar installer</span><span class="eyebrow-part">Prototype pathway</span></span>
+        <h1><span class="sr-only">${next.doneSteps > 0 ? "Continue" : "Start"}: Job ${next.pack.sequence} — </span>${next.pack.title}</h1>
+        <p class="hero-sub">${next.pack.subtitle}</p>
+        <ul class="outcome-list">${next.pack.outcomeSummary.slice(0, 2).map((o) => `<li>${o}</li>`).join("")}</ul>
+        <div class="chip-row">
+          <span class="chip">${next.pack.estimatedMinutes} min</span>
+          <span class="chip">${KIT_LABELS[next.pack.kitTier]}</span>
+          <span class="chip">Target: ${SIGN_OFF_SHORT_LABELS[next.pack.signOff.level]}</span>
+          ${next.doneSteps > 0 ? `<span class="chip">Step ${next.doneSteps + 1} of ${next.totalSteps}</span>` : ""}
+        </div>
+        <div class="progress-row">
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${entries.length}" aria-valuenow="${completedJobs}" aria-label="Jobs complete">
+            <div class="progress-fill" style="width:${pathwayPct}%"></div>
+          </div>
+          <span class="progress-label">${pathwayPct}% · ${completedJobs} of ${entries.length} complete</span>
+        </div>
+        <p class="hero-action"><a class="btn btn-block" href="#/job?id=${encodeURIComponent(next.pack.id)}" aria-label="${next.doneSteps > 0 ? `Continue Job ${next.pack.sequence}` : `Start Job ${next.pack.sequence}`} — ${next.pack.title}">${next.doneSteps > 0 ? `Continue Job ${next.pack.sequence}` : `Start Job ${next.pack.sequence}`} →</a></p>
+      </article>`
+    : `
+      <article class="card home-hero">
+        <span class="eyebrow"><span class="eyebrow-part">Solar installer</span><span class="eyebrow-part">Prototype pathway</span></span>
+        <h1>All ${entries.length} job checklists complete</h1>
+        <p class="hero-sub">Review any job, capture missing evidence, or practise the variations in each pack. Sign-off still needs an assessor — ticks alone do not make this supervised.</p>
+        <p class="hero-action"><a class="btn btn-block" href="#/jobs">Review the pathway →</a></p>
+      </article>`;
+
+  const pathwayList = entries
+    .map((entry) => {
+      const pack = entry.pack;
+      const stateLabel =
+        entry.state === "done" ? "✓ Checklist complete"
+        : entry.state === "current" ? (entry.doneSteps > 0 ? `In progress · step ${entry.doneSteps + 1} of ${entry.totalSteps}` : "Start here")
+        : entry.state === "locked" ? `Locked${entry.lockedBy ? ` — Job ${entry.lockedBy.pack.sequence} first` : ""}`
+        : "Available";
+      return `
+        <li class="pathway-item is-${entry.state}">
+          <span class="pathway-node" aria-hidden="true">${entry.state === "done" ? "✓" : pack.sequence}</span>
+          <article class="card pathway-card">
+            <p class="eyebrow"><span class="eyebrow-part">Job ${pack.sequence}</span><span class="eyebrow-part">${pack.stage}</span></p>
+            <h2>${pack.title}</h2>
+            <div class="chip-row">
+              <span class="chip${entry.state === "done" ? " chip-done" : entry.state === "current" ? " chip-current" : entry.state === "locked" ? " chip-locked" : ""}">${stateLabel}</span>
+              <span class="chip">About ${pack.estimatedMinutes} min</span>
+              <span class="chip">${KIT_LABELS[pack.kitTier]}</span>
+            </div>
+            ${entry.state === "locked" ? `<p class="small locked-note">${LOCK_ICON} <strong>Locked — finish Job ${entry.lockedBy?.pack.sequence ?? ""} first.</strong> Preview only until then.</p>` : ""}
+            <p class="pathway-action"><a class="btn${entry.state === "current" ? "" : entry.state === "locked" ? " btn-locked" : " btn-secondary"} btn-block" href="#/job?id=${encodeURIComponent(pack.id)}" aria-label="${entry.state === "locked" ? `Preview Job ${pack.sequence} (locked — finish Job ${entry.lockedBy?.pack.sequence ?? ""} first): ${pack.title}` : `Open Job ${pack.sequence} — ${pack.title}`}">${entry.state === "locked" ? `${LOCK_ICON}<span class="btn-label">Locked · Preview</span>` : `Open Job ${pack.sequence} →`}</a></p>
+          </article>
+        </li>`;
     })
-    .sort((a, b) => b.complete - a.complete);
-  const learningItems = startedCourses.slice(0, 3);
+    .join("");
 
   view.innerHTML = `
-    <section class="page v2-home">
-      <div class="v2-home-intro">
-        <div>
-          <div class="v2-day">${today} &nbsp;·&nbsp; Your next step starts here</div>
-          <h1>Good afternoon.</h1>
-          <p class="intro">A little more understanding today. A stronger engineer tomorrow.</p>
-        </div>
-      </div>
-
-      <div class="v2-home-grid">
-        <article class="v2-resume">
-          <div class="v2-resume-top">
-            <div class="v2-resume-tag">Continue your learning</div>
-            <h2>${activeCourse.title}</h2>
-            <p>${truncateText(activeCourse.description, 220)}</p>
-            <div class="v2-resume-meta">
-              <span>~${activeLessons.reduce((n, l) => n + (l.estimatedMinutes ?? 0), 0)} min</span>
-              <span>${activeLessons.length} lessons</span>
-              <span>${activePct === 100 ? "Complete" : activeDone ? "In progress" : "Not started"}</span>
-            </div>
-            <div class="v2-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${activePct}" aria-label="Course progress"><i style="width:${activePct}%"></i></div>
-          </div>
-          <div class="v2-resume-bottom">
-            <a class="btn" href="${nextHref}">${activeDone ? "Return to course" : "Start learning"} →</a>
-            <small>${activePct}% completed · ${next ? next.title : "Course complete"}</small>
-          </div>
-        </article>
-
-        <article class="v2-panel v2-today">
-          <div>
-            <div class="v2-today-head"><span>Today's focus</span><b class="v2-pill">${next?.estimatedMinutes ?? 5} MIN</b></div>
-            <div class="number">01 <small>small win today</small></div>
-            <h3>${next ? next.title : "Review your progress."}</h3>
-            <p>${next?.outcomes?.[0] ?? "Continue the next lesson and keep the thread of understanding alive."}</p>
-          </div>
-          <a class="btn btn-secondary" href="${nextHref}">Continue learning →</a>
-        </article>
-      </div>
-
-      <div class="v2-home-below">
-        <section>
-          <div class="v2-heading-row" style="margin-top:0"><h3>Pick up your progress</h3><a href="#/learning">View all learning →</a></div>
-          <div class="v2-learning-list">
-            ${learningItems.map(({ course: c, complete, total, pct }) => {
-              const cls = c.modules.flatMap((m) => m.lessons);
-              const nextLesson = cls.find((l) => !isLessonComplete(l.id));
-              return `<a class="v2-panel v2-learning-item" href="${nextLesson ? `#/lesson?id=${nextLesson.id}` : `#/course?id=${c.id}`}">
-                <div class="v2-subject-icon">${c.id === primaryCourse.id ? "ϟ" : c.subjectCategory?.toLowerCase().includes("math") ? "∑" : "⌁"}</div>
-                <div class="v2-item-copy">
-                  <small>${c.subjectCategory ?? c.vector.strand} · ${complete ? "In progress" : "Course available"}</small>
-                  <b>${c.title}</b>
-                  <span>${complete}/${total} lessons complete${nextLesson ? ` · Next: ${nextLesson.title}` : ""}</span>
-                </div>
-                <span class="v2-item-end">${complete ? `${pct}%` : "Explore →"}</span>
-              </a>`;
-            }).join("")}
-          </div>
-        </section>
-        <aside class="v2-right-col">
-          <article class="v2-panel v2-challenge">
-            <div class="v2-tag">The weekly engineering problem</div>
-            <h3>Can you predict the voltage across each resistor?</h3>
-            <p>A two-resistor series circuit. Work from first principles, show your reasoning, then check your result.</p>
-            <div class="v2-challenge-foot"><small>4 questions · 8 minutes</small><a href="#/question" class="v2-item-end">Take it →</a></div>
-          </article>
-          <article class="v2-panel v2-league">
-            <div class="v2-league-head"><h3>Among your peers</h3><a href="#/leaderboard">Full table →</a></div>
-            <div class="empty" style="padding:14px;border-radius:12px">
-              <strong style="font-size:11px;display:block;margin-bottom:4px">No shared league yet</strong>
-              <span class="small muted">Vector has no backend ranking service. Your local progress: ${done} of ${lessons.length} activities complete.</span>
-            </div>
-          </article>
-        </aside>
-      </div>
+    <section class="page">
+      ${hero}
+      ${prototypeWarning(true)}
+      <section aria-labelledby="home-pathway-title">
+        <h2 id="home-pathway-title">The pathway</h2>
+        <ol class="pathway">${pathwayList}</ol>
+      </section>
     </section>
   `;
 }
@@ -2467,8 +2461,8 @@ async function renderOffline(): Promise<void> {
       <div class="page-header"><div><span class="eyebrow">Offline platform</span><h1 class="page-title">Offline and synchronisation centre</h1><p class="page-sub">Local content availability, pending activity and device status.</p></div></div>
       <div class="grid grid-3">
         <article class="card"><h2 class="card-title">Connectivity</h2><p>${online ? "Online" : "Offline"}</p><p class="small muted">The PWA shell and bundled content are available without a network request.</p></article>
-        <article class="card"><h2 class="card-title">Local course package</h2><p>${pkg ? "Installed" : "Bundled"}</p><p class="small muted">SHA-256 integrity can be checked from the course library.</p></article>
-        <article class="card"><h2 class="card-title">Local activity</h2><p>${progress.completedLessons.length} lessons · ${progress.completedLabs.length} labs</p><a class="btn btn-secondary" href="#/competencies">Review evidence</a></article>
+        <article class="card"><h2 class="card-title">Solar Installer pathway</h2><p>Jobs 1–9 bundled</p><p class="small muted">Job packs are stored on this device and open without a connection.</p></article>
+        <article class="card"><h2 class="card-title">Pilot record</h2><p>Evidence and sign-off export live on the Jobs screen.</p><a class="btn btn-secondary" href="#/jobs">Open jobs</a></article>
       </div>
       <article class="card">
         <h2 class="card-title">Learner data portability</h2>

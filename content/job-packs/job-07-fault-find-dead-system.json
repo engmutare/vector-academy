@@ -1,0 +1,1333 @@
+{
+  "id": "job-07-fault-find-dead-system",
+  "version": "0.4.0",
+  "sequence": 7,
+  "stage": "Fix a solar home system",
+  "title": "Fault-find a dead system",
+  "subtitle": "Understand first. Then interview, isolate, half-split the chain, and prove the repair under load.",
+  "pathway": "Solar Installer and Fault-Finder",
+  "estimatedMinutes": 195,
+  "difficulty": "intermediate",
+  "prerequisites": [
+    "job-06-inverter-practice-rig"
+  ],
+  "scope": {
+    "inScope": [
+      "Fault-find the practice rig: panels, C-02, bank, I-01, loads",
+      "Interview Mrs Ncube and write a measurement plan first",
+      "Repair or replace one proved faulty part, then retest",
+      "Write a fault report that states what stays unproved"
+    ],
+    "outOfScope": [
+      "No roof work, house wiring, grid or board work",
+      "No bypassing F1, F2, F3 or F4, ever",
+      "No opening I-01 or C-02 cases to fix boards",
+      "No condemning a battery or panel on one reading"
+    ],
+    "limits": [
+      "Practice rig only, under supervision, in this job",
+      "Manuals for C-02 and I-01 win over this pack",
+      "A rig repair cannot prove Mrs Ncube's home system"
+    ]
+  },
+  "kitTier": "shared-training-kit",
+  "kitNotes": "Shared rig kit: labelled P-01 and P-02. MPPT C-02 with manual. B-01 and B-02 as one 120 Ah bank. I-01 800 W inverter with manual. FR-01 fridge. Lamps L1 and L2. Fuses F1, F2, F3 and F4. Meter and DC clamp meter if the kit has one. Practice figures are labelled practice.",
+  "customerSituation": "Mrs Ncube says the system is dead. Nothing runs. Earlier jobs built this system step by step. Job 5 made the 120 Ah bank from B-01 and B-02. Job 6 added I-01 and proved FR-01. Now you must find why it stopped. You work on the practice rig only. Your supervisor seeds each fault round. You do not guess. You measure, in a safe order.",
+  "finishedResult": "You interviewed Mrs Ncube before touching kit. You wrote a measurement plan. You isolated safely, then half-split the chain. Test points T1 to T4 narrowed the fault to one part. You made one change only. You retested under the same load. The fault report states the root cause, or states honestly that you have not found it yet.",
+  "story": {
+    "continuity": "Mrs Ncube's system grew job by job. B-01 and B-02 form a 120 Ah bank. P-01 and P-02 feed C-02. I-01 runs FR-01, L1 and L2. Job 7 asks why it all stopped.",
+    "customerGoal": "Mrs Ncube wants power back. She also wants honesty. She needs to know what failed, and what repair costs her in time.",
+    "handoverGoal": "Show the readings that found the fault. Show the loaded retest. Say what the test cannot prove. Refuse any bypass of protection."
+  },
+  "timePlan": [
+    {
+      "phase": "Understand first",
+      "minutes": 45,
+      "note": "Theory phase only. Explain each idea back. Touch no kit yet."
+    },
+    {
+      "phase": "Before you start",
+      "minutes": 25,
+      "note": "Interview Mrs Ncube. Inspect by eye. Write the measurement plan."
+    },
+    {
+      "phase": "Do the job",
+      "minutes": 75,
+      "note": "Isolate safely. Run seeded fault rounds. Half-split T1 to T4."
+    },
+    {
+      "phase": "Prove it",
+      "minutes": 35,
+      "note": "Make one change. Retest under load. Repeat a seeded round."
+    },
+    {
+      "phase": "Hand over",
+      "minutes": 15,
+      "note": "Write the fault report. Explain limits. Leave the rig safe."
+    }
+  ],
+  "customerScripts": {
+    "start": [
+      "Mrs Ncube, tell me what stopped, and when it stopped.",
+      "What changed before that? New loads? Bad weather? Any smell?",
+      "Finding the fault takes test time. We agree that cost first.",
+      "Diagnosis time is charged even if no part is replaced.",
+      "I will write a test plan before I touch anything."
+    ],
+    "faultFound": [
+      "I found a fault. The readings point to one part.",
+      "I have not found it yet. I will not guess at parts.",
+      "This test cannot prove the whole system is healthy.",
+      "I will show you each reading and the next safe test."
+    ],
+    "handover": [
+      "The repair held under the same load that failed before.",
+      "The report shows the readings before and after repair.",
+      "That cannot prove every evening at home will be covered.",
+      "If it fails again, note the time, load and weather."
+    ],
+    "escalate": [
+      "This fault is outside what I can prove safely here.",
+      "I will not bypass a fuse or bridge protection, ever.",
+      "A bypass can burn cable and start a fire.",
+      "I cannot prove it is safe, so a supervisor must decide."
+    ]
+  },
+  "recordSheet": [
+    {
+      "field": "Customer interview: symptom, timing, changes, weather, new loads",
+      "example": "Dead at dawn. FR-01 new load. Two cloudy days. Practice entry.",
+      "why": "Timing and changes point to likely causes first."
+    },
+    {
+      "field": "Written measurement plan, agreed before touching kit",
+      "example": "T3 first, then T1, T2, T4. Loads off, then loaded.",
+      "why": "Proves tests were planned, not random probing."
+    },
+    {
+      "field": "Isolation state and who seeded the fault round",
+      "example": "Loads off. Panels covered. Supervisor seeded round 1.",
+      "why": "Shows the rig was safe before hands went in."
+    },
+    {
+      "field": "Half-split readings at T1, T2, T3 and T4",
+      "example": "T3 12.4 V. T4 9.8 V loaded. Practice figures.",
+      "why": "Readings narrow the fault to one part."
+    },
+    {
+      "field": "Loaded voltage drop across the suspect joint",
+      "example": "Drop 2.6 V at 20 A. Heat 52 W. Practice figures.",
+      "why": "A big drop under load proves high resistance."
+    },
+    {
+      "field": "One change made, and why that change only",
+      "example": "Remade one terminal. Nothing else changed.",
+      "why": "One change proves what fixed it, or not."
+    },
+    {
+      "field": "Retest under the same load, with readings",
+      "example": "FR-01 ran. T4 held near bank volts. No heat.",
+      "why": "Proves the repair under real load, not at rest."
+    },
+    {
+      "field": "Root cause, or honest not-found statement",
+      "example": "Loose terminal heated. Or: not found yet, next test named.",
+      "why": "Honest records protect the customer and you."
+    }
+  ],
+  "kitCheck": {
+    "checkOut": [
+      "P-01, P-02, C-02, B-01, B-02 and I-01 labels read.",
+      "C-02 and I-01 manuals present and readable.",
+      "F1, F2, F3 and F4 ratings and positions recorded.",
+      "Meter leads sound. Clamp meter present, or method agreed.",
+      "Record sheet, notebook and panel covers ready."
+    ],
+    "checkIn": [
+      "Loads off. I-01 off. Rig left in agreed safe state.",
+      "No bypass links, loose leads or stray tools left behind.",
+      "Terminals covered. No heat marks left unreported.",
+      "Fault report complete, signed and handed to supervisor.",
+      "Seeded faults cleared, or clearly tagged for next learner."
+    ]
+  },
+  "outcomeSummary": [
+    "Theory explained before any kit is touched",
+    "Interview and written plan before touching kit",
+    "Chain half-split at T1 to T4, evidence first",
+    "One change made, repair proved under load",
+    "Fault report written, limits stated honestly"
+  ],
+  "guideRequirements": {
+    "sizing": false,
+    "matching": false
+  },
+  "canDoAfter": [
+    "Separate symptom from cause before touching kit",
+    "Interview a customer about changes, weather and new loads",
+    "Write a measurement plan and follow it in order",
+    "Half-split panels, C-02, bank, I-01 and loads at T1 to T4",
+    "Tell open, short and high-resistance faults apart by readings",
+    "Work out voltage drop, resistance and heat at a bad joint",
+    "Decide repair, replace or escalate from evidence",
+    "Prove a repair under load and write a fault report"
+  ],
+  "theoryPhase": {
+    "title": "Understand first: theory before touch",
+    "intro": "Do not touch the rig yet. Learn only theory that changes a decision in this job. Explain each idea back in your own words. Your supervisor must pass the ready gate before kit work.",
+    "sections": [
+      {
+        "id": "t1",
+        "title": "Symptom is not the cause",
+        "concept": "A symptom is what the customer sees. Dead lights are a symptom. A cause is what made it happen. Many causes give one symptom. A flat bank, a blown fuse and a loose terminal can all kill the lights. Naming the symptom is step one. It is never the diagnosis.",
+        "example": "Mrs Ncube says nothing runs. That is the symptom. The cause could sit in P-01, C-02, B-01, I-01 or a load.",
+        "misconception": "Wrong idea: dead system means dead battery. The battery is one suspect among many. Test before you condemn it.",
+        "paysOffAt": "Pays off at step s1, the interview, and checkpoint c1.",
+        "checkQuestions": [
+          {
+            "question": "Mrs Ncube says the system is dead. Is that a diagnosis?",
+            "answer": "No. Dead is a symptom. The cause is still unknown.",
+            "explanation": "Many faults give the same symptom. Tests must separate them before any part is blamed."
+          },
+          {
+            "question": "L1 and L2 are off, but FR-01 runs. What does that tell you?",
+            "answer": "Power reaches I-01 and FR-01. The fault sits in the lamp path.",
+            "explanation": "A working load proves part of the chain. Use it. It cuts the search area at once."
+          }
+        ]
+      },
+      {
+        "id": "t2",
+        "title": "Evidence before parts-swapping",
+        "concept": "Swapping parts until it works is slow and costly. It can also hide the real fault. Good fault-finding gathers evidence first. Ask what changed. Look before you touch. Write a measurement plan. Then each reading rules suspects in or out. One proved fault beats three guessed parts.",
+        "example": "A new fridge arrived last week. Then I-01 started tripping. That timing is evidence. Check overload before blaming B-01.",
+        "misconception": "Wrong idea: a skilled person just knows. Skill is a test order, not a guess. Evidence makes the call.",
+        "paysOffAt": "Pays off at steps s1 to s3 and checkpoint c1.",
+        "checkQuestions": [
+          {
+            "question": "Why ask about weather and new loads first?",
+            "answer": "Changes often cause faults. Timing points to likely causes.",
+            "explanation": "Cloudy days drain a bank. New loads overload I-01. The story narrows the tests you need."
+          },
+          {
+            "question": "A part swap made it work. Is the job proved?",
+            "answer": "No. You changed one thing, but root cause may remain.",
+            "explanation": "A blown fuse swapped without a cause can blow again. Prove why it failed, then retest loaded."
+          }
+        ]
+      },
+      {
+        "id": "t3",
+        "title": "Half-split the chain",
+        "concept": "Power flows in a chain. Panels P-01 and P-02 feed C-02. C-02 charges the bank, B-01 and B-02. The bank feeds I-01. I-01 feeds the loads. Test the middle first. Good volts there clear half the chain. Bad volts there blame the other half. Repeat. The fault area halves each time.",
+        "example": "Bank volts at T3 are healthy. I-01 input at T4 is dead. The fault sits between T3 and T4. Check F4 and its cable.",
+        "misconception": "Wrong idea: start at the panels and test everything. That wastes time. Half-split reaches the fault in fewer tests.",
+        "paysOffAt": "Pays off at steps s9 to s11 and checkpoint c3.",
+        "checkQuestions": [
+          {
+            "question": "T3 bank volts are good. T4 at I-01 is zero. Where is the fault?",
+            "answer": "Between the bank and I-01. Check F4, cable and terminals.",
+            "explanation": "Good at T3 clears panels, C-02 and bank. Dead at T4 blames the path after the bank."
+          },
+          {
+            "question": "T3 is low and T1 panel volts are good. What next?",
+            "answer": "Test T2 at C-02 battery terminals. Split source from bank.",
+            "explanation": "Panels give power, but the bank stays low. C-02, F1 or the bank itself is suspect."
+          }
+        ]
+      },
+      {
+        "id": "t4",
+        "title": "Volts present is not volts under load",
+        "concept": "A meter draws almost no current. A bad joint can pass meter volts easily. Under load, current flows. Resistance then steals volts. The load side falls. The joint heats up. So test under load, not just at rest. Resting volts can lie. Loaded volts tell the truth.",
+        "example": "Practice figures: bank 12.4 V, load side 9.8 V at 20 A. Drop is 2.6 V across one bad terminal. That joint wastes 52 W as heat.",
+        "misconception": "Wrong idea: volts present means the path is sound. A corroded joint shows volts with no load. It collapses under load.",
+        "paysOffAt": "Pays off at step s12, checkpoint c4 and every fault scenario.",
+        "checkQuestions": [
+          {
+            "question": "Resting volts look fine, but I-01 trips under load. Suspect what?",
+            "answer": "High resistance in the path, or a weak bank. Test loaded.",
+            "explanation": "Load current exposes resistance that a meter alone cannot. Compare bank volts with load-side volts."
+          },
+          {
+            "question": "Bank reads 12.4 V. Load side reads 9.8 V at 20 A. Drop?",
+            "answer": "Drop is 12.4 - 9.8 = 2.6 V across the bad path.",
+            "explanation": "Subtract load-side volts from bank volts. A 2.6 V drop at 20 A means serious heating."
+          }
+        ]
+      },
+      {
+        "id": "t5",
+        "title": "Open, short and high-resistance signatures",
+        "concept": "Three fault types cover most dead systems. An open circuit breaks the path. Current stops. Volts appear across the break. A short circuit joins positive to negative. Current surges. Fuses blow. High resistance is a partial break. Volts fall under load. Joints heat. Each type leaves a different signature.",
+        "example": "F4 blown twice suggests a short or overload. Volts fine at rest, collapsing loaded, suggests high resistance. Zero volts past one point suggests an open.",
+        "misconception": "Wrong idea: a blown fuse is the fault. A fuse blows for a reason. Find that reason before fitting a spare.",
+        "paysOffAt": "Pays off at checkpoint c3 and fault scenarios f1 and f2.",
+        "checkQuestions": [
+          {
+            "question": "F1 blows again at once. What type of fault is likely?",
+            "answer": "A short circuit or heavy overload downstream of F1.",
+            "explanation": "Fuses open on excess current. Refit only after the cause is found and fixed."
+          },
+          {
+            "question": "Volts drop hard only when FR-01 starts. Which signature?",
+            "answer": "High resistance, or a weak bank sagging under load.",
+            "explanation": "Current exposes resistance. Measure drop across each joint while the load runs."
+          }
+        ]
+      },
+      {
+        "id": "t6",
+        "title": "Intermittent faults come and go",
+        "concept": "Some faults appear, then vanish. Heat, vibration and load can trigger them. A loose terminal may pass in the morning. It may fail when hot or shaken. One good test cannot clear such a fault. Note when it fails. Test under the same load. Watch, wait and record. Honesty beats a false all-clear.",
+        "example": "L1 flickers when the door slams. That points to a loose joint. FR-01 fails only on hot afternoons. Heat or overload is suspect.",
+        "misconception": "Wrong idea: it works now, so it is fixed. Intermittent faults return. State what you could not reproduce.",
+        "paysOffAt": "Pays off at step s17, checkpoint c6 and the fault report.",
+        "checkQuestions": [
+          {
+            "question": "The fault will not show during your visit. What do you say?",
+            "answer": "Say you have not found it yet. Record when it happens.",
+            "explanation": "Honest words protect trust. Ask Mrs Ncube to note time, load and weather next time."
+          },
+          {
+            "question": "Why test an intermittent fault under the failing load?",
+            "answer": "Load, heat or vibration may trigger it. Rest tests miss it.",
+            "explanation": "Copy the failing conditions safely. Then measure while the symptom is present."
+          }
+        ]
+      },
+      {
+        "id": "t7",
+        "title": "One change, then prove the repair",
+        "concept": "Change one thing at a time. Then retest. If it works, that change mattered. Change three things and nobody knows. Proving means the same load, held steady. It also means no heat, smell or alarm. Write the root cause down. If you cannot prove it, say so plainly.",
+        "example": "You remake one terminal. Nothing else changes. FR-01 then runs, loaded volts hold. That proves the terminal was the fault.",
+        "misconception": "Wrong idea: it runs, so skip the retest readings. Running once is weak proof. Loaded readings make it strong.",
+        "paysOffAt": "Pays off at steps s15 and s16, and checkpoint c6.",
+        "checkQuestions": [
+          {
+            "question": "Why change only one thing at a time?",
+            "answer": "So the retest proves which change fixed the fault.",
+            "explanation": "Several changes hide the cause. The next fault then starts from zero knowledge."
+          },
+          {
+            "question": "What makes a repair proved, not just working?",
+            "answer": "Same load as the failure, steady volts, no heat or alarm.",
+            "explanation": "Copy the failing test. Record before and after readings side by side."
+          }
+        ]
+      }
+    ],
+    "readyGate": [
+      "Explain symptom versus cause with a Mrs Ncube example.",
+      "State the chain and test points T1, T2, T3 and T4.",
+      "Explain half-split and why the middle test comes first.",
+      "Work out the 2.6 V, 0.13 ohm and 52 W practice sums.",
+      "Tell open, short and high-resistance signatures apart.",
+      "Explain intermittent faults and honest not-found words.",
+      "State the hard limits: no bypass, no roof, no house wiring."
+    ]
+  },
+  "tools": [
+    {
+      "name": "Digital multimeter, DC volts",
+      "purpose": "Measure T1 to T4 volts, polarity and voltage drop.",
+      "alternatives": [
+        "Supervisor meter with sound leads"
+      ],
+      "ifMissing": "Stop. No meter means no fault-finding. Guessing is not testing."
+    },
+    {
+      "name": "DC clamp meter",
+      "purpose": "Measure load current without breaking the circuit.",
+      "alternatives": [
+        "I-01 display current, if supervisor agrees"
+      ],
+      "ifMissing": "Use display readings only if supervisor agrees. Record the method used."
+    },
+    {
+      "name": "Insulated hand tools",
+      "purpose": "Remake terminals and refit fuses with power isolated.",
+      "alternatives": [
+        "Supervisor tool set, checked before use"
+      ],
+      "ifMissing": "Stop. Bare tools near B-01 and B-02 can short the bank."
+    },
+    {
+      "name": "Panel covers",
+      "purpose": "Cover P-01 and P-02 before touching panel leads.",
+      "alternatives": [
+        "Opaque sheet fixed firmly, supervisor approved"
+      ],
+      "ifMissing": "Stop panel-lead work. Uncovered panels stay live in daylight."
+    },
+    {
+      "name": "Notebook and record sheet",
+      "purpose": "Hold the interview, plan, readings and fault report.",
+      "alternatives": [
+        "Printed pack record sheet and pencil"
+      ],
+      "ifMissing": "Stop and get paper. Unwritten readings get forgotten and disputed."
+    },
+    {
+      "name": "Torch",
+      "purpose": "Inspect terminals, fuse holders and heat marks closely.",
+      "alternatives": [
+        "Phone torch, if battery allows"
+      ],
+      "ifMissing": "Work only in good light. Missed heat marks hide root causes."
+    },
+    {
+      "name": "Labels and marker",
+      "purpose": "Tag seeded faults, test points and removed parts.",
+      "alternatives": [
+        "Tape flags written by hand"
+      ],
+      "ifMissing": "Tag parts another way. Untagged parts cause mix-ups and repeat faults."
+    }
+  ],
+  "materials": [
+    {
+      "name": "Practice rig: P-01, P-02 and C-02 MPPT",
+      "specification": "Labels read and recorded. C-02 manual states settings, limits and connection order.",
+      "alternatives": [],
+      "notes": "Supervisor seeds faults. Panels stay live in daylight.",
+      "ifMissing": "Stop. No labels or manual means no safe test order."
+    },
+    {
+      "name": "Battery bank B-01 and B-02, 120 Ah",
+      "specification": "Matched sealed lead-acid pair from job 5. Practice depth of discharge 50%, usable 720 Wh. No watering. Each lead fused: F2 and F3. Main lead F1.",
+      "alternatives": [],
+      "notes": "Bank terminals stay live even when isolated.",
+      "ifMissing": "Stop. Do not fault-find a bank you cannot identify."
+    },
+    {
+      "name": "Inverter I-01, 800 W, with manual",
+      "specification": "Label states continuous watts, surge, waveform and cut-off. Manual wins.",
+      "alternatives": [],
+      "notes": "Isolated practice loads only. No house wiring.",
+      "ifMissing": "Stop. Unknown I-01 limits make load tests unsafe."
+    },
+    {
+      "name": "Loads FR-01, L1 and L2",
+      "specification": "Labels read. FR-01 start surge known from job 6 sums.",
+      "alternatives": [
+        "Supervisor practice load of known watts"
+      ],
+      "notes": "Known loads only. The repair proof needs a known load.",
+      "ifMissing": "Stop load tests. Unknown loads cannot prove a repair."
+    },
+    {
+      "name": "Spare fuses F1, F2, F3 and F4",
+      "specification": "Practice values: F1 40 A, F2 50 A, F3 50 A, F4 100 A, lamp branch FL 3 A. Sums: F1 30 A x 1.25 = 37.5 A. F2 and F3: 78 A / 2 x 1.25 = 48.75 A each. F4: 78 A x 1.25 = 97.5 A. FL: 1.25 A x 1.25 = 1.56 A. Spares match fitted rating, DC rating at least 32 V DC practice, and stated interrupt rating. Manual values prevail. A bigger spare is never a repair.",
+      "alternatives": [],
+      "notes": "Fit only after root cause is found.",
+      "ifMissing": "Stop. Never bridge a holder or fit a bigger fuse."
+    },
+    {
+      "name": "Spare terminals, lugs and cable offcuts",
+      "specification": "Rated for the current. Matched to cable size on the rig.",
+      "alternatives": [],
+      "notes": "For remaking one proved bad joint only.",
+      "ifMissing": "Stop repair. A poor joint remade poorly fails again."
+    }
+  ],
+  "safety": {
+    "gate": [
+      "Theory ready gate passed. Job 6 complete. Supervisor present.",
+      "Practice rig only. No roof, house wiring, grid or board work.",
+      "Interview done. Written measurement plan agreed before touching.",
+      "P-01 and P-02 can be covered fully. Leads treated as live.",
+      "F1, F2, F3 and F4 ratings and positions confirmed.",
+      "Isolation order known from C-02 and I-01 manuals.",
+      "Work area dry, clear and well lit. Loads identified."
+    ],
+    "stopRules": [
+      "Stop for sparks, burning smell, hissing, smoke or hot parts.",
+      "Stop if any fuse blows more than once. Find the cause.",
+      "Stop if polarity is unsure at any terminal or test point.",
+      "Stop for damaged batteries, bare cable or melted insulation.",
+      "Stop if a manual or label needed for a test is missing.",
+      "Stop before any request to bypass F1, F2, F3 or F4.",
+      "Stop before roof, house wiring, grid or board work.",
+      "Stop if readings make no sense. Recheck meter and method."
+    ],
+    "ppe": [
+      "Safety glasses for battery, cable and terminal work.",
+      "Closed shoes. Jewellery and loose clothing away from terminals.",
+      "Gloves for bank and panel handling, as supervisor directs."
+    ]
+  },
+  "decisionGuide": {
+    "title": "Repair, replace or escalate: decide from evidence",
+    "intro": "Decide from readings, not hope. One proved fault, one change. Unknown means escalate, not guess.",
+    "rows": [
+      {
+        "condition": "Volts good at T3, dead at T4, F4 open",
+        "decision": "Find why F4 blew. Fix cause. Fit same-rating F4.",
+        "evidence": "T3 and T4 readings, F4 state, cause found and recorded."
+      },
+      {
+        "condition": "Drop across one joint is large under load",
+        "decision": "Isolate. Remake that joint. Retest under same load.",
+        "evidence": "Bank volts, load-side volts, current, drop and heat sums."
+      },
+      {
+        "condition": "C-02 setting does not suit B-01 and B-02 type",
+        "decision": "Correct setting per manual only. Supervisor confirms.",
+        "evidence": "Battery label type beside C-02 setting, before and after."
+      },
+      {
+        "condition": "Panel output low, shade or dirt present",
+        "decision": "Clean or unshade first. Retest before condemning panel.",
+        "evidence": "T1 readings before and after, shade and dirt noted."
+      },
+      {
+        "condition": "One battery rests far below its pair",
+        "decision": "Stop parallel use. Supervisor decides test or replace.",
+        "evidence": "B-01 and B-02 resting volts, separated safely, recorded."
+      },
+      {
+        "condition": "Load total beats I-01 800 W or surge limit",
+        "decision": "Remove load. Do not bypass or uprate protection.",
+        "evidence": "Load labels, running and start sums, I-01 label."
+      },
+      {
+        "condition": "Fault will not reproduce, readings all pass",
+        "decision": "Say not found yet. Agree watch-and-record plan.",
+        "evidence": "Tests done listed. Failing conditions noted for return visit."
+      },
+      {
+        "condition": "Heat, smell, damage or repeat fuse failure",
+        "decision": "Stop. Isolate. Escalate to supervisor at once.",
+        "evidence": "What was seen, smelled or measured, with times."
+      }
+    ],
+    "workedExample": [
+      "Practice figures only. Bank at T3 reads 12.4 V under load.",
+      "Load side at T4 reads 9.8 V at the same time.",
+      "Current through the bad terminal is 20 A, clamped.",
+      "Voltage drop is 12.4 - 9.8 = 2.6 V.",
+      "Resistance is 2.6 / 20 = 0.13 ohm.",
+      "Heat wasted is 2.6 x 20 = 52 W.",
+      "52 W in one small joint will cook it. Remake that joint.",
+      "Retest loaded. Drop should fall to near zero."
+    ],
+    "yourTurn": {
+      "question": "Practice figures: bank 12.6 V, load side 11.1 V, current 15 A. What are drop, resistance and heat?",
+      "answer": "Drop is 12.6 - 11.1 = 1.5 V. Resistance is 1.5 / 15 = 0.10 ohm. Heat is 1.5 x 15 = 22.5 W. Still far too much for one joint."
+    }
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Interview Mrs Ncube before touching anything",
+      "action": "Ask what stopped, when, and what changed before it.",
+      "detail": "Ask about new loads, weather, smells, sounds and timing. Write answers word for word. Do not touch kit yet.",
+      "expected": "Interview notes cover symptom, timing, changes, weather and loads.",
+      "ifNot": "Ask the missing questions now. Guessed history misleads every test.",
+      "hazard": false,
+      "checkpointId": "c1"
+    },
+    {
+      "id": "s2",
+      "title": "Inspect by eye, hands off",
+      "action": "Look, listen and smell. Touch nothing yet.",
+      "detail": "Check shade, dirt, loose covers, heat marks and damaged cable. Read labels. Note fuse holders and terminal covers.",
+      "expected": "Visible faults and label values are written down.",
+      "ifNot": "Stop for damage, heat marks or smell. Supervisor decides next step.",
+      "hazard": false,
+      "checkpointId": "c1"
+    },
+    {
+      "id": "s3",
+      "title": "Write the measurement plan",
+      "action": "Write test points, order and expected readings first.",
+      "detail": "Plan T3 first, then T1, T2 and T4. State loads off, then loaded. Supervisor agrees the plan before touching.",
+      "expected": "Written plan exists. Supervisor has agreed it.",
+      "ifNot": "Rewrite the plan. Random probing wastes time and risks shorts.",
+      "hazard": false,
+      "checkpointId": "c1"
+    },
+    {
+      "id": "s4",
+      "title": "Agree scope and diagnosis terms",
+      "action": "Agree test time, limits and what happens next.",
+      "detail": "Diagnosis time is charged even if no part is replaced. No prices are promised here. State rig-only scope clearly.",
+      "expected": "Mrs Ncube agrees terms and scope, or work stops.",
+      "ifNot": "Stop. Do not start unpaid or out-of-scope fault-finding.",
+      "hazard": false
+    },
+    {
+      "id": "s5",
+      "title": "Switch off loads and I-01",
+      "action": "Turn FR-01, L1, L2 and I-01 off. Unplug loads.",
+      "detail": "Follow the I-01 manual shutdown order. Keep plugs clear of house wiring. Nothing connects to the grid.",
+      "expected": "All loads off and unplugged. I-01 off.",
+      "ifNot": "Stop if I-01 will not switch off. Supervisor isolates it.",
+      "hazard": true,
+      "stopRule": "Stop for sparks, smell or heat. Move clear. Supervisor isolates.",
+      "checkpointId": "c2"
+    },
+    {
+      "id": "s6",
+      "title": "Cover panels and isolate the source",
+      "action": "Cover P-01 and P-02 fully. Isolate per C-02 manual.",
+      "detail": "Panels stay live in daylight, even covered leads need care. Follow manual order for PV and battery leads.",
+      "expected": "Panels covered. Source isolated in manual order.",
+      "ifNot": "Stop if covers slip or manual order is unclear. Ask supervisor.",
+      "hazard": true,
+      "stopRule": "Stop if panel leads spark or polarity is unsure. Cover and step back.",
+      "checkpointId": "c2"
+    },
+    {
+      "id": "s7",
+      "title": "Prove isolation, respect live bank terminals",
+      "action": "Prove test points dead where isolation should make them dead.",
+      "detail": "B-01 and B-02 terminals stay live. F2 and F3 guard each battery lead. Treat busbars as live until proved otherwise.",
+      "expected": "Isolated points proved dead. Live points named aloud.",
+      "ifNot": "Stop. Recheck isolation order with supervisor before any hand work.",
+      "hazard": true,
+      "stopRule": "Stop if a point meant dead reads live. Hands off. Supervisor checks.",
+      "warning": "Isolated does not mean the bank is dead. Battery terminals stay live.",
+      "checkpointId": "c2"
+    },
+    {
+      "id": "s8",
+      "title": "Supervisor seeds the first fault round",
+      "action": "Supervisor seeds one fault. State the symptom aloud.",
+      "detail": "You do not watch the seeding. Treat it as Mrs Ncube's dead system. Follow your written plan, not hunches.",
+      "expected": "Symptom stated. Plan ready. Supervisor watching.",
+      "ifNot": "Restate symptom and plan. Do not start probing without both.",
+      "hazard": false,
+      "checkpointId": "c3"
+    },
+    {
+      "id": "s9",
+      "title": "Measure the middle: bank at T3",
+      "action": "Measure bank volts at T3 busbars, loads off then on.",
+      "detail": "T3 splits the chain. Good volts clear panels, C-02 and bank. Low volts blame source side or bank.",
+      "expected": "T3 resting and loaded volts recorded with load state.",
+      "ifNot": "Check meter range and probe contact. Then follow plan to T1.",
+      "hazard": true,
+      "stopRule": "Stop for sparks or hot terminals at the busbars. Isolate first.",
+      "checkpointId": "c3"
+    },
+    {
+      "id": "s10",
+      "title": "Measure source side at T1 and T2",
+      "action": "Measure PV volts at T1. Measure C-02 battery volts at T2.",
+      "detail": "Note PV + and PV - polarity. Note Batt + and Batt - polarity. Compare T2 with T3 across F1.",
+      "expected": "T1 and T2 readings recorded. F1 path judged from evidence.",
+      "ifNot": "Cover panels before touching PV leads. Recheck polarity marks.",
+      "hazard": true,
+      "stopRule": "Stop if PV polarity reads reversed. Cover panels. Supervisor checks.",
+      "checkpointId": "c3"
+    },
+    {
+      "id": "s11",
+      "title": "Measure load side at T4",
+      "action": "Measure DC volts at I-01 input, T4, off then loaded.",
+      "detail": "Note DC + and DC - polarity. Compare T4 with T3 across F4. A gap under load means resistance or F4 trouble.",
+      "expected": "T4 resting and loaded volts recorded with current.",
+      "ifNot": "Check F4 state only after isolation. Never bridge F4 to test.",
+      "hazard": true,
+      "stopRule": "Stop if F4 holder is hot or melted. Isolate. Escalate at once.",
+      "checkpointId": "c3"
+    },
+    {
+      "id": "s12",
+      "title": "Test voltage drop across the suspect joint",
+      "action": "Measure drop across the suspect joint under load.",
+      "detail": "Practice example: 12.4 V bank, 9.8 V load side, 20 A. Drop 2.6 V. Resistance 0.13 ohm. Heat 52 W.",
+      "expected": "Drop, current, resistance and heat sums recorded.",
+      "ifNot": "Reduce load if joint heats fast. Isolate before touching it.",
+      "hazard": true,
+      "stopRule": "Stop if the joint smokes or smells. Switch load off. Isolate.",
+      "warning": "A hot joint under load is wasting watts as heat. Do not grab it.",
+      "checkpointId": "c4"
+    },
+    {
+      "id": "s13",
+      "title": "Narrow the fault to one part",
+      "action": "State the one suspect part and the evidence for it.",
+      "detail": "Rule out cleared sections aloud. Name what each reading proved. If evidence is thin, plan one more test.",
+      "expected": "One suspect named, with readings that point there.",
+      "ifNot": "Do not swap parts yet. Add the test that separates suspects.",
+      "hazard": false,
+      "checkpointId": "c5"
+    },
+    {
+      "id": "s14",
+      "title": "Decide repair, replace or escalate",
+      "action": "Use the decision guide. Agree the one change.",
+      "detail": "Repair a joint, correct a setting, or replace a proved part. Refuse any bypass of protection, firmly and politely.",
+      "expected": "Decision recorded with evidence. Supervisor agrees it.",
+      "ifNot": "Escalate. Unknown faults do not get guessed parts.",
+      "hazard": false,
+      "checkpointId": "c5"
+    },
+    {
+      "id": "s15",
+      "title": "Make one change only",
+      "action": "Isolate, then make the one agreed change.",
+      "detail": "Remake one joint, fit one same-rating fuse, or correct one setting. Change nothing else. Tag removed parts.",
+      "expected": "One change made. Nothing else altered. Rig ready to retest.",
+      "ifNot": "Stop and record what changed. Extra changes spoil the proof.",
+      "hazard": true,
+      "stopRule": "Stop if isolation is lost or polarity is unsure. Re-isolate first.",
+      "checkpointId": "c5"
+    },
+    {
+      "id": "s16",
+      "title": "Retest under the same load",
+      "action": "Restore power in manual order. Run the failing load.",
+      "detail": "Copy the failing conditions. Record T3, T4, current and drop. Watch for heat, smell, alarm or trip.",
+      "expected": "Load runs steady. Loaded volts hold. No heat or alarm.",
+      "ifNot": "Switch off. Fault not proved fixed. Return to the plan.",
+      "hazard": true,
+      "stopRule": "Stop for trip, heat or smell on retest. Isolate. Escalate.",
+      "checkpointId": "c6"
+    },
+    {
+      "id": "s17",
+      "title": "Repeat with a new seeded fault round",
+      "action": "Supervisor seeds a new fault. Start again from interview.",
+      "detail": "New symptom, new plan, same order. Interview, isolate, half-split, one change, retest. Note intermittent behaviour honestly.",
+      "expected": "Second round worked in order, evidence recorded.",
+      "ifNot": "Slow down. Restart from symptom and written plan.",
+      "hazard": false,
+      "checkpointId": "c6"
+    },
+    {
+      "id": "s18",
+      "title": "Write the fault report and hand over",
+      "action": "Write root cause, readings, change and retest result.",
+      "detail": "State what the test cannot prove. Leave rig safe. Check kit back in. Hand report to supervisor.",
+      "expected": "Report complete and signed. Rig safe. Limits stated.",
+      "ifNot": "Finish the report now. Memory fades. Records protect everyone.",
+      "hazard": false,
+      "checkpointId": "c6"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "c1",
+      "title": "Interview and written plan complete",
+      "howToMeasure": "Read interview notes aloud. Show the written measurement plan.",
+      "expected": "Symptom, timing, changes, weather and new loads recorded. Plan names T1 to T4 in order.",
+      "branches": [
+        {
+          "ifYouRead": "Customer story has gaps or clashes",
+          "likelyCause": "Questions missed, or memory is unsure",
+          "checkNext": "Ask again, kindly. Record unsure answers as unsure.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Plan jumps straight to part-swapping",
+          "likelyCause": "No evidence gathered yet",
+          "checkNext": "Rewrite plan: interview, inspect, isolate, half-split.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "New load or storm matches the failure time",
+          "likelyCause": "Change likely caused the fault",
+          "checkNext": "Test overload or drained bank first in the plan.",
+          "stop": false
+        }
+      ],
+      "passCriteria": [
+        "Asks about timing, changes, weather and new loads",
+        "Writes plan before touching any kit",
+        "States symptom without naming a guessed cause"
+      ],
+      "commonFailures": [
+        "Touching kit before interviewing",
+        "Planning tests around a guessed part"
+      ],
+      "remediation": "First practise the interview on a partner. Then retry checkpoint c1 with a new story.",
+      "evidenceRecord": "Interview notes and written plan on the record sheet, signed."
+    },
+    {
+      "id": "c2",
+      "title": "Safe isolation proved before hand work",
+      "howToMeasure": "Follow manual orders. Meter-prove isolated points. Name live points.",
+      "expected": "Loads off, I-01 off, panels covered. Isolated points dead. Bank terminals named live.",
+      "branches": [
+        {
+          "ifYouRead": "Point meant dead still reads live",
+          "likelyCause": "Wrong order, or backfeed path present",
+          "checkNext": "Hands off. Supervisor rechecks isolation order.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Panel covers slip or tear",
+          "likelyCause": "Panels live again in daylight",
+          "checkNext": "Refit covers firmly before touching PV leads.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Fuse holder hot, melted or damaged",
+          "likelyCause": "Past overload or high resistance heating",
+          "checkNext": "Isolate. Do not refit fuse. Escalate to supervisor.",
+          "stop": true
+        }
+      ],
+      "passCriteria": [
+        "Isolates in manual order without prompting",
+        "Proves dead points with the meter",
+        "Names B-01 and B-02 terminals as still live"
+      ],
+      "commonFailures": [
+        "Calling the whole rig dead after isolation",
+        "Touching PV leads with panels uncovered"
+      ],
+      "remediation": "First practise isolation order on the dead rig. Then retry checkpoint c2 supervised.",
+      "evidenceRecord": "Isolation state and live points written on the record sheet."
+    },
+    {
+      "id": "c3",
+      "title": "Half-split readings locate the fault area",
+      "howToMeasure": "Measure T3 first, then T1, T2 and T4. Record load state each time.",
+      "expected": "Readings clear half the chain each time. Fault area named from evidence.",
+      "branches": [
+        {
+          "ifYouRead": "T3 good, T4 dead or collapsing",
+          "likelyCause": "F4 open, or high resistance to I-01",
+          "checkNext": "Isolate. Check F4 and drop across each joint.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "T1 good, T2 good, T3 low",
+          "likelyCause": "F1 path fault, or bank dragging down",
+          "checkNext": "Compare T2 with T3 loaded. Check F1 after isolation.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "T1 low in good sun, panels clean",
+          "likelyCause": "Panel, string joint or C-02 input fault",
+          "checkNext": "Test each panel safely per manual. Escalate if unsure.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Readings jump or make no sense",
+          "likelyCause": "Poor probe contact, wrong range, intermittent fault",
+          "checkNext": "Recheck meter and contact. Repeat under steady load.",
+          "stop": false
+        }
+      ],
+      "passCriteria": [
+        "Tests T3 before chasing ends of the chain",
+        "Records polarity and load state with each reading",
+        "Clears sections aloud from readings, not hunches"
+      ],
+      "commonFailures": [
+        "Probing at random without the plan",
+        "Trusting resting volts with no load test"
+      ],
+      "remediation": "First practise half-split on seeded faults. Then retry checkpoint c3 supervised.",
+      "evidenceRecord": "T1, T2, T3 and T4 readings table on the record sheet."
+    },
+    {
+      "id": "c4",
+      "title": "Loaded voltage drop proves the bad joint",
+      "howToMeasure": "Clamp current. Measure volts each side of suspect joint, loaded.",
+      "expected": "Practice: drop 2.6 V at 20 A. Resistance 0.13 ohm. Heat 52 W. Joint condemned by sums.",
+      "branches": [
+        {
+          "ifYouRead": "Drop large, joint hot under load",
+          "likelyCause": "High resistance: loose, corroded or damaged joint",
+          "checkNext": "Isolate. Remake joint. Retest under same load.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Drop near zero, load still fails",
+          "likelyCause": "Fault sits elsewhere, not this joint",
+          "checkNext": "Move probes to next joint. Keep half-splitting.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Drop grows as joint heats",
+          "likelyCause": "Resistance rising with heat, fault worsening",
+          "checkNext": "Switch load off. Isolate. Do not keep cooking it.",
+          "stop": true
+        }
+      ],
+      "passCriteria": [
+        "Measures drop under load, not at rest",
+        "Works out 2.6 V, 0.13 ohm and 52 W sums",
+        "Refuses to grab a hot joint by hand"
+      ],
+      "commonFailures": [
+        "Testing drop with load switched off",
+        "Calling small resting volts a proved path"
+      ],
+      "remediation": "First practise drop sums with practice figures. Then retry checkpoint c4 loaded.",
+      "evidenceRecord": "Drop, current, resistance and heat sums on the record sheet."
+    },
+    {
+      "id": "c5",
+      "title": "Repair decision from evidence, one change",
+      "howToMeasure": "State suspect, evidence and decision guide row used.",
+      "expected": "One change agreed: repair, replace, correct setting, or escalate.",
+      "branches": [
+        {
+          "ifYouRead": "Evidence points two ways",
+          "likelyCause": "Tests so far cannot separate suspects",
+          "checkNext": "Plan one separating test. Do not swap parts yet.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Customer asks to bypass protection",
+          "likelyCause": "Pressure to bridge F1 or F4",
+          "checkNext": "Refuse firmly. Explain fire risk. Escalate if pressed.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Part proved faulty, no spare available",
+          "likelyCause": "Repair cannot finish safely today",
+          "checkNext": "Make safe, record, agree return plan with supervisor.",
+          "stop": false
+        }
+      ],
+      "passCriteria": [
+        "Names one suspect with supporting readings",
+        "Refuses bypass requests without hesitation",
+        "Changes one thing only, tags removed parts"
+      ],
+      "commonFailures": [
+        "Swapping parts until something works",
+        "Fitting a bigger fuse to stop blowing"
+      ],
+      "remediation": "First practise decision rows on fault cards. Then retry checkpoint c5 supervised.",
+      "evidenceRecord": "Decision, evidence and one change written on the record sheet."
+    },
+    {
+      "id": "c6",
+      "title": "Retest under load and fault report",
+      "howToMeasure": "Restore in manual order. Run failing load. Record T3 and T4.",
+      "expected": "Load steady, volts hold, no heat or alarm. Report states root cause or not-found.",
+      "branches": [
+        {
+          "ifYouRead": "Fault returns under same load",
+          "likelyCause": "Root cause missed, or second fault present",
+          "checkNext": "Switch off. Reopen plan. State not fixed yet.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Fault will not reproduce on retest",
+          "likelyCause": "Intermittent fault, conditions differ",
+          "checkNext": "Record conditions. Agree watch-and-record plan.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "Heat, smell or trip on retest",
+          "likelyCause": "Repair failed, or overload remains",
+          "checkNext": "Isolate at once. Escalate to supervisor.",
+          "stop": true
+        }
+      ],
+      "passCriteria": [
+        "Retests under the same load that failed",
+        "Records before and after readings side by side",
+        "States what the test cannot prove, honestly"
+      ],
+      "commonFailures": [
+        "Declaring fixed after one resting reading",
+        "Hiding a not-found result from the customer"
+      ],
+      "remediation": "First practise loaded retests on seeded rounds. Then retry checkpoint c6.",
+      "evidenceRecord": "Retest readings and fault report, signed by supervisor."
+    }
+  ],
+  "faultScenarios": [
+    {
+      "id": "f1",
+      "title": "Blown fuse, root cause not yet found",
+      "symptom": "System dead. F4 or F1 is open. No obvious damage shows.",
+      "safetyFirst": "Switch loads and I-01 off. Do not refit a fuse yet. Never bridge the holder.",
+      "testOrder": [
+        "Interview: new loads, smells, timing of failure.",
+        "Inspect cable runs for pinch, chafe and heat marks.",
+        "Half-split T3 and T4 to place the open point.",
+        "Check load sums against I-01 800 W and surge.",
+        "Fit same-rating fuse only after cause is fixed."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Short circuit downstream",
+          "evidence": "Cable damage, repeat instant blowing"
+        },
+        {
+          "cause": "Overload from added loads",
+          "evidence": "Load sum beats I-01 or fuse rating"
+        },
+        {
+          "cause": "Hot, loose holder heating the fuse",
+          "evidence": "Heat marks, drop across holder loaded"
+        }
+      ],
+      "fix": "Fix the cause first. Remake damaged cable or joint isolated. Fit same rating, DC and interrupt ratings matched.",
+      "proveFixed": "Same load runs steady. Fuse holds. No heat at holder. Readings recorded.",
+      "escalateIf": "Fuse blows again, cause stays hidden, or cable damage is widespread."
+    },
+    {
+      "id": "f2",
+      "title": "High-resistance terminal, volts collapse under load",
+      "symptom": "Resting volts look fine. I-01 trips when FR-01 starts.",
+      "safetyFirst": "Switch FR-01 off. Do not grab hot terminals. Let joints cool.",
+      "testOrder": [
+        "Measure T3 and T4 resting, then under load.",
+        "Clamp current while the load runs.",
+        "Measure drop across each joint in the path.",
+        "Work out resistance and heat from practice sums.",
+        "Isolate, remake the one bad joint, retest loaded."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Loose or corroded terminal",
+          "evidence": "Large drop at one joint, heat marks"
+        },
+        {
+          "cause": "Damaged lug or crushed cable strands",
+          "evidence": "Drop along cable, visible damage"
+        },
+        {
+          "cause": "Weak bank sagging under load",
+          "evidence": "T3 itself collapses, joints show small drops"
+        }
+      ],
+      "fix": "Isolate. Clean and remake the proved joint with rated parts. Change nothing else.",
+      "proveFixed": "Drop falls to near zero loaded. FR-01 starts cleanly. No joint heats.",
+      "escalateIf": "Drop stays large after remake, or bank itself collapses under load."
+    },
+    {
+      "id": "f3",
+      "title": "Controller set for the wrong battery type",
+      "symptom": "Bank never fills, or C-02 stops charging too early or late.",
+      "safetyFirst": "Do not change settings by guessing. Read B-01 and B-02 labels first.",
+      "testOrder": [
+        "Read battery type and limits from labels and manual.",
+        "Read C-02 setting without changing it. Record both.",
+        "Measure T1, T2 and T3 in good sun, loads off.",
+        "Compare charging behaviour with C-02 manual words.",
+        "Correct setting per manual only, supervisor confirms."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Wrong battery type selected in C-02",
+          "evidence": "Setting clashes with battery label type"
+        },
+        {
+          "cause": "Weak panel input starving C-02",
+          "evidence": "T1 low in good sun, panels clean"
+        },
+        {
+          "cause": "Bank fault dragging charge down",
+          "evidence": "One battery rests far below its pair"
+        }
+      ],
+      "fix": "Set C-02 for the labelled battery type, per manual. Record before and after.",
+      "proveFixed": "Charging follows manual behaviour. T3 rises as expected. Setting recorded.",
+      "escalateIf": "Setting already correct, or charging still wrong after correction."
+    },
+    {
+      "id": "f4",
+      "title": "Shaded or dirty panel, or failed panel",
+      "symptom": "Charging is weak. Bank falls behind day after day.",
+      "safetyFirst": "Cover panels before touching PV leads. Treat leads as live in daylight.",
+      "testOrder": [
+        "Interview: shade changes, dust, storms, new building work.",
+        "Inspect P-01 and P-02 for shade, dirt and damage.",
+        "Measure T1 in good sun, note shade at that hour.",
+        "Clean or unshade first, if supervisor agrees it is safe.",
+        "Retest T1. Test each panel per manual if still low."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Shade or dirt cutting output",
+          "evidence": "Output jumps after cleaning or shade moves"
+        },
+        {
+          "cause": "Loose or corroded string joint",
+          "evidence": "Volts present, current weak, joint drop loaded"
+        },
+        {
+          "cause": "Failed panel in the string",
+          "evidence": "One panel tests low alone, per manual"
+        }
+      ],
+      "fix": "Clean, unshade or remake the proved joint. Replace a panel only on proved test evidence.",
+      "proveFixed": "T1 and charging recover in similar sun. Before and after readings recorded.",
+      "escalateIf": "Output stays low with clean, unshaded panels and sound joints."
+    },
+    {
+      "id": "f5",
+      "title": "One weak battery dragging the parallel pair",
+      "symptom": "Bank volts fall fast. L1 and L2 dim early each evening.",
+      "safetyFirst": "Isolate before separating B-01 and B-02. F2 and F3 stay respected.",
+      "testOrder": [
+        "Interview: age, deep discharge, long cloudy spells.",
+        "Measure T3 resting and under a known load.",
+        "Check F2, F3 and each battery lead drop loaded.",
+        "Separate pair safely per supervisor method. Rest both.",
+        "Compare B-01 and B-02 resting volts side by side."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "One weak battery in the pair",
+          "evidence": "Resting volts far apart after separation"
+        },
+        {
+          "cause": "High resistance in one battery lead",
+          "evidence": "Drop across F2 or F3 lead under load"
+        },
+        {
+          "cause": "Bank simply undercharged",
+          "evidence": "Both rest low together, charging weak at T1"
+        }
+      ],
+      "fix": "Supervisor decides charge, test or replace. Do not rejoin a proved weak battery.",
+      "proveFixed": "Pair rests close together, or weak unit removed. Loaded T3 holds steady.",
+      "escalateIf": "Volts stay far apart, battery is swollen, hot or leaking."
+    },
+    {
+      "id": "f6",
+      "title": "Inverter overload from a new load",
+      "symptom": "I-01 trips since a new appliance arrived. Lights worked before.",
+      "safetyFirst": "Switch the new load off. Do not keep restarting I-01 into overload.",
+      "testOrder": [
+        "Interview: what arrived, when trips started.",
+        "Read every load label. Sum running watts.",
+        "Add FR-01 start surge from job 6 sums.",
+        "Compare totals with I-01 800 W and surge label.",
+        "Retest with agreed loads only, current clamped."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Running total beats 800 W",
+          "evidence": "Label sum exceeds I-01 continuous rating"
+        },
+        {
+          "cause": "Start surge beats surge limit",
+          "evidence": "Trips at FR-01 start, runs otherwise"
+        },
+        {
+          "cause": "Weak bank sagging, not true overload",
+          "evidence": "T4 collapses, load sum inside ratings"
+        }
+      ],
+      "fix": "Remove or reschedule loads. Never bypass F4 or uprate protection to cope.",
+      "proveFixed": "Agreed loads run steady. Current and T4 recorded. Limits explained.",
+      "escalateIf": "Trips continue inside ratings, with bank and joints proved sound."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "mistake": "Swapping parts until it works",
+      "whyItMatters": "Costly, slow, and root cause can stay hidden.",
+      "doInstead": "Gather evidence. Half-split. Change one proved part."
+    },
+    {
+      "mistake": "Refitting a fuse with no cause found",
+      "whyItMatters": "The new fuse blows, or cable burns instead.",
+      "doInstead": "Find why it blew. Fix cause. Fit same rating."
+    },
+    {
+      "mistake": "Trusting resting volts as proof",
+      "whyItMatters": "Bad joints pass meter volts, then collapse loaded.",
+      "doInstead": "Test under load. Measure drop across suspect joints."
+    },
+    {
+      "mistake": "Skipping the customer interview",
+      "whyItMatters": "New loads and weather often explain the fault.",
+      "doInstead": "Ask what changed, when, and what the weather did."
+    },
+    {
+      "mistake": "Changing three things at once",
+      "whyItMatters": "Nobody learns which change fixed it.",
+      "doInstead": "One change, then retest under the same load."
+    },
+    {
+      "mistake": "Condemning a panel before cleaning it",
+      "whyItMatters": "Dirt and shade mimic panel failure cheaply.",
+      "doInstead": "Clean, unshade, retest T1 before condemning P-01."
+    },
+    {
+      "mistake": "Calling an intermittent fault fixed",
+      "whyItMatters": "It returns when heat, load or vibration returns.",
+      "doInstead": "Say not found yet. Record failing conditions."
+    },
+    {
+      "mistake": "Bypassing protection under pressure",
+      "whyItMatters": "Unfused bank current can melt cable and start fire.",
+      "doInstead": "Refuse. Explain risk. Escalate to supervisor."
+    }
+  ],
+  "practiceVariation": {
+    "title": "Seeded fault relay on the rig",
+    "task": "Supervisor seeds one fault per round. Rounds cover fuse, joint, setting, panel, battery and overload. Each round starts with interview and written plan. Finish each round with loaded retest and report lines.",
+    "successLooksLike": "Each round names symptom, evidence, one change and retest. Not-found rounds are reported honestly. No round ends with a bypass or guessed part."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "capture": "Interview notes and written measurement plan",
+      "why": "Proves evidence came before touching kit",
+      "artefact": "Record sheet interview and plan fields, signed",
+      "withoutCamera": "Handwritten notes read back to supervisor and signed."
+    },
+    {
+      "id": "e2",
+      "capture": "Half-split readings at T1, T2, T3 and T4",
+      "why": "Shows how the fault area was narrowed",
+      "artefact": "Readings table with load state and polarity",
+      "withoutCamera": "Table copied in ink, each reading initialled."
+    },
+    {
+      "id": "e3",
+      "capture": "Loaded drop sums: 2.6 V, 0.13 ohm, 52 W",
+      "why": "Proves high resistance with numbers, not opinion",
+      "artefact": "Drop, current, resistance and heat sums recorded",
+      "withoutCamera": "Sums written out step by step on paper."
+    },
+    {
+      "id": "e4",
+      "capture": "One change made, removed part tagged",
+      "why": "Proves what was altered and why",
+      "artefact": "Change record with tagged part label noted",
+      "withoutCamera": "Tag tied to part, change written and signed."
+    },
+    {
+      "id": "e5",
+      "capture": "Loaded retest readings after repair",
+      "why": "Proves repair under the failing load",
+      "artefact": "T3, T4, current and load state after repair",
+      "withoutCamera": "Before and after readings side by side in ink."
+    },
+    {
+      "id": "e6",
+      "capture": "Fault report with root cause or not-found",
+      "why": "Honest record for customer and next technician",
+      "artefact": "Signed fault report handed to supervisor",
+      "withoutCamera": "Paper report is the artefact. No camera needed."
+    }
+  ],
+  "signOff": {
+    "level": "supervised",
+    "statement": "Target level: supervised. Learner explains theory first, then fault-finds seeded rig faults under supervision. Sign-off needs assessor name, date and result. Roof, house wiring, grid and bypass work are not included.",
+    "assessorChecks": [
+      "Explains symptom, cause and half-split without prompting",
+      "Interviews and writes a plan before touching kit",
+      "Isolates safely and names live bank terminals",
+      "Half-splits T1 to T4 in a safe, planned order",
+      "Works out 2.6 V, 0.13 ohm and 52 W drop sums",
+      "Changes one thing only, refuses any bypass",
+      "Proves repair under the same load, records readings",
+      "Reports not-found honestly, states scope limits"
+    ]
+  },
+  "review": {
+    "status": "needs-practitioner-review",
+    "note": "Draft for practitioner review before learner use. Confirm seeded fault methods, isolation wording, drop sums and scope limits on real kit. No prices, brands or regulation claims are made. Ready for Shona/Ndebele translation review — not yet translated.",
+    "confirmItems": [
+      "Seeded fault rounds are safe and repeatable on training kit",
+      "T1 to T4 test point positions suit the real rig layout",
+      "2.6 V, 0.13 ohm and 52 W practice sums teach drop clearly",
+      "Isolation order wording covers C-02 and I-01 manual variants",
+      "Weak battery separation method is safe for learners",
+      "Diagnosis charging script is fair, with no prices promised",
+      "Glossary ready for translation review, not yet translated"
+    ]
+  },
+  "offlineNotes": [
+    "Download or print this pack before the session.",
+    "Photograph labels and manual pages while kit is present.",
+    "Paper records count as evidence without signal or phone power."
+  ],
+  "glossary": [
+    {
+      "term": "symptom",
+      "plainMeaning": "What the customer sees, like dead lights. Not yet a cause.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "half-split",
+      "plainMeaning": "Testing the middle of a chain to clear half at once.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "open circuit",
+      "plainMeaning": "A break in the path. Current stops flowing.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "short circuit",
+      "plainMeaning": "Positive joined to negative. Current surges, fuses blow.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "high resistance",
+      "plainMeaning": "A poor joint that steals volts and makes heat under load.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "intermittent",
+      "plainMeaning": "A fault that comes and goes with heat, load or vibration.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "root cause",
+      "plainMeaning": "The real reason the fault happened, proved by tests.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "voltage drop",
+      "plainMeaning": "Volts lost across a cable, fuse or joint under load.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "isolation",
+      "plainMeaning": "Switching off and separating kit so work is safe.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "prove it",
+      "plainMeaning": "Retest under the failing load and record the readings.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "evidence",
+      "plainMeaning": "Readings and facts that point to one cause.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "test point",
+      "plainMeaning": "A named place to measure, like T3 at the bank.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "seeded fault",
+      "plainMeaning": "A fault set by a supervisor for safe practice.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "load test",
+      "plainMeaning": "Testing while real current flows, not just at rest.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "blown fuse",
+      "plainMeaning": "A fuse that opened on excess current. Find why first.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "d1",
+      "kind": "fault-half-split",
+      "title": "Half-split chain: panels to loads, T1 to T4",
+      "caption": "Chain: Panels P-01+P-02 -> C-02 -> bank B-01+B-02 -> I-01 -> loads. Test points T1, T2, T3 and T4 sit along the chain. F1 and F4 fuse symbols guard the bank leads. Labels read PV +, PV -, Batt +, Batt -, DC + and DC -.",
+      "altText": "Chain left to right: Panels P-01+P-02 -> C-02 -> bank B-01+B-02 -> I-01 -> loads FR-01, L1 and L2. T1 sits at C-02 PV + and PV - terminals. T2 sits at C-02 Batt + and Batt - terminals. F1 fuse symbol sits between C-02 and the bank. T3 sits at bank B-01+B-02 busbars. F4 fuse symbol sits between bank and I-01. T4 sits at I-01 DC + and DC - input. Labels read PV +, PV -, Batt +, Batt -, DC + and DC -."
+    }
+  ]
+}

@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#f4f2ec" />
+    <meta name="theme-color" content="#14202e" />
     <meta name="color-scheme" content="light" />
     <meta name="description" content="Vector is an offline-first technical engineering learning platform for practical electrical fault-finding and competency development." />
     <title>Vector — Technical Learning Platform</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/ibm-plex-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- System font stack only (docs/DESIGN_SYSTEM.md): no webfont
+         download, no data cost, identical offline. -->
   </head>
   <body>
     <a class="skip-link" href="#view">Skip to content</a>
@@ -27,14 +27,11 @@
           <div class="topbar-spacer"></div>
           <button class="topbar-search" id="openSearch" type="button" aria-label="Search" aria-haspopup="dialog" aria-controls="commandPalette">
             <span data-nav-icon="search"></span>
-            <span class="grow">Search courses, lessons, labs…</span>
+            <span class="grow">Search jobs…</span>
             <span class="mono small muted">Ctrl K</span>
           </button>
           <div class="topbar-actions">
             <span class="badge badge-neutral" id="offlinePill" style="margin-right:4px"><span class="dot"></span>Online</span>
-            <button class="workspace-chip" id="workspaceChip" type="button" aria-haspopup="menu" aria-controls="workspaceMenu" title="Switch between the learner and staff workspaces">
-              <span class="mono" id="workspaceChipLabel">Learner</span>
-            </button>
             <button class="icon-btn" id="notificationButton" type="button" aria-label="Notifications and alerts" aria-haspopup="menu" aria-controls="notificationMenu" aria-expanded="false">
               <span data-nav-icon="bell"></span>
             </button>
@@ -44,10 +41,6 @@
               </button>
               <div class="user-menu" id="userMenu" role="menu" hidden>
                 <div class="menu-header">Learner Account</div>
-                <button class="menu-item" type="button" data-route="#/profile">Personal profile</button>
-                <button class="menu-item" type="button" data-route="#/settings">Preferences</button>
-                <button class="menu-item" type="button" data-route="#/notes">Reading notes</button>
-                <div class="menu-separator"></div>
                 <button class="menu-item" type="button" id="resetProgress">Reset local progress</button>
               </div>
             </div>
@@ -61,19 +54,6 @@
         <nav class="bottom-nav" id="bottomNav" aria-label="Primary navigation">
           <span class="bottom-nav-indicator" id="bottomNavIndicator" aria-hidden="true"></span>
         </nav>
-
-        <!-- Workspace switch. The learner workspace is the default; the staff
-             workspace reveals the authoring and review tools and the internal
-             programme structure. -->
-        <div class="user-menu workspace-menu" id="workspaceMenu" role="menu" hidden>
-          <div class="menu-header">Workspace</div>
-          <button class="menu-item" type="button" data-audience-choice="learner">
-            <strong>Learner</strong><br /><span class="small muted">Courses, practice and assessment</span>
-          </button>
-          <button class="menu-item" type="button" data-audience-choice="staff">
-            <strong>Staff</strong><br /><span class="small muted">Authoring, review and programme structure</span>
-          </button>
-        </div>
 
         <main class="content" id="view">
           <section class="page" aria-label="Vector learning workspace">
@@ -116,14 +96,8 @@
         </div>
         <nav class="sheet-list" id="moreSheetList" aria-label="All destinations"></nav>
         <div class="sheet-footer">
-          <div class="sheet-footer-head">
-            <span class="small muted">Workspace</span>
-            <button class="workspace-chip" id="workspaceSheetChip" type="button" aria-haspopup="menu" aria-controls="workspaceMenu">
-              <span class="mono" id="workspaceSheetLabel">Learner</span>
-            </button>
-          </div>
           <div class="sheet-progress">
-            <span class="small muted">Your learning · activities complete</span>
+            <span class="small muted">Solar Installer jobs complete</span>
             <strong id="sheetProgress">0 / 0</strong>
           </div>
           <p class="small muted sheet-foot-note">Content is stored on this device. Vector keeps working without a connection.</p>

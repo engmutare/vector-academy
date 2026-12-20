@@ -1,0 +1,1490 @@
+{
+  "canDoAfter": [
+    "Explain series and parallel before touching kit",
+    "Work out string Voc and controller margin from labels",
+    "Judge whether two batteries may go in parallel, or stop",
+    "Build a fused parallel bank with equal leads to busbars",
+    "Make and prove a series MC4 string safely",
+    "Size the main battery cable and prove voltage drop",
+    "Diagnose string, bank and connector faults in safe order",
+    "Shut down safely, record evidence and state scope limits"
+  ],
+  "checkpoints": [
+    {
+      "branches": [
+        {
+          "checkNext": "Stop. Change panels or controller. Record rejection.",
+          "ifYouRead": "Corrected Voc too close to C-02 limit",
+          "likelyCause": "Cold bright light could exceed the limit.",
+          "stop": true
+        },
+        {
+          "checkNext": "Stop. Supervisor rematches the whole set.",
+          "ifYouRead": "Panel or battery labels do not match the plan",
+          "likelyCause": "Wrong kit issued, or labels misread.",
+          "stop": true
+        },
+        {
+          "checkNext": "Stop. Get labelled parts or correct manual.",
+          "ifYouRead": "Label missing, faded or unreadable",
+          "likelyCause": "Matching cannot be proved.",
+          "stop": true
+        },
+        {
+          "checkNext": "Record values. Continue to mounting.",
+          "ifYouRead": "All rows pass with clear margin",
+          "likelyCause": "Set suits this series and parallel rig.",
+          "stop": false
+        }
+      ],
+      "commonFailures": [
+        "Using Vmp instead of corrected string Voc",
+        "Treating unknown limits as acceptable"
+      ],
+      "evidenceRecord": "Matching rows with values, margin and supervisor agreement.",
+      "expected": "Every decision row passes with recorded values. Unknown means stop.",
+      "howToMeasure": "Complete decision guide from labels and manuals. Supervisor checks values, not verbal summary.",
+      "id": "c1",
+      "passCriteria": [
+        "Corrected Voc 51.6 V and margin 23.4 V recorded",
+        "String current checked against each named C-02 limit",
+        "Battery match and charge limit rows pass"
+      ],
+      "remediation": "Practise this checkpoint again: redo decision guide with supervisor. Change parts as a set if needed.",
+      "title": "Labels read and whole set matched"
+    },
+    {
+      "branches": [
+        {
+          "checkNext": "Stop. Do not join. Supervisor decides next step.",
+          "ifYouRead": "Resting voltages far apart",
+          "likelyCause": "Different state, age or a faulty battery.",
+          "stop": true
+        },
+        {
+          "checkNext": "Stop. Get a matched pair or change design.",
+          "ifYouRead": "Labels differ in type or size",
+          "likelyCause": "Unmatched pair issued by mistake.",
+          "stop": true
+        },
+        {
+          "checkNext": "Stop. Supervisor decides charge, test or removal.",
+          "ifYouRead": "One battery near zero or falling fast",
+          "likelyCause": "Deeply discharged or damaged battery.",
+          "stop": true
+        },
+        {
+          "checkNext": "Record values. Continue to bank wiring.",
+          "ifYouRead": "Matched labels, close resting voltages",
+          "likelyCause": "Pair is fit to join in parallel.",
+          "stop": false
+        }
+      ],
+      "commonFailures": [
+        "Joining first and measuring after",
+        "Calling one voltage reading a health verdict"
+      ],
+      "evidenceRecord": "Both labels, resting voltages, rest time and match decision.",
+      "expected": "Both batteries matched, undamaged and close in resting voltage.",
+      "howToMeasure": "Meter on DC volts. Measure each battery alone. Record label, voltage and rest time.",
+      "id": "c2",
+      "passCriteria": [
+        "Labels match in type, size and age",
+        "Resting voltages recorded for both batteries",
+        "Voltage gap inside supervisor limit"
+      ],
+      "remediation": "Practise this checkpoint again: rest both batteries. Remeasure alone. Supervisor decides on mismatch.",
+      "title": "Each battery checked before joining"
+    },
+    {
+      "branches": [
+        {
+          "checkNext": "Stop. Do not refit repeatedly. Find the fault first.",
+          "ifYouRead": "Sparks or heat when a fuse goes in",
+          "likelyCause": "Voltage gap, short circuit or reversed lead.",
+          "stop": true
+        },
+        {
+          "checkNext": "Stop. Remove fuses. Supervisor checks every lead.",
+          "ifYouRead": "Bank voltage near 24 V",
+          "likelyCause": "Batteries wired in series by mistake.",
+          "stop": true
+        },
+        {
+          "checkNext": "Stop load and charging. Inspect joints. Use fault f2.",
+          "ifYouRead": "One battery lead warm, other cool",
+          "likelyCause": "Unequal sharing, loose joint or mismatch.",
+          "stop": true
+        },
+        {
+          "checkNext": "Record readings. Continue to C-02 connection.",
+          "ifYouRead": "Bank about 12 V, polarity right, all cool",
+          "likelyCause": "Parallel bank built correctly.",
+          "stop": false
+        }
+      ],
+      "commonFailures": [
+        "One fuse missing because F1 looks enough",
+        "Unequal lead lengths making sharing unfair"
+      ],
+      "evidenceRecord": "Bank voltage, fuse ratings, lead lengths and drop sum.",
+      "expected": "Bank is 12 V, 120 Ah. F2 and F3 fitted. Polarity correct. Nothing hot.",
+      "howToMeasure": "Meter-check each lead before fuses. Then measure bank at busbars. Inspect covers and joints.",
+      "id": "c3",
+      "passCriteria": [
+        "Equal leads to covered busbars, traced by hand",
+        "F2 and F3 fitted near each battery",
+        "Bank polarity and voltage correct, nothing hot"
+      ],
+      "remediation": "Practise this checkpoint again: remove fuses as supervisor directs. Correct leads and protection. Remeasure.",
+      "title": "Parallel bank built and protected"
+    },
+    {
+      "branches": [
+        {
+          "checkNext": "Do not connect string. Recheck polarity, F1, terminals.",
+          "ifYouRead": "No display after bank connection",
+          "likelyCause": "Reversal, F1 open, loose terminal or faulty C-02.",
+          "stop": true
+        },
+        {
+          "checkNext": "Stop. Read exact manual message with supervisor.",
+          "ifYouRead": "Error shown, or wrong battery type displayed",
+          "likelyCause": "Wrong setting, voltage or manual-defined fault.",
+          "stop": true
+        },
+        {
+          "checkNext": "Stop. Do not refit repeatedly. Find fault first.",
+          "ifYouRead": "Sparks, or F1 blows at connection",
+          "likelyCause": "Short circuit, reversal or wiring fault.",
+          "stop": true
+        },
+        {
+          "checkNext": "Record setting and reading. Continue.",
+          "ifYouRead": "C-02 wakes normally, agrees with meter",
+          "likelyCause": "Connection, polarity and setting correct.",
+          "stop": false
+        }
+      ],
+      "commonFailures": [
+        "Intended setting recorded, not actual setting",
+        "Fitting F1 before polarity proof"
+      ],
+      "evidenceRecord": "Actual setting, connection order and display reading.",
+      "expected": "Setting matches battery type. Polarity proved. C-02 wakes and agrees with meter.",
+      "howToMeasure": "Trace cables by hand. Meter-check before F1 fitted. Observe C-02 after connection.",
+      "id": "c4",
+      "passCriteria": [
+        "C-02 setting matches battery label type",
+        "Polarity traced and meter-checked before F1 fitted",
+        "C-02 wakes and agrees with meter"
+      ],
+      "remediation": "Practise this checkpoint again: cover panels, shut down in manual order, correct with supervisor.",
+      "title": "Controller setting and bank connection"
+    },
+    {
+      "branches": [
+        {
+          "checkNext": "Cover panels. Check MC4 join. Use fault f3 order.",
+          "ifYouRead": "Voc near one panel value, about 24 V",
+          "likelyCause": "Series join open, or one panel shaded or faulty.",
+          "stop": false
+        },
+        {
+          "checkNext": "Stop. Cover panels. Retrace every lead by hand.",
+          "ifYouRead": "Negative reading at marked ends",
+          "likelyCause": "String ends swapped or markings wrong.",
+          "stop": true
+        },
+        {
+          "checkNext": "Stop. Cover panels. Supervisor rechecks matching.",
+          "ifYouRead": "Voc above C-02 limit",
+          "likelyCause": "Wrong panels, or cold Voc rise missed.",
+          "stop": true
+        },
+        {
+          "checkNext": "Cover, record, then connect string to C-02.",
+          "ifYouRead": "Sensible Voc, correct polarity, below limit",
+          "likelyCause": "String alive and suitable to connect.",
+          "stop": false
+        }
+      ],
+      "commonFailures": [
+        "Judging the string in shade or weak light",
+        "Accepting an MC4 join with no click"
+      ],
+      "evidenceRecord": "String Voc, polarity, time, light and MC4 check.",
+      "expected": "Voc suits light and temperature. Polarity correct. Below 75 V limit. Join clicked.",
+      "howToMeasure": "String disconnected, panels uncovered. Meter across free ends. Record light. Cover again after.",
+      "id": "c5",
+      "passCriteria": [
+        "Voc suits conditions and stays below limit",
+        "Polarity agrees with end markings",
+        "MC4 join clicked, sealed and tug-tested"
+      ],
+      "remediation": "Practise this checkpoint again: cover panels. Use fault f1 or f3 order. Remeasure in fair light.",
+      "title": "String voltage, polarity and MC4 join"
+    },
+    {
+      "branches": [
+        {
+          "checkNext": "Cover panels before touching. Use fault f3 order.",
+          "ifYouRead": "No charging indication in good light",
+          "likelyCause": "Shade, reversal, loose MC4, fuse or error.",
+          "stop": false
+        },
+        {
+          "checkNext": "Record over time. Check shade and joints safely.",
+          "ifYouRead": "Charging shown, bank voltage not rising",
+          "likelyCause": "Bank full, weak light, loose joint or load drain.",
+          "stop": false
+        },
+        {
+          "checkNext": "Stop. Cover panels. Shut down without touching heat.",
+          "ifYouRead": "Hot joint or burning smell",
+          "likelyCause": "Loose MC4, poor crimp or undersized cable.",
+          "stop": true
+        },
+        {
+          "checkNext": "Record readings. Explain, then shut down safely.",
+          "ifYouRead": "Charging shown, readings sensible, nothing hot",
+          "likelyCause": "String, C-02 and bank work together.",
+          "stop": false
+        }
+      ],
+      "commonFailures": [
+        "Trusting one voltage rise as full proof",
+        "Touching joints to test for heat"
+      ],
+      "evidenceRecord": "Indication, bank voltages, time, light and final state.",
+      "expected": "Charging indication matches manual. Bank behaviour fits conditions. Nothing hot.",
+      "howToMeasure": "Uncover panels. Read C-02 against manual. Remeasure bank. Note time, cloud and shade.",
+      "id": "c6",
+      "passCriteria": [
+        "Charging indication matches manual meaning",
+        "Bank voltage behaviour fits conditions",
+        "Rig left in recorded safe state"
+      ],
+      "remediation": "Practise this checkpoint again: cover panels. Use faults f3 or f4 as symptoms dictate.",
+      "title": "Charging proved and safe final state"
+    }
+  ],
+  "commonMistakes": [
+    {
+      "doInstead": "Follow the design: series string, current about 7 A.",
+      "mistake": "Wiring panels in parallel by habit",
+      "whyItMatters": "Parallel gives Voc 24 V and Isc 15 A. That is a different design."
+    },
+    {
+      "doInstead": "Check corrected Voc 51.6 V against 75 V limit.",
+      "mistake": "Checking Vmp against the C-02 limit",
+      "whyItMatters": "Cold string Voc is highest. Vmp hides over-voltage risk."
+    },
+    {
+      "doInstead": "Match type, size, age and state. Measure before joining.",
+      "mistake": "Joining any two 12 V batteries",
+      "whyItMatters": "Mismatch drives current between batteries and ages one faster."
+    },
+    {
+      "doInstead": "Fit F2 and F3 near each battery, plus F1.",
+      "mistake": "Fitting only the main fuse F1",
+      "whyItMatters": "Each battery can feed a fault in the other lead."
+    },
+    {
+      "doInstead": "Cut equal leads to common busbars. Record lengths.",
+      "mistake": "Unequal battery lead lengths",
+      "whyItMatters": "Shorter lead takes more current. Sharing turns unfair."
+    },
+    {
+      "doInstead": "Match type and make. Push to click. Tug-test.",
+      "mistake": "Forcing mixed MC4 connectors together",
+      "whyItMatters": "Bad match leaks, loosens and heats under load."
+    },
+    {
+      "doInstead": "Cover panels and shut down in manual order first.",
+      "mistake": "Unmating MC4 joints while charging",
+      "whyItMatters": "Breaking load current arcs and damages pins."
+    },
+    {
+      "doInstead": "Quote usable practice energy: about 720 Wh.",
+      "mistake": "Promising all 1440 Wh every night",
+      "whyItMatters": "Deep discharge harms lead-acid batteries fast."
+    },
+    {
+      "doInstead": "Fix firmly. Clear shade. Tilt for run-off.",
+      "mistake": "Mounting panels loose, shaded or flat",
+      "whyItMatters": "Loose panels fall. Shade cuts the whole string."
+    },
+    {
+      "doInstead": "Pass the theory gate before touching kit.",
+      "mistake": "Copying an install without understanding it",
+      "whyItMatters": "Copied steps fail when labels or faults differ."
+    }
+  ],
+  "customerScripts": {
+    "escalate": [
+      "This fault is outside what I can prove or fix safely here.",
+      "I will not guess, bypass a fuse, or join mismatched batteries.",
+      "I also will not work on the roof or house wiring.",
+      "A supervisor must decide the next step with you."
+    ],
+    "faultFound": [
+      "I found a fault, so I have stopped and made the rig safe.",
+      "I cannot prove the bigger system is healthy yet.",
+      "I will show you the reading and the next safe test.",
+      "I cannot prove home results from this rig test alone."
+    ],
+    "handover": [
+      "The rig charged the 12 V, 120 Ah bank under today's conditions.",
+      "Nominal energy is 1440 Wh. Usable practice energy is about 720 Wh.",
+      "That does not prove every evening at home will be covered.",
+      "Shade, daily use and battery health still change the result."
+    ],
+    "start": [
+      "Mrs Ncube, today we build the bigger set on the ground rig.",
+      "Two panels go in series. Two matched batteries go in parallel.",
+      "I will not do roof or house wiring in this job.",
+      "We prove each step by measurement before we trust it."
+    ]
+  },
+  "customerSituation": "Mrs Ncube needs more energy than one panel and one battery gave. Job 4 sized a bigger set on paper. Now you build it on the practice rig at ground level. Panels P-01 and P-02 go in series. Batteries B-01 and B-02 go in parallel. MPPT controller C-02 controls charging. This is not work on her roof or house wiring.",
+  "decisionGuide": {
+    "intro": "Decide from labels and manuals, never from size or hope. One failed row means no-go. Unknown also means no-go.",
+    "rows": [
+      {
+        "condition": "Corrected string Voc leaves too little margin to C-02 limit",
+        "decision": "No-go. Change panels or controller. Supervisor decides.",
+        "evidence": "Label Voc values, coefficient, coldest temperature, corrected Voc, limit, margin."
+      },
+      {
+        "condition": "String Isc or Imp exceeds a named C-02 PV limit",
+        "decision": "No-go. Do not connect to test it.",
+        "evidence": "String current beside each limit, with exact manual names."
+      },
+      {
+        "condition": "Panels differ greatly in current or type",
+        "decision": "No-go for one string until supervisor rematches the set.",
+        "evidence": "Both panel labels copied side by side."
+      },
+      {
+        "condition": "Batteries differ in type, size, age or state",
+        "decision": "No-go. Do not join them in parallel.",
+        "evidence": "Both battery labels and resting voltages recorded."
+      },
+      {
+        "condition": "Battery resting voltages differ beyond supervisor limit",
+        "decision": "No-go. Supervisor decides charge, rest or replacement.",
+        "evidence": "Each voltage, rest time and supervisor limit recorded."
+      },
+      {
+        "condition": "C-02 charge current exceeds battery maker limit",
+        "decision": "No-go, unless manuals allow a lower set limit.",
+        "evidence": "Maker limit and C-02 setting recorded."
+      },
+      {
+        "condition": "Any battery lead lacks its own fuse or rated cable",
+        "decision": "No-go. Fit proved protection first.",
+        "evidence": "F1, F2, F3 ratings, positions and cable ratings recorded."
+      },
+      {
+        "condition": "MC4 types do not match, or a joint will not click",
+        "decision": "No-go. Replace with matching connectors.",
+        "evidence": "Connector types recorded; click and tug test noted."
+      }
+    ],
+    "title": "Series and parallel go or no-go",
+    "workedExample": [
+      "Example only. Each panel label Voc is 24.0 V at 25 °C.",
+      "Series string Voc is 24.0 + 24.0 = 48.0 V.",
+      "Coefficient is -0.30%/°C. Coldest expected temperature is 0 °C.",
+      "Cooling is 25 - 0 = 25 °C. Rise is 25 x 0.30% = 7.5%.",
+      "Corrected Voc is 48.0 x 1.075 = 51.6 V.",
+      "C-02 practice limit is 75 V. Margin is 75 - 51.6 = 23.4 V. Go on voltage.",
+      "Series current stays about 7 A. Isc stays 7.5 A for limit checks.",
+      "Parallel instead would give Voc 24 V and Isc 15 A. That is not this design.",
+      "Battery bank: B-01 60 Ah + B-02 60 Ah in parallel = 120 Ah at 12 V.",
+      "Nominal energy is 120 x 12 = 1440 Wh. Usable practice energy is 720 Wh.",
+      "Battery cable drop: 2 m x 0.00115 ohm/m x 30 A = 0.069 V, about 0.07 V."
+    ],
+    "yourTurn": {
+      "answer": "String Voc is 22 + 22 = 44 V. Rise is 25 x 0.30% = 7.5%. Corrected Voc is 44 x 1.075 = 47.3 V. Margin is 50 - 47.3 = 2.7 V. Go on voltage only if supervisor margin rule passes. Every other row must still pass.",
+      "question": "Two panels each have Voc 22 V. They go in series. Coefficient is -0.30%/°C. Coldest expected temperature is 0 °C. Controller limit is 50 V. Go or stop on voltage?"
+    }
+  },
+  "diagrams": [
+    {
+      "altText": "P-01 negative joins P-02 positive through one MC4 join, forming a series string. P-01 positive free end goes to C-02 PV positive. P-02 negative free end goes to C-02 PV negative. B-01 positive goes through fuse F2 to the positive busbar. B-02 positive goes through fuse F3 to the positive busbar. Both battery negatives go to the negative busbar. Positive busbar goes through fuse F1 to C-02 battery positive. Negative busbar goes to C-02 battery negative.",
+      "caption": "P-01 and P-02 in series to C-02 PV terminals. B-01 and B-02 in parallel to busbars. F2 and F3 guard each battery lead. F1 guards the main lead to C-02.",
+      "id": "d1",
+      "kind": "series-parallel-rig",
+      "title": "Series string, parallel bank, C-02 between them"
+    }
+  ],
+  "difficulty": "intermediate",
+  "estimatedMinutes": 210,
+  "evidence": [
+    {
+      "artefact": "Label photos or copied label table",
+      "capture": "P-01 and P-02 labels: watts, Voc, Vmp, Imp, Isc",
+      "id": "e1",
+      "why": "Proves string matching used real label values.",
+      "withoutCamera": "Hand-copy every value. Supervisor initials the copy."
+    },
+    {
+      "artefact": "Matching record with margin sums",
+      "capture": "Matching sums: 51.6 V corrected Voc, 23.4 V margin",
+      "id": "e2",
+      "why": "Proves controller voltage safety before connection.",
+      "withoutCamera": "Paper sums, checked and signed by supervisor."
+    },
+    {
+      "artefact": "Battery match table with voltages",
+      "capture": "B-01 and B-02 labels, resting voltages, match decision",
+      "id": "e3",
+      "why": "Proves batteries were fit to join in parallel.",
+      "withoutCamera": "Paper table, read back to supervisor."
+    },
+    {
+      "artefact": "Bank photo showing busbars and fuses",
+      "capture": "Bank wiring: busbars, equal leads, F1, F2, F3",
+      "id": "e4",
+      "why": "Shows each lead protected and polarity marked.",
+      "withoutCamera": "Labelled sketch of busbars, fuses and polarity."
+    },
+    {
+      "artefact": "Timed measurement table",
+      "capture": "String Voc reading, polarity, MC4 join, light noted",
+      "id": "e5",
+      "why": "Proves string proved before connection to C-02.",
+      "withoutCamera": "Paper table with times and light conditions."
+    },
+    {
+      "artefact": "Commissioning and final state note",
+      "capture": "Charging indication, bank voltages, final safe state",
+      "id": "e6",
+      "why": "Proves commissioning and a deliberate safe finish.",
+      "withoutCamera": "Written note, read back to supervisor."
+    },
+    {
+      "artefact": "Written scope-limits statement",
+      "capture": "Your statement of work this job does not qualify",
+      "id": "e7",
+      "why": "Proves roof and house wiring limits understood.",
+      "withoutCamera": "Say it aloud. Supervisor records your words."
+    }
+  ],
+  "faultScenarios": [
+    {
+      "escalateIf": "C-02 error stays after correction, or reversal reached the controller.",
+      "fix": "Correct leads with panels covered. Remark polarity at both ends.",
+      "id": "f1",
+      "likelyCauses": [
+        {
+          "cause": "Free ends swapped at C-02",
+          "evidence": "Meter sign disagrees with terminal markings."
+        },
+        {
+          "cause": "Series join made positive to positive",
+          "evidence": "String Voc near zero, panels cancel each other."
+        },
+        {
+          "cause": "Cable colours trusted, markings wrong",
+          "evidence": "Traced route disagrees with colour or label."
+        }
+      ],
+      "proveFixed": "String Voc positive at marked ends. Charging starts as manual describes.",
+      "safetyFirst": "Cover both panels before touching connections. Never swap leads while panels are uncovered.",
+      "symptom": "String Voc reads negative at marked ends. Or C-02 shows PV polarity error. Charging never starts.",
+      "testOrder": [
+        "Cover both panels. Note the exact reading and markings.",
+        "Trace P-01 positive end to its C-02 terminal by hand.",
+        "Trace P-02 negative end to its C-02 terminal by hand.",
+        "Check the series join: P-01 negative to P-02 positive.",
+        "Remeasure string Voc and polarity before reconnecting."
+      ],
+      "title": "Reversed string at C-02"
+    },
+    {
+      "escalateIf": "A battery swells, hisses, leaks or stays hot.",
+      "fix": "Replace with a matched pair. Equalise state only as supervisor directs.",
+      "id": "f2",
+      "likelyCauses": [
+        {
+          "cause": "Different type, size or age joined",
+          "evidence": "Labels differ, or one battery much older."
+        },
+        {
+          "cause": "Large resting voltage gap at joining",
+          "evidence": "Sparks or heat appeared when fuses went in."
+        },
+        {
+          "cause": "Unequal leads or loose joint",
+          "evidence": "One path has more resistance, sharing turns unfair."
+        }
+      ],
+      "proveFixed": "Resting voltages close. Leads share work. Nothing warms in charging.",
+      "safetyFirst": "Stop charging and loads. Do not touch hot parts. Supervisor directs fuse removal.",
+      "symptom": "One battery lead warms. Bank voltage behaves oddly. One battery ages or swells faster.",
+      "testOrder": [
+        "Record bank voltage, heat signs and which lead warms.",
+        "Compare both labels: type, size, age and state.",
+        "Shut down in manual order. Separate batteries as directed.",
+        "Rest each battery, then measure each voltage alone.",
+        "Inspect leads for unequal length or loose joints."
+      ],
+      "title": "Mismatched batteries in parallel"
+    },
+    {
+      "escalateIf": "Voc stays far below label sum in bright sun, or glass is cracked.",
+      "fix": "Clear shade, clean safely, or replace damaged parts properly.",
+      "id": "f3",
+      "likelyCauses": [
+        {
+          "cause": "Shade across part of one panel",
+          "evidence": "Output recovers when shade moves away."
+        },
+        {
+          "cause": "Dirt film on one panel",
+          "evidence": "Output improves after gentle cleaning."
+        },
+        {
+          "cause": "Damaged panel, lead or MC4 join",
+          "evidence": "String Voc stays low in bright sun."
+        }
+      ],
+      "proveFixed": "String Voc and charging suit light conditions. Conditions recorded.",
+      "safetyFirst": "Cover panels before touching connections. Never short string leads as a test.",
+      "symptom": "Charging falls sharply. Shadow, dirt or leaves cover part of one panel.",
+      "testOrder": [
+        "Note time, cloud, shade pattern and dirt first.",
+        "Remove shade or move the frame only as supervisor directs.",
+        "Clean glass gently if supervisor agrees. Recheck charging.",
+        "Cover panels. Inspect MC4 join and leads for damage.",
+        "Measure string Voc in fair light, disconnected in manual order."
+      ],
+      "title": "One panel shaded, whole string down"
+    },
+    {
+      "escalateIf": "Insulation melted, pin damaged, or cause cannot be proved.",
+      "fix": "Replace damaged connectors as a matching pair. Crimp and click correctly.",
+      "id": "f4",
+      "likelyCauses": [
+        {
+          "cause": "Joint never clicked fully home",
+          "evidence": "Joint moves, seal gap shows, heat marks there."
+        },
+        {
+          "cause": "Mixed MC4 types or poor pin crimp",
+          "evidence": "Types differ, pin loose, strands damaged."
+        },
+        {
+          "cause": "Water entry and corrosion",
+          "evidence": "Green or white deposits inside the joint."
+        }
+      ],
+      "proveFixed": "Charging steady. Joint stays cool. Tug test and seals pass.",
+      "safetyFirst": "Stop. Cover both panels. Do not touch a hot joint. Never unmate MC4 under load.",
+      "symptom": "Charging is weak or stops and starts. One MC4 joint looks discoloured. Burning smell may appear.",
+      "testOrder": [
+        "Keep people back. Note smell, colour change and exact joint.",
+        "Cover panels. Shut down in manual order if safe.",
+        "Let parts cool. Inspect pins, seals, glands and crimps.",
+        "Check connector types match in make and model.",
+        "Check cable size against string current and ratings."
+      ],
+      "title": "Loose MC4 joint heating under load"
+    },
+    {
+      "escalateIf": "Any fuse blows again, or ratings cannot be proved from documents.",
+      "fix": "Repair the fault first. Fit coordinated ratings from manuals and supervisor.",
+      "id": "f5",
+      "likelyCauses": [
+        {
+          "cause": "Fault in one battery lead",
+          "evidence": "That lead fuse opened, damage found on inspection."
+        },
+        {
+          "cause": "Fuse rating too small for shared load",
+          "evidence": "Blowing repeats under normal Job 6 inverter draw."
+        },
+        {
+          "cause": "Fuse rating too large for its cable",
+          "evidence": "Cable rating sits below fuse rating."
+        }
+      ],
+      "proveFixed": "Protection record passes. Charging runs with no heat or blowing.",
+      "safetyFirst": "Stop charging and loads. Cover panels. Do not refit fuses to test the fault.",
+      "symptom": "F2 or F3 blows, or only F1 was fitted. One battery lead has no protection.",
+      "testOrder": [
+        "Record which fuse blew and what was running.",
+        "Check F2 and F3 ratings against plan and cable ratings.",
+        "Check F1 rating against C-02 manual requirement.",
+        "Inspect each battery lead for shorts or damage.",
+        "Ask supervisor to confirm coordination before refitting."
+      ],
+      "title": "Parallel fuse coordination wrong"
+    }
+  ],
+  "finishedResult": "P-01 and P-02 are fixed firmly on the ground frame. They form one series string to C-02. B-01 and B-02 form one matched 12 V bank. Each battery lead has its own fuse. C-02 is set for the battery type. You have proved string voltage, polarity and charging by measurement. You can shut the rig down safely. You can explain every reading and every limit.",
+  "glossary": [
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "One path through parts in turn. Panel voltages add up.",
+      "term": "series"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Side-by-side paths. Voltage stays, currents and capacity add.",
+      "term": "parallel"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Panels joined in series, acting as one source.",
+      "term": "string"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Parts that differ in type, size, age or state.",
+      "term": "mismatch"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Click-lock weatherproof connector used on panel leads.",
+      "term": "MC4"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Solid metal bar joining several leads at one point.",
+      "term": "busbar"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Voltage lost across cable or joint resistance under current.",
+      "term": "voltage drop"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Open-circuit voltage. String voltage with nothing connected.",
+      "term": "Voc"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Short-circuit current on label. Matching value, never a test.",
+      "term": "Isc"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Fuse ratings chosen to work together and protect each lead.",
+      "term": "fuse coordination"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Controller type converting higher panel voltage to charge current.",
+      "term": "MPPT"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Battery capacity unit, written Ah. Amps times hours.",
+      "term": "amp-hour"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Current flowing between unequal parallel batteries, doing no useful work.",
+      "term": "circulating current"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Which side is positive and which is negative.",
+      "term": "polarity"
+    },
+    {
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated.",
+      "plainMeaning": "Largest fault current a fuse can safely break.",
+      "term": "interrupt rating"
+    }
+  ],
+  "guideRequirements": {
+    "matching": true,
+    "sizing": true
+  },
+  "id": "job-05-bigger-dc-system-rig",
+  "kitCheck": {
+    "checkIn": [
+      "Rig shut down in manual order; loose ends insulated and secured.",
+      "Panels covered or left exactly as the supervisor agreed.",
+      "F1, F2 and F3 states recorded: fitted, removed or open.",
+      "Tools counted back; damaged connectors or leads reported.",
+      "Record sheet complete, including faults and unknown items."
+    ],
+    "checkOut": [
+      "P-01 and P-02 labels readable; covers present; frame fixings complete.",
+      "C-02 label and manual present; MPPT limits readable.",
+      "B-01 and B-02 labels match; cases and terminals undamaged.",
+      "F1, F2, F3, holders, busbars and cables match the plan.",
+      "Matching MC4 connectors, crimp tool, meter and notebook checked."
+    ]
+  },
+  "kitNotes": "Shared rig kit: labelled P-01 and P-02, MPPT C-02 with manual, matched B-01 and B-02, busbars with covers, F1, F2 and F3 with stated DC and interrupt ratings, matching MC4 connectors, rated cables, covers and meter.",
+  "kitTier": "shared-training-kit",
+  "matchingGuide": {
+    "rows": [
+      {
+        "check": "Controller type",
+        "mppt": "Used here. C-02 converts higher string voltage to charge current.",
+        "pwm": "Not used here. PWM would pull the 40 V string near bank voltage and waste power.",
+        "record": "C-02 model, MPPT type, manual used"
+      },
+      {
+        "check": "Maximum PV voltage vs corrected string Voc",
+        "mppt": "Corrected Voc 51.6 V against 75 V practice limit. Margin 23.4 V.",
+        "pwm": "Same hard limit applies. Corrected Voc needs clear margin.",
+        "record": "Label Voc values, coefficient, coldest temperature, corrected Voc, limit, margin"
+      },
+      {
+        "check": "String current limits",
+        "mppt": "Series Isc 7.5 A and Imp 7.0 A within named PV limits. Charge limit 30 A practice label.",
+        "pwm": "Isc and Imp within each named limit.",
+        "record": "Isc, Imp, each limit with exact name"
+      },
+      {
+        "check": "Battery bank match",
+        "mppt": "B-01 and B-02 matched pair. Bank 12 V, 120 Ah. Setting matches battery type.",
+        "pwm": "Same matching rules. Type, size, age and state must match.",
+        "record": "Both labels, resting voltages, setting"
+      },
+      {
+        "check": "Charge current vs battery maker limit",
+        "mppt": "Same. Set lower limit only if manuals allow it.",
+        "pwm": "Charge current must not exceed maker limit.",
+        "record": "Maker limit and C-02 setting"
+      },
+      {
+        "check": "Protection and cable ratings",
+        "mppt": "F2 and F3 each 50 A practice. F1 from manual. Main cable drop about 0.07 V.",
+        "pwm": "Each battery lead fused. Cable rating suits its fuse.",
+        "record": "F1, F2, F3 ratings, cable sizes and lengths"
+      }
+    ],
+    "title": "Matching string, C-02 and bank — why MPPT here"
+  },
+  "materials": [
+    {
+      "alternatives": [
+        "Another matched labelled pair, rematched as a set."
+      ],
+      "ifMissing": "Stop. Unlabelled panels cannot be matched safely.",
+      "name": "Panels P-01 and P-02 for the ground frame",
+      "notes": "Live in light. No off switch.",
+      "specification": "Readable labels: watts, Voc, Vmp, Imp, Isc. Practice labels: 140 W, 24.0 V, 20 V, 7.0 A, 7.5 A."
+    },
+    {
+      "alternatives": [
+        "Another MPPT controller with manual, rematched fully."
+      ],
+      "ifMissing": "Stop. Unknown C-02 limits mean no connection.",
+      "name": "MPPT controller C-02 with manual",
+      "notes": "Manual wins over this pack.",
+      "specification": "Practice label: 30 A MPPT, maximum PV voltage 75 V. Manual states currents, settings and order."
+    },
+    {
+      "alternatives": [
+        "Another matched pair allowed by C-02 manual."
+      ],
+      "ifMissing": "Stop. Do not substitute an unmatched battery.",
+      "name": "Batteries B-01 and B-02, matched pair",
+      "notes": "Short-circuit current can be huge.",
+      "specification": "Each 12 V, 60 Ah sealed lead-acid practice label. Same chemistry, type, age and state. Sealed means no watering, never open. Cases and terminals undamaged. Practice chemistry is named here. B-01 and B-02 are sealed lead-acid, 12 V, 60 Ah each. Sealed means no watering and never open the case. Practice depth of discharge is 50%. Bank sum: 120 Ah x 12 V = 1440 Wh nominal. Usable: 1440 Wh x 0.5 = 720 Wh. Typical sealed lead-acid guidance is absorption about 14.2 V to 14.6 V and float about 13.5 V to 13.8 V at 25 °C. Those are guidance ranges only. The battery and controller manuals prevail, with temperature compensation if fitted. Flooded lead-acid differs: watering with distilled water only if the manual allows it, and equalising only if the manual allows it. Lithium differs again. A 12.8 V lithium iron phosphate bank often allows about 80% to 90% depth of discharge, maker permitting. It has a BMS, needs a lithium controller setting, needs no watering, and may refuse cold charging. Never mix lithium with lead-acid. Never use lead-acid voltage bands or the 720 Wh sum for lithium."
+    },
+    {
+      "alternatives": [
+        "Supervisor-built stable frame, fixed against tipping."
+      ],
+      "ifMissing": "Stop. A loose frame can drop a panel.",
+      "name": "Ground practice frame",
+      "notes": "Practice frame only. No roof skills taught.",
+      "specification": "Stable ground frame. Fixings clamp panel frames without bending them. Tilt allows rain run-off."
+    },
+    {
+      "alternatives": [
+        "Pre-made leads of correct size and connectors."
+      ],
+      "ifMissing": "Stop. Undersized cable is a fire risk.",
+      "name": "DC cables: string, battery and main runs",
+      "notes": "Thin or unknown cable wastes power and heats.",
+      "specification": "Size and rating confirmed for current and length. Battery leads equal length. Insulation sound."
+    },
+    {
+      "alternatives": [
+        "Breakers only if manuals or supervisor approve."
+      ],
+      "ifMissing": "Stop. No protection means no connection.",
+      "name": "Fuses F1, F2, F3 and holders",
+      "notes": "Never bridge a fuse or fit bigger to stop blowing.",
+      "specification": "F1 40 A practice: 30 A x 1.25 = 37.5 A, next practice size 40 A, guarding 16 mm² main cable rated at or above 40 A. F2 and F3 each 50 A practice, near each battery, guarding 16 mm² leads rated at or above 50 A. Manual values prevail. DC rating at least 32 V DC practice. Interrupt ratings stated."
+    },
+    {
+      "alternatives": [
+        "Supervisor-approved terminal posts rated for the current."
+      ],
+      "ifMissing": "Stop. Do not stack loose lugs on one battery post instead.",
+      "name": "Positive and negative busbars with covers",
+      "notes": "Bare busbars short easily. Keep covers fitted.",
+      "specification": "Rated above bank current. Insulated mounts. Covers guard live metal."
+    },
+    {
+      "alternatives": [
+        "Factory-fitted matching leads."
+      ],
+      "ifMissing": "Stop. Improvised joints loosen, leak, corrode and heat.",
+      "name": "MC4 connectors, lugs and heat-shrink",
+      "notes": "No bare twisted joints outdoors.",
+      "specification": "Matching MC4 type and make. Correct pins, seals and crimps. Firm under tug test."
+    },
+    {
+      "alternatives": [
+        "Supervisor-approved clips already fitted to the frame."
+      ],
+      "ifMissing": "Stop and mark polarity another clear way first.",
+      "name": "Cable ties, clips, labels and tape",
+      "notes": "Polarity marks prevent costly reversal.",
+      "specification": "Support cables and mark polarity at both ends."
+    }
+  ],
+  "offlineNotes": [
+    "Download or print this pack before the session.",
+    "Photograph labels and manual pages while kit is present.",
+    "Paper records count as evidence without signal or phone power."
+  ],
+  "outcomeSummary": [
+    "Theory explained before any kit is touched",
+    "Series string matched to C-02, or work stopped",
+    "Matched battery bank built, each lead fused",
+    "String voltage and polarity proved before connection",
+    "Charging proved, results recorded, rig shut down safely"
+  ],
+  "pathway": "Solar Installer and Fault-Finder",
+  "practiceVariation": {
+    "successLooksLike": "Record shows times and shade pattern. You explain why one shaded panel cuts the string. You check light before condemning panels or C-02.",
+    "task": "With the rig charging, record C-02 indication and bank voltage in clear sun. Shade part of P-02 only. Record again. Remove shade. Record again. Keep hands off connections while panels are uncovered. Cover panels before touching any joint.",
+    "title": "Shade one panel, watch the string"
+  },
+  "prerequisites": [
+    "job-04-size-it-before-you-sell-it"
+  ],
+  "recordSheet": [
+    {
+      "example": "Each 140 W; Voc 24.0 V; Vmp 20 V; Imp 7.0 A; Isc 7.5 A",
+      "field": "P-01 and P-02 labels: watts, Voc, Vmp, Imp, Isc",
+      "why": "These values decide string matching. Real labels may differ."
+    },
+    {
+      "example": "48.0 V; corrected 51.6 V; limit 75 V; margin 23.4 V",
+      "field": "String Voc, corrected Voc, C-02 limit, margin",
+      "why": "Cold mornings raise Voc. Margin proves voltage headroom."
+    },
+    {
+      "example": "MPPT; 30 A practice label; setting matches battery type",
+      "field": "C-02 type, charge limit and battery setting",
+      "why": "Wrong type or setting can harm the bank."
+    },
+    {
+      "example": "Each 12 V, 60 Ah, same type and age; voltages recorded",
+      "field": "B-01 and B-02 labels and resting voltages",
+      "why": "Matching must be proved before batteries join."
+    },
+    {
+      "example": "12 V; 120 Ah; nominal 1440 Wh; usable about 720 Wh",
+      "field": "Bank voltage and capacity after joining",
+      "why": "This stops false promises about evening energy."
+    },
+    {
+      "example": "F2 and F3 each 50 A practice; F1 from C-02 manual",
+      "field": "F1, F2 and F3 ratings and positions",
+      "why": "Each lead needs proved protection and coordination."
+    },
+    {
+      "example": "Main 16 mm²; 2 m round trip; drop about 0.07 V at 30 A",
+      "field": "Cable sizes, lengths and voltage drop sum",
+      "why": "Drop and rating checks must be shown, not claimed."
+    },
+    {
+      "example": "Meter value, light noted, polarity correct, charging shown",
+      "field": "String Voc reading, polarity and charging result",
+      "why": "This proves commissioning under stated conditions."
+    },
+    {
+      "example": "Panels covered; order followed; loose ends insulated",
+      "field": "Final state after shutdown",
+      "why": "The next person must know exactly what was left."
+    }
+  ],
+  "review": {
+    "confirmItems": [
+      "F2 and F3 at 50 A practice suit Job 6 inverter draw sharing",
+      "Fuse coordination wording cannot mislead learners on real kit",
+      "Battery resting voltage gap limit needs a stated practice value",
+      "Equal lead length and busbar arrangement suit training kit",
+      "MC4 mixing, click and sealing guidance is accurate",
+      "Cable drop example and 16 mm² choice are correct",
+      "Series-parallel diagram matches the written connections",
+      "Glossary ready for translation review, not yet translated"
+    ],
+    "note": "Draft for practitioner review before learner use. Confirm fuse coordination, busbar practice, MC4 guidance and battery matching limits on real kit. No prices, brands or regulation claims are made. Ready for Shona/Ndebele translation review — not yet translated.",
+    "status": "needs-practitioner-review"
+  },
+  "safety": {
+    "gate": [
+      "Theory ready gate passed. Job 4 complete. Supervisor present.",
+      "Ground frame only. No roof, ladder, house wiring or AC work.",
+      "Labels and C-02 manual read. Supervisor agrees set matches.",
+      "Both panels can be covered fully. Leads treated as live.",
+      "Batteries matched, undamaged and rested before measuring.",
+      "F1, F2 and F3 ratings and positions confirmed.",
+      "Shutdown order known before starting. Work area dry and clear."
+    ],
+    "ppe": [
+      "Safety glasses for cutting, stripping, crimping and battery work.",
+      "Closed shoes. Jewellery and loose clothing away from terminals.",
+      "Gloves for frame and battery handling, as supervisor directs."
+    ],
+    "stopRules": [
+      "Stop if any label or manual is missing or unreadable.",
+      "Stop if corrected Voc, current or matching checks fail.",
+      "Stop if batteries mismatch or rest far apart in voltage.",
+      "Stop if polarity is unsure at any connection.",
+      "Stop for sparks, burning smell, hissing or hot parts.",
+      "Stop if any fuse blows more than once.",
+      "Stop for cracked panels, damaged batteries or bare cable.",
+      "Stop before roof, house wiring, inverter or AC work."
+    ]
+  },
+  "scope": {
+    "inScope": [
+      "Wire two panels in series on the ground frame",
+      "Build a matched parallel battery bank with busbars",
+      "Connect MPPT C-02, prove charging, shut down safe"
+    ],
+    "limits": [
+      "Ground rig skill does not qualify roof installation",
+      "Earthing follows manual and supervisor design only",
+      "C-02 manual order, settings and limits win"
+    ],
+    "outOfScope": [
+      "Roof work, height work and house wiring",
+      "Inverter, AC or grid connection",
+      "Earthing design, lightning design, larger strings"
+    ]
+  },
+  "sequence": 5,
+  "signOff": {
+    "assessorChecks": [
+      "Explains series and parallel with practice numbers",
+      "Works out corrected Voc and margin, or stops correctly",
+      "Judges battery matching before joining, or stops",
+      "Builds fused bank with equal leads and covered busbars",
+      "Makes MC4 string join click, seal and tug-test",
+      "Proves string polarity before connecting to C-02",
+      "Records charging, usable energy and scope limits honestly",
+      "Uses safe fault order, stopping for heat or reversal",
+      "Shuts down safely and states final fuse states"
+    ],
+    "level": "supervised",
+    "statement": "Target level: supervised. Learner explains theory first, then builds and proves the bigger rig under supervision. Sign-off needs assessor name, date and result. Roof, house wiring, inverter and AC work are not included."
+  },
+  "sizingGuide": {
+    "method": [
+      "String cable current: Isc 7.5 A and Imp 7.0 A, plus manual PV definitions.",
+      "Main battery cable current: C-02 charge limit, 30 A practice label.",
+      "Each battery lead: sharing is not guaranteed equal. Size for fuse and Job 6 draw.",
+      "Voltage drop = round-trip length x resistance per metre x current.",
+      "Prototype target: battery drop about 1% of nominal voltage or less.",
+      "On 12 V, that target is about 0.12 V at full charge current.",
+      "Maker cable rating must exceed the fuse rating for its conditions.",
+      "Each fuse sits above normal current, at or below smallest protected rating.",
+      "Fuses need stated DC voltage and interrupt ratings for battery faults.",
+      "Unknown rating means stop. Record every value used."
+    ],
+    "selectionRules": [
+      "PV input, charge and battery lead currents are separate checks.",
+      "Each fuse protects the smallest conductor downstream of it.",
+      "Equal battery lead lengths help current share fairly.",
+      "Never trim strands to fit a terminal or busbar.",
+      "Unknown cable, holder or connector rating means stop."
+    ],
+    "title": "Cable and fuse sizing for the bigger rig",
+    "workedExample": [
+      "Example only. C-02 maximum charge current is 30 A.",
+      "Main cable run is 1 m one way. Round trip is 2 m.",
+      "Copper 16 mm² resistance is 1.15 ohm/km at about 20 °C.",
+      "So resistance is 0.00115 ohm/m. Warm cable resistance rises.",
+      "Drop at 30 A: 2 x 0.00115 x 30 = 0.069 V, about 0.07 V.",
+      "That passes the 0.12 V prototype drop target.",
+      "Use 16 mm² only if rating, terminals, lugs and F1 suit 30 A.",
+      "F2 and F3 at 50 A practice need battery leads rated at or above 50 A.",
+        "PROTECTION TABLE, practice rig values only. Manual values prevail over this table.",
+        "Rule: fuse amps at least normal amps x 1.25. Fuse amps at or below the smallest protected cable, holder and terminal rating.",
+        "Every fuse needs a stated DC voltage rating above its circuit voltage. Every fuse needs a stated interrupt rating above the fault current its maker data allows. Unknown interrupt rating means no-go.",
+        "F1 main, controller to bank: C-02 charge limit 30 A. Sum: 30 A x 1.25 = 37.5 A. Fit F1 40 A practice. It guards the 16 mm² main cable, rated at or above 40 A. DC rating at least 32 V DC practice. Interrupt rating stated and supervisor-confirmed for this bank.",
+        "F2 and F3, one in each battery positive lead: inverter full draw 78 A shared by two batteries. Sum per lead: 78 A / 2 = 39 A. Headroom: 39 A x 1.25 = 48.75 A. Fit F2 50 A and F3 50 A practice. Each guards a 16 mm² battery lead, rated at or above 50 A, equal length. DC rating at least 32 V DC practice. Interrupt rating stated and supervisor-confirmed. Sharing is never guaranteed equal, so unequal, hot or loose leads are a stop.",
+        "F4 inverter: 800 W / (12 V x 0.85) = 78 A. Headroom: 78 A x 1.25 = 97.5 A. Fit F4 100 A practice. It guards the short 25 mm² inverter cable, rated at or above 100 A. DC rating at least 32 V DC practice. Interrupt rating stated and supervisor-confirmed.",
+        "Lamp branch fuse FL: L1 and L2 example 15 W total. Sum: 15 W / 12 V = 1.25 A. Headroom: 1.25 A x 1.25 = 1.56 A. Fit FL 3 A practice in the lamp branch. It guards 1.5 mm² lamp cable, rated at or above 3 A. F1 40 A and F4 100 A are far too large to guard lamp cable. Never feed lamps through F1 or F4 alone.",
+        "PV string: this single-string design fits no PV fuse unless the C-02 manual requires one. If required: Isc 7.5 A x 1.25 = 9.375 A. Fit 10 A practice, DC rating at least 75 V DC, above corrected Voc 51.6 V. It guards 4 mm² string cable, rated at or above 10 A. Type and interrupt rating follow the manual.",
+        "F1 changed as the rig grew. Job 2 F1 was 3 A for lamps. Job 3 F1 was 25 A for C-01. From Job 5, F1 is 40 A for C-02. Relabel the rig at each stage. Never carry an old F1 value into a bigger rig."
+    ]
+  },
+  "stage": "Install a solar home system",
+  "steps": [
+    {
+      "action": "Set the practice frame on firm, level, unshaded ground.",
+      "detail": "Clear walkways first. Check the frame cannot tip, slide or fold. Agree limits aloud: ground rig only. No roof, house wiring, inverter or AC work.",
+      "expected": "Frame stands stable, with clear working space.",
+      "hazard": false,
+      "id": "s1",
+      "ifNot": "Fix the frame or choose another spot. Do not mount panels yet.",
+      "title": "Set up the ground frame and agree job limits",
+      "warning": "Never climb the frame, a ladder or a roof for this job."
+    },
+    {
+      "action": "Record P-01 and P-02 label watts, Voc, Vmp, Imp and Isc.",
+      "checkpointId": "c1",
+      "detail": "Practice labels say 140 W, Voc 24.0 V, Vmp 20 V, Imp 7.0 A, Isc 7.5 A. Copy real labels, not practice values. Photograph labels if you can.",
+      "expected": "Every panel label value is written down clearly.",
+      "hazard": false,
+      "id": "s2",
+      "ifNot": "Stop if a label is unreadable. Ask for labelled panels.",
+      "title": "Read both panel labels and record values",
+      "warning": "Never short panel leads together as a test."
+    },
+    {
+      "action": "Record C-02 type, limits, settings and terminal names.",
+      "checkpointId": "c1",
+      "detail": "Practice label: 30 A MPPT, maximum PV voltage 75 V. Copy each current limit by its exact name. Note battery types, setting method and connection order. Manual wins over this pack.",
+      "expected": "C-02 type and every limit are recorded from its manual.",
+      "hazard": false,
+      "id": "s3",
+      "ifNot": "Stop if manual or limits are missing. Do not guess.",
+      "title": "Read the C-02 label and manual fully"
+    },
+    {
+      "action": "Inspect B-01 and B-02, then measure each resting voltage.",
+      "checkpointId": "c2",
+      "detail": "Each practice label says 12 V, 60 Ah, same type and age. Check cases, terminals and vents. Measure each battery alone, red to positive. Record values and rest time.",
+      "expected": "Both batteries are undamaged, matched and close in voltage.",
+      "hazard": true,
+      "id": "s4",
+      "ifNot": "Do not join them. Tell your supervisor what differs.",
+      "stopRule": "Stop if a battery leaks, swells, hisses or has damaged terminals.",
+      "title": "Inspect both batteries and measure each one"
+    },
+    {
+      "action": "Match the whole set using the decision guide.",
+      "checkpointId": "c1",
+      "detail": "Work row by row. Show string Voc 48.0 V, corrected 51.6 V, margin 23.4 V. Show bank 12 V, 120 Ah, 1440 Wh nominal. Check charge current against maker limits.",
+      "expected": "Every row passes, and your supervisor agrees the set.",
+      "hazard": false,
+      "id": "s5",
+      "ifNot": "Stop. Change parts as a set. Never connect to test matching.",
+      "title": "Match string, controller and bank as one set",
+      "warning": "Mismatched parts can destroy C-02 and damage batteries."
+    },
+    {
+      "action": "Mount P-01 and P-02 securely on the ground frame.",
+      "detail": "Lift by frames, never by cables. Get help with each panel. Tighten fixings evenly. Do not bend frames or press glass. Supervisor sets direction and tilt. Clear shade where you can.",
+      "expected": "Neither panel can slide, lift or rattle.",
+      "hazard": true,
+      "id": "s6",
+      "ifNot": "Refit fixings before wiring. Do not accept loose panels.",
+      "stopRule": "Stop if wind catches a panel. Set it down safely and wait.",
+      "title": "Mount both panels firmly on the ground frame",
+      "warning": "Never stand or kneel on a panel."
+    },
+    {
+      "action": "Cover P-01 and P-02 fully before handling leads.",
+      "detail": "Plan string, battery and main routes now. Mark positive and negative at both ends. Keep lead ends apart and insulated. Covers cut output greatly. They do not prove zero volts.",
+      "expected": "Panels are covered, routes planned, polarity marked.",
+      "hazard": true,
+      "id": "s7",
+      "ifNot": "Improve shade or covers first. Treat leads as live.",
+      "stopRule": "Stop if either panel cannot be covered or fully shaded.",
+      "title": "Cover both panels and plan every cable run",
+      "warning": "Daylight means live leads. Panels have no off switch."
+    },
+    {
+      "action": "Prepare equal battery leads, busbars and fuse holders.",
+      "detail": "Size cables with the sizing guide. Record currents, lengths and drop. Crimp lugs with the correct tool. Tug-test every crimp. Fit F2 and F3 holders near each battery, fuses OUT. Keep busbar covers ready.",
+      "expected": "Leads, busbars and holders are ready, marked and tug-tested.",
+      "hazard": true,
+      "id": "s8",
+      "ifNot": "Stop without correct lugs or crimp tool. No twisted joints.",
+      "stopRule": "Stop if any cable, holder or busbar rating is unknown.",
+      "title": "Prepare battery cables, busbars and fuse holders",
+      "warning": "Bare busbars short easily. Guard live metal at all times."
+    },
+    {
+      "action": "Connect battery leads to busbars with all fuses OUT.",
+      "detail": "Negatives go to the negative busbar. Each positive goes through its fuse holder to the positive busbar. Keep lead lengths equal. Trace every cable by hand. Tighten evenly. Fit busbar covers where you can.",
+      "expected": "Bank wiring is complete, traced and still isolated by open fuses.",
+      "hazard": true,
+      "id": "s9",
+      "ifNot": "Keep fuses OUT. Fix routing or polarity. Supervisor rechecks.",
+      "stopRule": "Stop on sparks, heat, or any doubt about polarity.",
+      "title": "Connect battery leads to busbars, fuses out",
+      "warning": "One dropped spanner can short the whole bank."
+    },
+    {
+      "action": "Meter-check each battery lead, then fit F2 and F3.",
+      "checkpointId": "c3",
+      "detail": "Red probe on each fuse holder battery side. Black probe on negative busbar. Expect positive readings near step s4 values. Supervisor agrees before fuses go in. Then measure bank voltage at the busbars.",
+      "expected": "Bank reads about 12 V with correct polarity. Nothing heats.",
+      "hazard": true,
+      "id": "s10",
+      "ifNot": "Leave fuses OUT. Use fault f2 checks. Supervisor decides.",
+      "stopRule": "Stop on negative reading, sparks, heat or large voltage gap.",
+      "title": "Prove bank polarity, then fit F2 and F3",
+      "warning": "Joining unequal batteries drives current between them."
+    },
+    {
+      "action": "Connect the bank to C-02 through F1, fuse OUT first.",
+      "checkpointId": "c4",
+      "detail": "Manual order wins over this pattern. Trace positive and negative by hand. Meter-check polarity before F1 goes in. Fit F1 as the manual directs. Set C-02 for the battery type. Record the actual setting.",
+      "expected": "C-02 wakes normally, setting matches, meter agrees.",
+      "hazard": true,
+      "id": "s11",
+      "ifNot": "Keep F1 OUT. Fix polarity, order or setting. Supervisor checks.",
+      "stopRule": "Stop on negative reading, sparks, error or reversed polarity.",
+      "title": "Connect bank to C-02 through F1, manual order",
+      "warning": "Reversed bank polarity can destroy C-02 instantly."
+    },
+    {
+      "action": "Join covered P-01 to P-02 with matching MC4 connectors.",
+      "detail": "Join P-01 negative to P-02 positive. Push until the joint clicks. Tug-test gently. Check seals and glands. The free ends are P-01 positive and P-02 negative. Keep ends apart and insulated.",
+      "expected": "Series join clicks, holds firm and stays sealed.",
+      "hazard": true,
+      "id": "s12",
+      "ifNot": "Stop. Check connector types. Never force a joint.",
+      "stopRule": "Stop if the joint will not click or types do not match.",
+      "title": "Make the series MC4 join between panels",
+      "warning": "Never mate or unmate MC4 joints under load."
+    },
+    {
+      "action": "Measure string Voc at the two free ends.",
+      "checkpointId": "c5",
+      "detail": "Uncover both panels only for this reading. Red probe on P-01 positive end. Black probe on P-02 negative end. Note value, light and heat. Compare with 48.0 V label sum. Cover panels again straight after.",
+      "expected": "Voc suits conditions, polarity correct, below 75 V limit.",
+      "hazard": true,
+      "id": "s13",
+      "ifNot": "Cover panels. Use fault f1 or f3 checks. Do not connect yet.",
+      "stopRule": "Stop if Voc exceeds the C-02 limit or polarity is reversed.",
+      "title": "Measure string open-circuit voltage and polarity",
+      "warning": "String voltage can shock. Hold leads by insulated handles."
+    },
+    {
+      "action": "Connect covered string ends to C-02 PV terminals.",
+      "detail": "P-01 positive end goes to PV positive. P-02 negative end goes to PV negative. Trace each cable before connecting. Seat connectors fully. Never force a connector. Keep covers on until checks pass.",
+      "expected": "String leads are seated, polarity traced, covers still on.",
+      "hazard": true,
+      "id": "s14",
+      "ifNot": "Covers stay on. Recheck markings and connector types.",
+      "stopRule": "Stop if connectors will not mate smoothly or polarity is unsure.",
+      "title": "Connect the string to C-02 PV terminals"
+    },
+    {
+      "action": "Route and support every cable on the rig.",
+      "checkpointId": "c6",
+      "detail": "Use ties, clips or conduit. Keep cables off the ground. Avoid sharp edges and standing water. Leave gentle slack and drip loops. Keep polarity marks readable. Outdoor parts must suit sun and rain.",
+      "expected": "Cables are supported, protected and clearly marked.",
+      "hazard": false,
+      "id": "s15",
+      "ifNot": "Reroute before uncovering panels. Replace damaged cable.",
+      "title": "Route, support and protect all cables"
+    },
+    {
+      "action": "Uncover both panels and check C-02 charging indication.",
+      "checkpointId": "c6",
+      "detail": "Compare display with manual meanings. Measure bank voltage again. Record time, cloud and shade. Stay nearby at first. Check heat by sight and smell only. Never touch to test heat.",
+      "expected": "Charging shows as manual describes. Nothing is hot.",
+      "hazard": true,
+      "id": "s16",
+      "ifNot": "Cover panels. Use fault f3 or f4 test order.",
+      "stopRule": "Stop for heat, burning smell, sparks or controller error.",
+      "title": "Uncover panels and check for charging",
+      "warning": "Heat is a stop condition, not a wait-and-see sign."
+    },
+    {
+      "action": "Complete the record sheet and explain the rig aloud.",
+      "checkpointId": "c6",
+      "detail": "Point to string, C-02, bank, busbars and fuses in turn. Explain series and parallel sums. State usable energy honestly: about 720 Wh. Say what the rig cannot prove for Mrs Ncube.",
+      "expected": "Record is complete. Supervisor hears a clear explanation.",
+      "hazard": false,
+      "id": "s17",
+      "ifNot": "Fill gaps now, while readings and conditions are fresh.",
+      "title": "Record results and explain the system aloud"
+    },
+    {
+      "action": "Shut the rig down in manual order and leave it safe.",
+      "detail": "Cover both panels first. Disconnect as the manual requires, often PV before battery. Insulate loose ends. Guard busbars and battery terminals. Record F1, F2 and F3 states exactly.",
+      "expected": "Rig is deliberate, tidy and safe, with state recorded.",
+      "hazard": true,
+      "id": "s18",
+      "ifNot": "Do not leave loose live ends. Ask supervisor to check.",
+      "stopRule": "Stop if manual disconnect order is unknown. Cover panels and ask.",
+      "title": "Shut down safely and leave the rig safe",
+      "warning": "Never unmate MC4 joints while the string is working."
+    }
+  ],
+  "story": {
+    "continuity": "Mrs Ncube's lights dim early. Job 3 charged B-01 on rig R-01. Job 4 sized a bigger system on paper. Job 5 builds that bigger system on the ground rig. Job 6 will add the inverter load.",
+    "customerGoal": "Mrs Ncube wants more stored energy for the evening. She needs honest proof, not a bigger promise.",
+    "handoverGoal": "Show what the bigger rig proved. Say what it cannot prove. Refuse roof and house wiring in this job."
+  },
+  "subtitle": "Understand first. Then wire P-01 and P-02 in series, B-01 and B-02 in parallel, and prove charging on the ground rig.",
+  "theoryPhase": {
+    "intro": "Do not touch panels, batteries or cables yet. Learn only theory that changes a decision in this job. Explain each idea back in your own words. Your supervisor must pass the ready gate before kit work.",
+    "readyGate": [
+      "Explain series voltage and parallel capacity with practice numbers.",
+      "Explain why mismatch harms batteries and limits strings.",
+      "Work out 51.6 V corrected Voc and 23.4 V margin.",
+      "Explain why F2 and F3 each protect one battery lead.",
+      "Work out the 0.07 V cable drop at 30 A.",
+      "Explain MC4 click, tilt, shade and safe cable routes."
+    ],
+    "sections": [
+      {
+        "checkQuestions": [
+          {
+            "answer": "About 48.0 V in test conditions.",
+            "explanation": "Series voltages add: 24.0 + 24.0 = 48.0 V. Light and heat change the real reading.",
+            "question": "Two 24.0 V panels in series feed C-02. What Voc do you expect?"
+          },
+          {
+            "answer": "No. About 7 A is right for this series string.",
+            "explanation": "Each panel Imp is 7.0 A. Series keeps current near one panel value.",
+            "question": "The string current reads about 7 A, not 14 A. Is a panel faulty?"
+          }
+        ],
+        "concept": "Series means one path through each part in turn. Panel voltages add up in series. Current stays near one panel current. The weakest panel can limit the whole string. Polarity matters at the join. Positive of one panel meets negative of the next. The two free ends go to the controller.",
+        "example": "Practice labels: P-01 and P-02 are each 140 W. Each Voc is 24.0 V. Each Vmp is 20 V. Each Imp is 7.0 A. In series, Voc is 48.0 V. Vmp is 40 V. Current stays about 7 A. Power is about 280 W.",
+        "id": "t1",
+        "misconception": "Wrong idea: two panels in series give twice the voltage and twice the current. Voltage adds. Current does not. Power still doubles, because watts are volts times amps.",
+        "paysOffAt": "You need this at step s12 and checkpoint c5 when you make and measure the series string.",
+        "title": "Series adds voltage, current stays about the same"
+      },
+      {
+        "checkQuestions": [
+          {
+            "answer": "No. It is 12 V and 120 Ah.",
+            "explanation": "Parallel keeps voltage and adds capacity. Nominal energy is 1440 Wh.",
+            "question": "Mrs Ncube asks if the bank is now 24 V. What do you say?"
+          },
+          {
+            "answer": "No. Practice usable energy is about 720 Wh.",
+            "explanation": "Deep discharge harms lead-acid batteries. The manual and supervisor set the real limit.",
+            "question": "Can she use all 1440 Wh every night?"
+          }
+        ],
+        "concept": "Parallel means side-by-side paths between the same two points. Voltage stays the same. Currents add up. Battery capacity in amp-hours adds up. Positive meets positive. Negative meets negative. Current should share between paths. Sharing is never perfectly equal. Equal cable lengths help sharing stay fair.",
+        "example": "B-01 and B-02 are each 12 V and 60 Ah. In parallel, the bank is 12 V and 120 Ah. Nominal energy is 12 x 120 = 1440 Wh. Usable lead-acid practice energy is about half: 720 Wh.",
+        "id": "t2",
+        "misconception": "Wrong idea: two 12 V batteries in parallel make 24 V. They make 12 V with more capacity. Series would make 24 V, but that is not this job.",
+        "paysOffAt": "You need this at step s9 and checkpoint c3 when you build and prove the parallel bank.",
+        "title": "Parallel adds current and capacity, voltage stays the same"
+      },
+      {
+        "checkQuestions": [
+          {
+            "answer": "No. Stop and ask the supervisor.",
+            "explanation": "A voltage gap drives current between batteries. Mismatch also makes sharing unfair.",
+            "question": "B-02 is newer and rests much higher than B-01. Join them?"
+          },
+          {
+            "answer": "The small panel limits string current.",
+            "explanation": "Series current must pass through both panels. The weakest part sets the limit.",
+            "question": "One string panel is much smaller than the other. What happens?"
+          }
+        ],
+        "concept": "Parallel batteries must match. Same type, same size, same age and same state. Measure each battery before joining them. A stronger battery drives current into a weaker one. That waste current can heat cables. One battery then works harder and ages faster. Panels in one string should also match. The weaker panel limits string current.",
+        "example": "Practice set: B-01 and B-02 are both 12 V, 60 Ah, same type and age. Both rest at a similar voltage. That set may join. An old 60 Ah battery beside a new one may not.",
+        "id": "t3",
+        "misconception": "Wrong idea: any two 12 V batteries can go in parallel. Voltage alone is not matching. Type, age, size and state must also match.",
+        "paysOffAt": "You need this at step s5, checkpoint c2 and fault f2 when mismatch means stop.",
+        "title": "Matching rules: mismatch hurts batteries and panels"
+      },
+      {
+        "checkQuestions": [
+          {
+            "answer": "No. Cold corrected Voc decides safety.",
+            "explanation": "Cold raises Voc. Use the corrected 51.6 V against the 75 V limit.",
+            "question": "String Voc reads 46 V on a warm day. Is matching proved safe?"
+          },
+          {
+            "answer": "No. That set is a no-go for C-02.",
+            "explanation": "Margin must stay positive and clear. Change the set with the supervisor.",
+            "question": "A third panel would raise corrected Voc past 75 V. Add it?"
+          }
+        ],
+        "concept": "C-02 must withstand string Voc, not just Vmp. Cold bright mornings raise Voc. So correct the label Voc for the coldest expected morning. Then compare it with the C-02 maximum PV voltage. Leave a clear margin. Exceeding the limit can destroy C-02 at once. A warm afternoon reading is not the worst case.",
+        "example": "String Voc is 48.0 V at 25 °C. Coefficient is -0.30%/°C. At 0 °C, rise is 25 x 0.30% = 7.5%. Corrected Voc is 48.0 x 1.075 = 51.6 V. C-02 practice limit is 75 V. Margin is 75 - 51.6 = 23.4 V.",
+        "id": "t4",
+        "misconception": "Wrong idea: MPPT accepts any panel voltage. MPPT still has a hard maximum. Corrected Voc above that limit can kill C-02.",
+        "paysOffAt": "You need this at step s5 and checkpoint c1 when string matching decides go or no-go.",
+        "title": "String Voc and the controller voltage limit"
+      },
+      {
+        "checkQuestions": [
+          {
+            "answer": "No. Stop. Each battery lead needs its fuse.",
+            "explanation": "B-01 can feed a fault in the B-02 lead. F1 may not see that fault current.",
+            "question": "F3 is missing, but F1 is fitted. Is the bank protected?"
+          },
+          {
+            "answer": "No. Stop and find the fault.",
+            "explanation": "Repeated blowing signals a fault or wrong rating. Bigger protection can create fire risk.",
+            "question": "F2 blows twice. Fit a bigger fuse?"
+          }
+        ],
+        "concept": "Each battery can feed a fault in the other battery lead. So each positive lead gets its own fuse, close to its battery. F2 protects the B-01 lead. F3 protects the B-02 lead. F1 protects the main lead to C-02. Fuse ratings must work together. That is fuse coordination. Ratings come from manuals and the supervisor, never from habit.",
+        "example": "Practice kit: F2 and F3 are each 50 A. That size also suits the Job 6 inverter draw, which shares these leads. F1 rating comes from the C-02 manual. Cable ratings must suit the fuse that protects them.",
+        "id": "t5",
+        "misconception": "Wrong idea: one main fuse protects every battery lead. A fault between the batteries may never pass through F1. Each battery still feeds it.",
+        "paysOffAt": "You need this at steps s8 and s10, checkpoint c3 and fault f5 on fuse coordination.",
+        "title": "Each parallel battery lead needs its own fuse"
+      },
+      {
+        "checkQuestions": [
+          {
+            "answer": "Drop about doubles, to about 0.14 V at 30 A.",
+            "explanation": "Round-trip length doubles. Resistance doubles with it, so drop doubles.",
+            "question": "The main run doubles in length. What happens to drop?"
+          },
+          {
+            "answer": "No. Unknown rating means stop.",
+            "explanation": "Low drop does not prove the cable can carry current safely.",
+            "question": "Drop passes, but cable rating is unknown. Connect it?"
+          }
+        ],
+        "concept": "Cable resistance wastes voltage as heat. Loss grows with current and length. Voltage drop equals round-trip length times resistance per metre times current. Bigger cable has lower resistance. Battery cables carry the largest current here. So they need the most care. Drop is only one check. Cable rating and terminal fit also matter.",
+        "example": "Practice main cable: 1 m one way, 2 m round trip. Size is 16 mm² copper. Resistance is 1.15 ohm/km, which is 0.00115 ohm/m. At 30 A, drop is 2 x 0.00115 x 30 = 0.069 V, about 0.07 V.",
+        "id": "t6",
+        "misconception": "Wrong idea: cable that worked for one panel suits any bigger system. Current and length decide drop and heating. Recheck every run.",
+        "paysOffAt": "You need this at step s8 and checkpoint c3 when you choose and record battery cables.",
+        "title": "Bigger current needs bigger cable: voltage drop"
+      },
+      {
+        "checkQuestions": [
+          {
+            "answer": "No. Stop and check the connector types.",
+            "explanation": "No click can mean wrong match or damage. A loose joint heats and lets water in.",
+            "question": "An MC4 joint pushes on but never clicks. Use it?"
+          },
+          {
+            "answer": "Not proved. Shade can limit the whole string.",
+            "explanation": "Series current passes through both panels. Clear shade, then measure again.",
+            "question": "Output falls when a tree shadow crosses P-02. Panel faulty?"
+          }
+        ],
+        "concept": "MC4 connectors must match in type and make. Push until they click. Tug-test every joint. Seals keep water out, so glands must be tight. Never mate or unmate MC4 joints under load. Cover panels first. Fix panels firmly, with tilt for rain run-off. Shade on one panel can cut the whole string. Route cables off the ground, away from sharp edges.",
+        "example": "Practice string: one MC4 join links P-01 to P-02. Two free ends reach C-02. A loose join heats under about 7 A. Shade across P-02 can drop string output far more than the shaded area suggests.",
+        "id": "t7",
+        "misconception": "Wrong idea: MC4 joints that push together must be a correct match. Mixed types can fit badly, leak and heat. Matching type and a firm click matter.",
+        "paysOffAt": "You need this at steps s6, s12 and s15, and at faults f3 and f4.",
+        "title": "MC4 joints, mounting, tilt, shade and cable routes"
+      }
+    ],
+    "title": "Understand first: theory before touch"
+  },
+  "timePlan": [
+    {
+      "minutes": 45,
+      "note": "Theory phase only. Explain each idea back. Touch no kit yet.",
+      "phase": "Understand first"
+    },
+    {
+      "minutes": 30,
+      "note": "Read labels and manuals. Match the set. Check kit and safety gate.",
+      "phase": "Before you start"
+    },
+    {
+      "minutes": 85,
+      "note": "Mount panels. Build the bank. Wire the string. Connect in manual order.",
+      "phase": "Do the job"
+    },
+    {
+      "minutes": 35,
+      "note": "Measure string voltage. Check charging. Work through any fault safely.",
+      "phase": "Prove it"
+    },
+    {
+      "minutes": 15,
+      "note": "Record results. Explain limits. Shut down and check kit back in.",
+      "phase": "Hand over"
+    }
+  ],
+  "title": "Build a bigger DC system on the practice rig",
+  "tools": [
+    {
+      "alternatives": [
+        "Another meter you practised with in Job 1."
+      ],
+      "ifMissing": "Stop. Borrow a checked meter. Never guess voltage or polarity.",
+      "name": "Digital multimeter, DC volts",
+      "purpose": "Measure battery, bank and string voltage and polarity."
+    },
+    {
+      "alternatives": [
+        "Correct spanner or socket for frame bolts."
+      ],
+      "ifMissing": "Stop. Wrong drivers strip screws and loosen joints.",
+      "name": "Screwdrivers for C-02 and frame fixings",
+      "purpose": "Tighten terminals and frame screws without damage."
+    },
+    {
+      "alternatives": [
+        "Well-fitting adjustable spanner that does not slip."
+      ],
+      "ifMissing": "Stop if tools slip or round nuts. Get correct size.",
+      "name": "Spanner or socket set",
+      "purpose": "Tighten battery clamps, busbar bolts and panel fixings."
+    },
+    {
+      "alternatives": [
+        "Pre-made leads checked by supervisor."
+      ],
+      "ifMissing": "Stop. Do not strip with teeth, fire or guesswork.",
+      "name": "Wire strippers and cutters",
+      "purpose": "Cut and strip cable without nicking strands."
+    },
+    {
+      "alternatives": [
+        "Factory-fitted leads of correct type."
+      ],
+      "ifMissing": "Stop. Twisted joints are not an alternative.",
+      "name": "Crimping tool matched to lugs and MC4 pins",
+      "purpose": "Make firm, lasting crimps on lugs and MC4 pins."
+    },
+    {
+      "alternatives": [
+        "Full shade, only if supervisor agrees light is low."
+      ],
+      "ifMissing": "Stop wiring. Panel leads stay live in daylight.",
+      "name": "Opaque covers for P-01 and P-02",
+      "purpose": "Cut panel output while wiring the string."
+    },
+    {
+      "alternatives": [
+        "Printed record sheet for this pack."
+      ],
+      "ifMissing": "Stop and find paper. Memory is not evidence.",
+      "name": "Notebook, pen or offline record",
+      "purpose": "Record labels, sums, readings, settings and faults."
+    },
+    {
+      "alternatives": [
+        "Phone torch, held without spoiling lead control."
+      ],
+      "ifMissing": "Stop if labels cannot be read clearly.",
+      "name": "Torch",
+      "purpose": "Read labels and terminals in shade."
+    }
+  ],
+  "version": "0.4.0"
+}

@@ -1,0 +1,1369 @@
+{
+  "id": "job-06-inverter-practice-rig",
+  "version": "0.4.0",
+  "sequence": 6,
+  "stage": "Install a solar home system",
+  "title": "Add an inverter safely on the practice rig",
+  "subtitle": "Understand first. Then connect I-01 to the battery bank, prove isolated practice AC loads, and shut down safe.",
+  "pathway": "Solar Installer and Fault-Finder",
+  "estimatedMinutes": 180,
+  "difficulty": "intermediate",
+  "prerequisites": [
+    "job-05-bigger-dc-system-rig"
+  ],
+  "scope": {
+    "inScope": [
+      "Match I-01, the battery bank and practice loads from labels",
+      "Connect I-01 on the practice rig with fuse F4 fitted last",
+      "Prove isolated practice AC loads only: TV, fan and fridge FR-01",
+      "Measure DC current, record results and shut down safe"
+    ],
+    "outOfScope": [
+      "No grid connection of any kind, ever, in this job",
+      "No distribution board work and no house AC wiring",
+      "No backfeed into any socket, board or supply cable, ever",
+      "No earthing or neutral design, and no fixed AC installation"
+    ],
+    "limits": [
+      "Practice loads plug into I-01 only, and nowhere else",
+      "This job does not qualify you for house AC wiring",
+      "Earthing and neutral follow the manual and supervisor only",
+      "I-01 manual order, ratings and settings always win"
+    ]
+  },
+  "kitTier": "shared-training-kit",
+  "kitNotes": "Shared rig kit: labelled I-01 with manual, B-01 and B-02 bank, short 25 mm² DC cables, F4 and holder with stated DC and interrupt ratings, TV, fan and FR-01 practice loads, meter and DC clamp meter if the kit has one.",
+  "customerSituation": "Mrs Ncube now asks about a TV, a fan and a fridge. Those loads need AC power. Earlier jobs checked B-01, wired DC lights and grew the DC system. Job 5 left B-01 and B-02 as one battery bank. Today I-01 joins that bank on the practice rig only. Nothing connects to her house wiring. Nothing connects to the grid.",
+  "finishedResult": "I-01 is connected to the B-01 and B-02 bank with short, thick DC cables. Fuse F4 protects the positive cable near the bank. The TV, fan and fridge FR-01 run as isolated practice loads. You have measured DC current against AC load. You can shut the rig down safe. You can also refuse grid, board and house wiring work clearly.",
+  "story": {
+    "continuity": "Mrs Ncube's lights dimmed early. Earlier jobs checked B-01, wired DC lights, built the practice rig and grew the DC system. B-01 and B-02 now form a 120 Ah bank. Job 6 adds inverter I-01 on the rig.",
+    "customerGoal": "Mrs Ncube wants to know if a TV, fan and fridge can run, and for how long. She needs honest numbers, not a promise.",
+    "handoverGoal": "Show what I-01 proved on isolated practice loads. State what it cannot prove. Refuse grid, distribution board and house AC wiring work."
+  },
+  "timePlan": [
+    {
+      "phase": "Understand first",
+      "minutes": 45,
+      "note": "Theory phase only. Explain each idea back. Touch no kit yet."
+    },
+    {
+      "phase": "Before you start",
+      "minutes": 25,
+      "note": "Read labels and the I-01 manual. Match the set. Check kit and safety gate."
+    },
+    {
+      "phase": "Do the job",
+      "minutes": 55,
+      "note": "Connect DC cables with F4 out. Fit F4 last. Start I-01 with no load."
+    },
+    {
+      "phase": "Prove it",
+      "minutes": 40,
+      "note": "Prove TV, fan and FR-01 in steps. Measure DC current. Work faults safely."
+    },
+    {
+      "phase": "Hand over",
+      "minutes": 15,
+      "note": "Record results. Explain limits. Shut down and check kit back in."
+    }
+  ],
+  "customerScripts": {
+    "start": [
+      "Mrs Ncube, today I-01 runs practice loads on the rig only.",
+      "The TV, fan and fridge plug into I-01 and nowhere else.",
+      "I will not connect anything to house wiring or the grid.",
+      "First I will show you the sums for load and battery current."
+    ],
+    "faultFound": [
+      "I found a fault, so I have stopped and made the rig safe.",
+      "This test cannot prove why it tripped yet.",
+      "I will show you the reading and the next safe test.",
+      "I cannot prove the whole system is healthy from this one test."
+    ],
+    "handover": [
+      "I-01 ran the TV, fan and FR-01 on the rig today.",
+      "That does not prove they will run all night at home.",
+      "Battery charge, fridge starts and daily use change the result.",
+      "The record sheet shows what we measured and what stays unknown."
+    ],
+    "escalate": [
+      "That work is outside what I can do safely in this job.",
+      "I will not connect I-01 to a board, socket or grid supply.",
+      "Backfeed can make dead cables live and hurt other people.",
+      "A supervisor must decide the next step with you."
+    ]
+  },
+  "recordSheet": [
+    {
+      "field": "I-01 label: continuous, surge, waveform, efficiency",
+      "example": "800 W continuous, 1600 W surge, pure sine, 85% practice",
+      "why": "Proves matching came from the label, not hope"
+    },
+    {
+      "field": "Load labels: TV, fan, FR-01 running and start surge",
+      "example": "TV 40 W, fan 30 W, FR-01 80 W, start 400 W",
+      "why": "Shows running load and worst start load"
+    },
+    {
+      "field": "Worst start total and decision",
+      "example": "40 W + 30 W + 400 W = 470 W, inside 1600 W surge",
+      "why": "Proves the start check was done before connecting"
+    },
+    {
+      "field": "DC cable size, length and voltage drop sum",
+      "example": "25 mm², 1 m one way, drop about 0.11 V at 78 A",
+      "why": "Shows the thick, short cable choice was worked out"
+    },
+    {
+      "field": "F4 rating, DC rating, interrupt rating, position",
+      "example": "F4 100 A practice, ratings stated, near the bank",
+      "why": "Proves protection suits cable, terminals and manual"
+    },
+    {
+      "field": "Bank voltage before start and under load",
+      "example": "Resting and loaded volts, with time and loads noted",
+      "why": "Separates flat battery from voltage sag under load"
+    },
+    {
+      "field": "DC current at each AC load step",
+      "example": "TV only, TV and fan, then FR-01 running",
+      "why": "Proves efficiency and battery current were measured"
+    },
+    {
+      "field": "Faults, trips, alarms and final safe state",
+      "example": "No trip, or trip noted with load and reading",
+      "why": "Shows honest results and a safe shutdown"
+    }
+  ],
+  "kitCheck": {
+    "checkOut": [
+      "I-01 label matches the record. Manual is present and readable.",
+      "B-01 and B-02 labels read. Bank cables and terminals sound.",
+      "25 mm² cables, lugs, F4 and holder ratings checked and recorded.",
+      "TV, fan and FR-01 labels read. Their plugs and leads sound.",
+      "Meter leads sound. DC clamp meter present, or display method agreed."
+    ],
+    "checkIn": [
+      "Loads off and unplugged. I-01 off. F4 removed if directed.",
+      "DC cables, lugs and terminals show no heat damage.",
+      "TV, fan, FR-01, meter and clamp meter returned complete.",
+      "Record sheet complete, signed and handed to the supervisor.",
+      "Rig left safe, with no cable able to feed any house circuit."
+    ]
+  },
+  "outcomeSummary": [
+    "Theory explained before any kit is touched",
+    "I-01 matched to bank and loads from labels, or work stopped",
+    "DC cables connected with F4 out, then F4 fitted last",
+    "TV, fan and FR-01 proved as isolated practice loads",
+    "DC current measured, results recorded, rig shut down safe"
+  ],
+  "guideRequirements": {
+    "sizing": true,
+    "matching": true
+  },
+  "canDoAfter": [
+    "Explain DC, AC, surge, waveform and efficiency before touching kit",
+    "Read I-01 and load labels and match them, or stop",
+    "Work out DC current, cable drop, fuse headroom and run time",
+    "Connect I-01 with F4 out and prove polarity before starting",
+    "Prove TV, fan and FR-01 in load steps, measuring DC current",
+    "Diagnose trips, alarms, heat and buzzing with a safe test order",
+    "Shut down safe, record evidence and refuse out-of-scope AC work"
+  ],
+  "theoryPhase": {
+    "title": "Understand first: theory before touch",
+    "intro": "Do not touch I-01, the bank or cables yet. Learn only theory that changes a decision in this job. Explain each idea back in your own words. Your supervisor must pass the ready gate before kit work.",
+    "sections": [
+      {
+        "id": "t1",
+        "title": "DC from the battery, AC from the inverter",
+        "concept": "The battery bank gives DC. DC flows one way, from positive to negative. The TV, fan and fridge FR-01 need AC. AC changes direction many times each second. An inverter changes DC into AC. It does not make energy. It only changes its form, and loses some as heat. The DC side and AC side need different care. Twelve volts DC can still drive huge fault current. The AC side can give a fatal shock. Treat both sides with respect.",
+        "example": "B-01 and B-02 feed I-01 with DC. I-01 feeds the TV with AC. The TV plugs into I-01 only. It never plugs into house wiring in this job.",
+        "misconception": "Wrong idea: the battery is only 12 V, so the whole job is low risk. The AC output and the DC fault current can both kill or burn.",
+        "paysOffAt": "Pays off at step s1, the safety gate, and every AC load step.",
+        "checkQuestions": [
+          {
+            "question": "Mrs Ncube asks why the TV cannot run straight from the bank. What do you say?",
+            "answer": "The bank gives DC and the TV needs AC. I-01 changes DC into AC for the TV.",
+            "explanation": "The inverter changes the form of the energy. It does not create energy, and it loses some as heat."
+          },
+          {
+            "question": "A learner says 12 V work cannot hurt anyone. Why is that wrong here?",
+            "answer": "The AC side can shock. The DC side can drive huge fault current and burn.",
+            "explanation": "Low voltage does not mean low current. A short across the bank can melt cable and start a fire."
+          }
+        ]
+      },
+      {
+        "id": "t2",
+        "title": "Continuous power versus surge power",
+        "concept": "Continuous watts are what I-01 can supply all the time. Surge watts are what it can supply for a short start burst. Motors draw far more at start than when running. A fridge is the classic case. You must check both numbers. Running load must fit inside continuous power. Worst start load must fit inside surge power. Surge time also matters. The manual states how long surge can last.",
+        "example": "I-01 gives 800 W continuous and 1600 W surge. TV 40 W and fan 30 W run together. FR-01 runs at 80 W but starts at 5 x 80 W = 400 W. Worst start total is 40 W + 30 W + 400 W = 470 W.",
+        "misconception": "Wrong idea: running watts are the only check. A fridge that runs at 80 W can still trip a small inverter at start.",
+        "paysOffAt": "Pays off at checkpoint c1 and fault f1, trips on fridge start.",
+        "checkQuestions": [
+          {
+            "question": "TV and fan run while FR-01 starts. What is the worst start total?",
+            "answer": "40 W + 30 W + 400 W = 470 W.",
+            "explanation": "Use the fridge start surge, not its 80 W running load. Then compare 470 W with the 1600 W surge rating."
+          },
+          {
+            "question": "Running load fits, but start load beats surge. Go or no-go?",
+            "answer": "No-go. The inverter can trip at every fridge start.",
+            "explanation": "Both checks must pass. Continuous covers running. Surge covers starting."
+          }
+        ]
+      },
+      {
+        "id": "t3",
+        "title": "Waveform: pure sine versus modified sine",
+        "concept": "AC voltage should rise and fall in a smooth wave. That smooth wave is pure sine. Modified sine is a stepped wave. It is cheaper to make. Some loads do not care much. Simple heaters are one case. Motors can buzz, run hot or start poorly. Fans and fridges have motors. Some chargers and audio gear also buzz or heat. The load manual and inverter manual decide. Never guess from the plug shape.",
+        "example": "I-01 is a pure sine practice unit. That suits FR-01 and the fan motor. A modified sine unit might make the fan buzz. Buzzing is evidence, not a sound to ignore.",
+        "misconception": "Wrong idea: if the plug fits, the waveform is fine. A load can run and still overheat on the wrong waveform.",
+        "paysOffAt": "Pays off at checkpoint c1 and fault f4, modified sine buzzing.",
+        "checkQuestions": [
+          {
+            "question": "A fan buzzes and warms up on a modified sine inverter. What do you do?",
+            "answer": "Switch off, unplug the fan and report it. Do not keep testing it.",
+            "explanation": "Buzzing and heat show the motor dislikes the waveform. More run time can damage the fan."
+          },
+          {
+            "question": "Which loads care most about waveform in this job?",
+            "answer": "The fridge and fan motors care most. Some chargers and audio gear care too.",
+            "explanation": "Motor loads and some electronics need the waveform their manuals state. Pure sine suits this practice set."
+          }
+        ]
+      },
+      {
+        "id": "t4",
+        "title": "Efficiency and battery current at 12 V",
+        "concept": "Efficiency says how much DC power becomes AC power. The rest becomes heat in I-01. Practice efficiency here is 85%. So AC watts need more DC watts. DC current equals AC watts divided by volts and efficiency. At 12 V the current is large. That is why DC cables are thick and short. It is also why fuses are large. Thin or long cable wastes volts as heat. It can also starve I-01 and cause alarms.",
+        "example": "At 500 W AC, DC current is 500 / (12 x 0.85) = 49 A. At 800 W AC, it is 800 / (12 x 0.85) = 78 A. Those amps flow in the DC cables.",
+        "misconception": "Wrong idea: 800 W is a small load, so light cable is fine. At 12 V, 800 W AC needs about 78 A DC.",
+        "paysOffAt": "Pays off at checkpoint c2, checkpoint c4 and the sizing guide.",
+        "checkQuestions": [
+          {
+            "question": "I-01 supplies 500 W AC at 85% efficiency. About what DC current flows?",
+            "answer": "500 / (12 x 0.85) = 49 A.",
+            "explanation": "Divide AC watts by battery volts and efficiency. Low volts mean high amps for the same watts."
+          },
+          {
+            "question": "Why must the DC cables be thick and short?",
+            "answer": "They carry up to about 78 A. Thick, short cable keeps voltage drop and heat low.",
+            "explanation": "Drop rises with current and length. At 78 A, even small resistance wastes volts and makes heat."
+          }
+        ]
+      },
+      {
+        "id": "t5",
+        "title": "Low-voltage cut-off and voltage sag",
+        "concept": "I-01 watches its DC input voltage. If voltage falls too low, it alarms. Then it switches off. That is low-voltage cut-off. It protects the battery from deep discharge. It does not prove the battery is healthy. Voltage also sags under load. A resting reading can look fine. The same bank can sag hard at 49 A. Cable drop and loose terminals add to the sag. Read the cut-off value in the manual. Do not invent one.",
+        "example": "The bank rests at a fair voltage. FR-01 starts and current jumps. Voltage at I-01 sags. The alarm sounds, then I-01 cuts off. Resting volts alone missed the fault.",
+        "misconception": "Wrong idea: a good resting voltage proves the bank can run the fridge. Only a loaded reading shows sag under real current.",
+        "paysOffAt": "Pays off at checkpoint c5 and fault f2, alarm under load.",
+        "checkQuestions": [
+          {
+            "question": "Resting voltage looks fine, but the alarm sounds under load. What two causes fit?",
+            "answer": "A weak or flat bank, and voltage drop in cables or loose terminals.",
+            "explanation": "Load current makes weak banks sag. Resistance in the DC path drops more volts before I-01."
+          },
+          {
+            "question": "What does low-voltage cut-off protect, and what does it not prove?",
+            "answer": "It protects the battery from deep discharge. It does not prove battery health.",
+            "explanation": "Cut-off is a guard, not a test result. Health needs loaded readings and honest records."
+          }
+        ]
+      },
+      {
+        "id": "t6",
+        "title": "Earthing, neutral and the hard scope limits",
+        "concept": "Earthing gives fault current a planned path. It helps protection work and keeps metal parts safer. Neutral is one side of the AC supply. How neutral and earth relate is design work. It depends on the inverter type and the installation. This job teaches the idea only. You do not design it here. You follow the manual and supervisor. Backfeed is feeding power back into wiring. It can make dead cables live. It can hurt people far away. Backfeed is never allowed here.",
+        "example": "Practice loads plug into I-01 only. No lead runs to a house socket. No lead runs to a board or grid supply. That hard limit keeps this job safe and honest.",
+        "misconception": "Wrong idea: plugging I-01 into a house socket is a neat shortcut. That is backfeed. It can energise house and grid cables.",
+        "paysOffAt": "Pays off at step s1, the escalate script and checkpoint c6.",
+        "checkQuestions": [
+          {
+            "question": "Mrs Ncube asks you to plug I-01 into a house socket. What do you say?",
+            "answer": "No. That is backfeed and it is outside this job. A supervisor must decide next steps.",
+            "explanation": "Backfeed can make house and grid cables live. Refusing clearly is part of the job."
+          },
+          {
+            "question": "Who decides earthing and neutral arrangements here?",
+            "answer": "The I-01 manual and the supervisor. I do not design them in this job.",
+            "explanation": "Earthing and neutral choices are installation design. This pack covers isolated practice loads only."
+          }
+        ]
+      },
+      {
+        "id": "t7",
+        "title": "Overload and short-circuit behaviour",
+        "concept": "Overload means the load asks for too much power. I-01 should alarm, limit or switch off. A short circuit is a far worse fault. Current tries to rise very fast. On the DC side, the bank can drive huge current. Fuse F4 must open and protect the cable. On the AC side, I-01 protection should shut it down. Trips are messages. Repeated resets hide the cause. Heat, smell or damage means stop at once.",
+        "example": "Loads above 800 W continuous overload I-01. A DC short should blow F4. Neither fault is fixed by a bigger fuse. A bigger fuse can let cable burn first.",
+        "misconception": "Wrong idea: if F4 blows, fit a bigger fuse. F4 protects the cable. Bigger can remove that protection.",
+        "paysOffAt": "Pays off at fault f1, fault f5 and the stop rules.",
+        "checkQuestions": [
+          {
+            "question": "I-01 trips on overload twice. What is your next move?",
+            "answer": "Switch off, unplug loads and find the cause. Do not keep resetting it.",
+            "explanation": "A trip is protection working. Repeated resets can damage I-01, loads and cables."
+          },
+          {
+            "question": "F4 blows on the DC side. Why not fit a bigger fuse?",
+            "answer": "F4 protects the cable and terminals. A bigger fuse can let them overheat or burn.",
+            "explanation": "Fuse size follows cable, terminal and manual ratings. Find the fault first."
+          }
+        ]
+      }
+    ],
+    "readyGate": [
+      "Explain DC, AC and what I-01 changes, without prompting.",
+      "Work out the 470 W worst start total and compare it with surge.",
+      "Explain pure sine, modified sine and which loads care.",
+      "Work out 49 A at 500 W and 78 A at 800 W.",
+      "Explain cut-off, sag and why resting volts can mislead.",
+      "State the hard limits: no grid, board, house wiring or backfeed."
+    ]
+  },
+  "tools": [
+    {
+      "name": "Digital multimeter, DC volts",
+      "purpose": "Prove bank voltage and polarity at I-01 DC terminals.",
+      "alternatives": [
+        "Supervisor meter with sound leads"
+      ],
+      "ifMissing": "Stop. Do not connect or start I-01 without voltage and polarity checks."
+    },
+    {
+      "name": "DC clamp meter, if the kit has one",
+      "purpose": "Measure DC current without breaking the DC circuit.",
+      "alternatives": [
+        "I-01 or controller display reading, agreed with supervisor"
+      ],
+      "ifMissing": "Use the display method. Never break the circuit to series-measure high current unless rated and supervised."
+    },
+    {
+      "name": "Spanners or sockets for bank and I-01 terminals",
+      "purpose": "Tighten lugs firmly without damaging terminals.",
+      "alternatives": [
+        "Supervisor tool set matched to the terminals"
+      ],
+      "ifMissing": "Stop. Loose high-current terminals overheat. Do not improvise with pliers."
+    },
+    {
+      "name": "Screwdrivers for I-01 and rig fixings",
+      "purpose": "Fix I-01 and cable supports as the manual directs.",
+      "alternatives": [
+        "Supervisor screwdriver set"
+      ],
+      "ifMissing": "Stop if I-01 cannot be fixed firmly with clear air flow."
+    },
+    {
+      "name": "Notebook, pen or offline record",
+      "purpose": "Record labels, sums, readings, trips and final state.",
+      "alternatives": [
+        "Printed record sheet"
+      ],
+      "ifMissing": "Stop and get paper. Memory is not evidence."
+    },
+    {
+      "name": "Torch",
+      "purpose": "Read labels and inspect terminals in poor light.",
+      "alternatives": [
+        "Supervisor torch or phone light"
+      ],
+      "ifMissing": "Stop if labels or terminals cannot be seen clearly."
+    }
+  ],
+  "materials": [
+    {
+      "name": "Inverter I-01 with manual",
+      "specification": "Label states 800 W continuous, 1600 W surge, pure sine, 85% practice efficiency. AC volts and frequency must suit the loads.",
+      "alternatives": [],
+      "notes": "Practice unit only. Manual order, ratings and settings win.",
+      "ifMissing": "Stop. No manual or unreadable label means no-go."
+    },
+    {
+      "name": "Battery bank B-01 and B-02",
+      "specification": "Bank label total 120 Ah at 12 V practice, sealed lead-acid. Usable at 50% depth of discharge is 720 Wh. Sealed means no watering. Lithium would change usable energy, settings and limits. Never mix chemistries.",
+      "alternatives": [],
+      "notes": "Usable energy practice figure is 720 Wh. Supervisor confirms it for this bank.",
+      "ifMissing": "Stop. Do not swap in an unknown battery."
+    },
+    {
+      "name": "DC cables, 25 mm² copper, with lugs",
+      "specification": "Run is 1 m one way. Lugs and terminals rated at or above F4. No trimmed strands.",
+      "alternatives": [
+        "Supervisor-approved cable with worked drop and ratings"
+      ],
+      "notes": "Short and thick keeps drop near 0.11 V at 78 A.",
+      "ifMissing": "Stop. Thin, long or unknown cable is a no-go at 78 A."
+    },
+    {
+      "name": "Fuse F4 and holder, near the bank",
+      "specification": "F4 100 A practice only if cable, terminals and I-01 manual are all rated at or above 100 A. DC voltage and interrupt ratings must be stated.",
+      "alternatives": [],
+      "notes": "Headroom sum is 78 A x 1.25 = 98 A. Unknown rating means stop.",
+      "ifMissing": "Stop. Never run I-01 with F4 bypassed or replaced by wire."
+    },
+    {
+      "name": "Practice AC loads: TV, fan, fridge FR-01",
+      "specification": "TV 40 W, fan 30 W, FR-01 80 W running and 400 W start surge. Labels must suit I-01 AC output.",
+      "alternatives": [
+        "Supervisor practice loads with labels read and sums redone"
+      ],
+      "notes": "Isolated practice loads only. They plug into I-01 and nowhere else.",
+      "ifMissing": "Stop that load step. Do not borrow house loads or house wiring."
+    },
+    {
+      "name": "Cable ties, clips, labels and terminal covers",
+      "specification": "Supports suit cable weight. Labels mark positive, negative and F4.",
+      "alternatives": [
+        "Supervisor cable supports"
+      ],
+      "notes": "Heavy cable must not hang from terminals.",
+      "ifMissing": "Stop if cables strain terminals or covers cannot be fitted."
+    }
+  ],
+  "safety": {
+    "gate": [
+      "Theory ready gate passed. Job 5 complete. Supervisor present.",
+      "Practice rig only. No grid, board, house wiring or backfeed.",
+      "I-01, bank and load labels read. Supervisor agrees the set matches.",
+      "F4 rating, DC rating, interrupt rating and position confirmed.",
+      "DC cables are 25 mm², short, sound and correctly lugged.",
+      "I-01 off, loads unplugged and F4 out before DC work starts.",
+      "Shutdown order known. Work area dry, clear and well lit."
+    ],
+    "stopRules": [
+      "Stop if any label or the I-01 manual is missing or unreadable.",
+      "Stop if matching, cable, fuse or terminal ratings do not pass.",
+      "Stop if polarity is unsure at any DC connection.",
+      "Stop for sparks, burning smell, hissing, smoke or hot parts.",
+      "Stop if F4 blows or I-01 trips more than once.",
+      "Stop for damaged bank, bare cable or loose, hot terminals.",
+      "Stop if a load buzzes, heats or smells on AC power.",
+      "Stop before any grid, board, house wiring or backfeed request."
+    ],
+    "ppe": [
+      "Safety glasses for bank, cable and terminal work.",
+      "Closed shoes. Jewellery and loose clothing away from terminals.",
+      "Gloves for bank and cable handling, as supervisor directs."
+    ]
+  },
+  "decisionGuide": {
+    "title": "Go or no-go: I-01, bank and practice loads",
+    "intro": "Decide from labels, manuals and sums. One failed row means no-go. Unknown also means no-go.",
+    "rows": [
+      {
+        "condition": "Running load beats 800 W continuous",
+        "decision": "No-go. Remove loads or change I-01. Supervisor decides.",
+        "evidence": "Each load label and running total recorded."
+      },
+      {
+        "condition": "Worst start total beats 1600 W surge",
+        "decision": "No-go, even if running load fits easily.",
+        "evidence": "Start surge sum recorded, here 470 W."
+      },
+      {
+        "condition": "Waveform does not suit a motor load manual",
+        "decision": "No-go for that load. Do not test it to see.",
+        "evidence": "I-01 waveform beside each load manual need."
+      },
+      {
+        "condition": "AC volts or frequency do not suit the loads",
+        "decision": "No-go. Plug shape proves nothing.",
+        "evidence": "I-01 AC label beside TV, fan and FR-01 labels."
+      },
+      {
+        "condition": "DC cable, lug or terminal rating is unknown",
+        "decision": "No-go at 78 A. Unknown means stop.",
+        "evidence": "Cable size, length, ratings and drop sum recorded."
+      },
+      {
+        "condition": "F4 lacks stated DC or interrupt rating",
+        "decision": "No-go. An AC-only fuse rating is not enough.",
+        "evidence": "F4 value with DC and interrupt ratings copied."
+      },
+      {
+        "condition": "Any lead would reach house wiring or grid",
+        "decision": "Refuse and stop. That is backfeed territory.",
+        "evidence": "Scope limit stated to customer and supervisor."
+      }
+    ],
+    "workedExample": [
+      "Running load: 40 W + 30 W + 80 W = 150 W.",
+      "150 W fits inside 800 W continuous with room to spare.",
+      "FR-01 start surge: 5 x 80 W = 400 W.",
+      "Worst start total: 40 W + 30 W + 400 W = 470 W.",
+      "470 W fits inside 1600 W surge. Go on power only.",
+      "DC current at 500 W AC: 500 / (12 x 0.85) = 49 A.",
+      "DC current at 800 W AC: 800 / (12 x 0.85) = 78 A.",
+      "Every other row must still pass before F4 goes in.",
+      "Cable drop at 78 A: 2 m x 0.000727 ohm/m x 78 = 0.113 V, about 0.11 V.",
+      "Usable practice energy 720 Wh x 0.85 = 612 Wh AC. At 150 W, about 4 hours."
+    ],
+    "yourTurn": {
+      "question": "A practice load draws 340 W AC. I-01 efficiency is 85% and the bank is 12 V. About what DC current flows?",
+      "answer": "340 / (12 x 0.85) = 340 / 10.2 = 33 A, about. Cable and F4 must suit far more at full 800 W output."
+    }
+  },
+  "sizingGuide": {
+    "title": "DC cable, F4 and run time: method and example",
+    "method": [
+      "Start from AC watts. Add running loads. Check fridge start surge.",
+      "DC current = AC watts / (battery volts x efficiency).",
+      "Use full I-01 output for cable and fuse sums, not today's load.",
+      "Voltage drop = round-trip length x resistance per metre x current.",
+      "Practice target: drop about 1% of 12 V or less at full current.",
+      "F4 sits above normal current, at or below smallest protected rating.",
+      "Where the manual gives no F4 value, allow at least 25% headroom.",
+      "F4 needs stated DC voltage and interrupt ratings for bank faults.",
+      "Unknown rating means stop. Record every value used."
+    ],
+    "workedExample": [
+      "Example only, using this rig's practice labels.",
+      "At 500 W AC: 500 / (12 x 0.85) = 49 A DC.",
+      "At 800 W AC: 800 / (12 x 0.85) = 78 A DC.",
+      "Cable run is 1 m one way. Round trip is 2 m.",
+      "25 mm² copper is 0.727 ohm/km, so 0.000727 ohm/m.",
+      "Drop at 78 A: 2 x 0.000727 x 78 = 0.113 V, about 0.11 V.",
+      "0.11 V is about 1% of 12 V. Warm cable drops a little more.",
+      "Fuse headroom: 78 A x 1.25 = 98 A, about.",
+      "F4 100 A practice only if cable, terminals and manual allow 100 A.",
+        "F4 DC rating at least 32 V DC practice. Interrupt rating stated and supervisor-confirmed for this bank. Unknown means no-go.",
+        "Lamp branch keeps its own FL 3 A fuse on 1.5 mm² cable. F4 100 A cannot guard lamp cable.",
+      "Bank usable energy practice figure: 720 Wh DC.",
+      "AC energy after I-01: 720 Wh x 0.85 = 612 Wh.",
+      "At 150 W AC load: 612 Wh / 150 W = about 4 h."
+    ],
+    "selectionRules": [
+      "Size DC cable for full output current, here 78 A.",
+      "Keep DC cables short. Length adds drop and heat.",
+      "F4 protects the smallest conductor and terminal downstream.",
+      "Never trim strands to fit a terminal or lug.",
+      "Never fit a bigger fuse to stop trips or blowing.",
+      "Run time from 612 Wh is an estimate, not a promise."
+    ]
+  },
+  "matchingGuide": {
+    "title": "Matching checks: controller side and inverter side",
+    "rows": [
+      {
+        "check": "What the two columns mean",
+        "pwm": "Read this column if the rig controller C-01 is PWM.",
+        "mppt": "Read this column if C-01 is MPPT. Inverter checks still apply.",
+        "record": "C-01 type, I-01 model, manuals used"
+      },
+      {
+        "check": "Battery voltage and type",
+        "pwm": "Bank volts and type must suit C-01 and I-01 labels.",
+        "mppt": "Same check. BMS rules in all manuals still apply.",
+        "record": "Bank volts, type, 120 Ah, settings used"
+      },
+      {
+        "check": "Charge current into the bank",
+        "pwm": "C-01 charge current must not beat the bank limit.",
+        "mppt": "Same. Set a lower limit only if manuals allow.",
+        "record": "Bank charge limit, C-01 setting"
+      },
+      {
+        "check": "Inverter DC input range",
+        "pwm": "I-01 input volts must suit the 12 V bank and charging volts.",
+        "mppt": "Same inverter check. Controller type changes nothing here.",
+        "record": "I-01 input range, bank and charge volts"
+      },
+      {
+        "check": "Continuous and surge power",
+        "pwm": "Running 150 W inside 800 W. Start 470 W inside 1600 W.",
+        "mppt": "Same sums. MPPT charging does not raise I-01 output.",
+        "record": "Load labels, running total, start total"
+      },
+      {
+        "check": "Waveform and AC output",
+        "pwm": "Pure sine I-01 must suit TV, fan and FR-01 manuals.",
+        "mppt": "Same. AC volts and frequency must suit every load.",
+        "record": "Waveform, AC volts, frequency, load needs"
+      },
+      {
+        "check": "DC cable and F4 ratings",
+        "pwm": "25 mm² cable and F4 must suit 78 A full-output current.",
+        "mppt": "Same. Charge cables and inverter cables are separate runs.",
+        "record": "Cable size, length, drop, F4 ratings"
+      },
+      {
+        "check": "Low-voltage cut-off setting",
+        "pwm": "Cut-off from I-01 manual must suit bank type and limits.",
+        "mppt": "Same, plus C-01 load settings must not fight I-01.",
+        "record": "Cut-off value, alarm value, manual page"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "s1",
+      "title": "Set up the rig and agree the hard limits",
+      "action": "Place the rig clear of house wiring. State the hard limits aloud.",
+      "detail": "No grid. No distribution board. No house AC wiring. No backfeed ever. Practice loads plug into I-01 only. Supervisor confirms the area is dry and clear.",
+      "expected": "Supervisor agrees the limits. No lead can reach house circuits.",
+      "ifNot": "Stop. Move the rig or remove stray leads before any connection.",
+      "hazard": false
+    },
+    {
+      "id": "s2",
+      "title": "Read the I-01 label and manual",
+      "action": "Record continuous, surge, waveform, efficiency and AC output values.",
+      "detail": "Practice label: 800 W continuous, 1600 W surge, pure sine, 85% efficiency. Read connection order, fuse guidance, cut-off and earthing notes.",
+      "expected": "Record matches the label. Manual order is known before touching cables.",
+      "ifNot": "Stop. Missing manual or unreadable label means no-go.",
+      "hazard": false,
+      "checkpointId": "c1"
+    },
+    {
+      "id": "s3",
+      "title": "Read TV, fan and FR-01 load labels",
+      "action": "Record running watts for each practice load. Note FR-01 start surge.",
+      "detail": "TV 40 W. Fan 30 W. FR-01 80 W running, start surge 5 x 80 W = 400 W. Check each load suits I-01 AC volts, frequency and waveform.",
+      "expected": "Running total 150 W. Worst start total 470 W. Both recorded.",
+      "ifNot": "Stop that load. Do not guess watts from size or plug shape.",
+      "hazard": false,
+      "checkpointId": "c1"
+    },
+    {
+      "id": "s4",
+      "title": "Inspect B-01, B-02 and bank terminals",
+      "action": "Inspect bank cases, terminals and links. Record bank label values.",
+      "detail": "Bank total is 120 Ah practice. Look for cracks, swelling, leaks, corrosion and loose links. Keep tools and jewellery clear of terminals.",
+      "expected": "Bank is sound, clean and firmly linked. Labels recorded.",
+      "ifNot": "Stop. Damaged or loose bank parts need supervisor action first.",
+      "hazard": true,
+      "stopRule": "Stop for cracked, swollen, leaking or hot battery parts. Keep metal tools clear of both terminals."
+    },
+    {
+      "id": "s5",
+      "title": "Match I-01, bank and loads as a set",
+      "action": "Work the decision guide rows. Get supervisor go or no-go.",
+      "detail": "Check 150 W against 800 W. Check 470 W against 1600 W. Check waveform, AC output, input range and cut-off. Unknown means no-go.",
+      "expected": "Every row passes on recorded evidence. Supervisor says go.",
+      "ifNot": "Stop. Change kit or loads. Never connect to test a mismatch.",
+      "hazard": false,
+      "checkpointId": "c1"
+    },
+    {
+      "id": "s6",
+      "title": "Plan the DC cable run and F4 position",
+      "action": "Lay out 25 mm² cables. Confirm F4 sits near the bank.",
+      "detail": "Run is 1 m one way, 2 m round trip. Drop at 78 A is about 0.11 V. F4 100 A practice needs cable, terminals and manual rated at or above 100 A.",
+      "expected": "Cable, lug, terminal and F4 ratings all recorded and passing.",
+      "ifNot": "Stop. Unknown or low ratings mean no-go at 78 A.",
+      "hazard": true,
+      "stopRule": "Stop if F4 lacks stated DC and interrupt ratings, or any part is rated below F4."
+    },
+    {
+      "id": "s7",
+      "title": "Fix I-01 with clear air flow",
+      "action": "Fix I-01 firmly as the manual directs. Keep vents clear.",
+      "detail": "I-01 loses heat at 85% efficiency. Keep it dry, stable and away from bank vents. Keep AC sockets reachable for practice loads only.",
+      "expected": "I-01 is firm, vents clear and sockets face the practice loads.",
+      "ifNot": "Stop and refix. A loose or smothered inverter overheats.",
+      "hazard": false
+    },
+    {
+      "id": "s8",
+      "title": "Prove the rig is off and F4 is out",
+      "action": "Switch I-01 off. Unplug all loads. Remove F4 and show it.",
+      "detail": "This is the fuse-out start. DC cables connect with no fuse fitted. Loads stay unplugged until I-01 proves itself with no load.",
+      "expected": "I-01 off, sockets empty, F4 in your hand or tray.",
+      "ifNot": "Stop. Do not touch DC terminals until off state is proved.",
+      "hazard": true,
+      "stopRule": "Stop if I-01 state or F4 position is unsure. Prove off before hands go near terminals."
+    },
+    {
+      "id": "s9",
+      "title": "Connect the negative DC cable",
+      "action": "Connect negative cable between bank and I-01, manual order first.",
+      "detail": "Follow the I-01 manual order where it differs. Seat the lug flat. Tighten firmly. Support cable weight so the terminal carries no strain.",
+      "expected": "Negative lug is flat, tight and labelled. Cable is supported.",
+      "ifNot": "Stop. Remake poor lugs. Never trim strands to fit.",
+      "hazard": true,
+      "stopRule": "Stop for sparks, heat or a lug that will not seat flat. Loose high-current joints burn."
+    },
+    {
+      "id": "s10",
+      "title": "Connect positive cable through open F4 holder",
+      "action": "Connect positive cable from bank via F4 holder to I-01.",
+      "detail": "F4 stays out. The holder sits near the bank. Trace the full positive path by eye and label. Trace negative too. Polarity must be certain.",
+      "expected": "Positive path is traced, labelled and open at F4 holder.",
+      "ifNot": "Stop. Retrace both cables. Unsure polarity means no fuse, no start.",
+      "hazard": true,
+      "stopRule": "Stop if polarity is unsure at any point. Reversed DC can destroy I-01 at once."
+    },
+    {
+      "id": "s11",
+      "title": "Final checks before F4 goes in",
+      "action": "Check tightness, covers, cable support and clear vents.",
+      "detail": "No bare strands. No cable rubbing sharp edges. Terminal covers ready. Loads still unplugged. I-01 still off. Earthing follows manual and supervisor only.",
+      "expected": "Supervisor passes the final check. Rig is ready for F4.",
+      "ifNot": "Stop and fix each fault with F4 still out.",
+      "hazard": true,
+      "stopRule": "Stop for bare strands, loose lugs or damaged insulation. Fix with F4 out, never live."
+    },
+    {
+      "id": "s12",
+      "title": "Fit F4 last and prove DC polarity",
+      "action": "Fit F4 with I-01 off. Measure DC volts at I-01 terminals.",
+      "detail": "Red lead on positive, black on negative. Expect bank voltage with a positive reading. A small spark or brief alarm follows the manual only.",
+      "expected": "Positive bank voltage reading. No heat, smell or repeated alarm.",
+      "ifNot": "Switch off and remove F4. Recheck polarity and connections with supervisor.",
+      "hazard": true,
+      "stopRule": "Stop for big sparks, smoke, heat or a negative voltage reading. Remove F4 and get help.",
+      "checkpointId": "c2"
+    },
+    {
+      "id": "s13",
+      "title": "Start I-01 with no AC load",
+      "action": "Switch I-01 on with sockets empty. Watch indicators and display.",
+      "detail": "Listen for fan or alarm. Read DC input volts if shown. AC output proves by indicator and display, not by probing sockets.",
+      "expected": "Steady ready indication. No alarm, buzz, smell or heat.",
+      "ifNot": "Switch off. Work fault f5 safe order. Do not add loads.",
+      "hazard": true,
+      "stopRule": "Stop for alarm, smoke, burning smell or hot case. Switch off and unplug nothing live.",
+      "checkpointId": "c3"
+    },
+    {
+      "id": "s14",
+      "title": "Prove the TV as first small AC load",
+      "action": "Plug in the TV only. Switch it on. Observe and record.",
+      "detail": "Small load first proves AC output gently. Note picture, sound, buzz and I-01 display. Record DC current by clamp meter or display.",
+      "expected": "TV runs cleanly. No buzz, alarm or flicker. Current recorded.",
+      "ifNot": "Switch TV and I-01 off. Check labels and waveform before retry.",
+      "hazard": true,
+      "stopRule": "Stop if the TV buzzes, heats or smells. Switch off and unplug it.",
+      "checkpointId": "c4"
+    },
+    {
+      "id": "s15",
+      "title": "Add the fan and measure DC current",
+      "action": "Plug in the fan. Run TV and fan. Measure DC current again.",
+      "detail": "Clamp one DC cable only, if the kit has a clamp meter. Else read the display. Never break the circuit for series current unless rated and supervised.",
+      "expected": "Fan runs smoothly. DC current rises with AC load. Readings recorded.",
+      "ifNot": "Switch loads off. Compare readings with sums before adding FR-01.",
+      "hazard": true,
+      "stopRule": "Stop for hot DC cable or terminals. Switch off and let parts cool before touching.",
+      "checkpointId": "c4"
+    },
+    {
+      "id": "s16",
+      "title": "Start FR-01 and watch the surge",
+      "action": "Plug in FR-01. Start it with TV and fan running.",
+      "detail": "Worst start total is 470 W, inside 1600 W surge. Watch for trip, alarm, voltage sag and DC current jump. Let FR-01 settle to 80 W running.",
+      "expected": "FR-01 starts and settles. Total running load is 150 W.",
+      "ifNot": "Switch FR-01 off. Work fault f1. Do not keep restarting it.",
+      "hazard": true,
+      "stopRule": "Stop after a trip or alarm. Repeated fridge starts can damage I-01 and FR-01.",
+      "checkpointId": "c5"
+    },
+    {
+      "id": "s17",
+      "title": "Record results and explain the limits",
+      "action": "Complete the record sheet. Explain results and limits aloud.",
+      "detail": "Use the handover script. State run time from 612 Wh as an estimate. At 150 W that is about 4 h. Refuse house wiring and grid requests clearly.",
+      "expected": "Record is complete. Mrs Ncube hears honest limits and next steps.",
+      "ifNot": "Stop handover. Fill gaps from readings, never from memory or hope.",
+      "hazard": false,
+      "checkpointId": "c6"
+    },
+    {
+      "id": "s18",
+      "title": "Shut down and leave the rig safe",
+      "action": "Loads off and unplugged. I-01 off. Remove F4 if directed.",
+      "detail": "Follow manual shutdown order. Check cables and terminals for heat marks. Check kit back in against the kit list.",
+      "expected": "Rig is off, loads unplugged, kit complete and record signed.",
+      "ifNot": "Stop and make safe with supervisor. Do not leave a live rig.",
+      "hazard": true,
+      "stopRule": "Stop if any part stays hot, live or damaged. Supervisor makes it safe before anyone leaves.",
+      "checkpointId": "c6"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "c1",
+      "title": "Labels read and set matched as a whole",
+      "howToMeasure": "Read I-01, bank, TV, fan and FR-01 labels. Work running and start sums. Check waveform, AC output, input range and cut-off in manuals.",
+      "expected": "Running 150 W inside 800 W. Start 470 W inside 1600 W. Every label suits the set, or work stops.",
+      "branches": [
+        {
+          "ifYouRead": "Start total beats 1600 W surge",
+          "likelyCause": "Fridge surge or extra loads were missed",
+          "checkNext": "Redo sums from labels. Remove loads or stop.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Waveform or AC output does not suit a load",
+          "likelyCause": "Wrong inverter type for that load",
+          "checkNext": "Compare manuals word by word. No-go for that load.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "A label or manual page is missing",
+          "likelyCause": "Kit is incomplete or labels are damaged",
+          "checkNext": "Stop until supervisor supplies the exact manual.",
+          "stop": true
+        }
+      ],
+      "passCriteria": [
+        "States 800 W, 1600 W, pure sine and 85% from label",
+        "Shows 150 W running and 470 W start sums",
+        "Stops correctly on any failed or unknown row"
+      ],
+      "commonFailures": [
+        "Checking running watts only, missing fridge surge",
+        "Guessing load watts from size instead of labels"
+      ],
+      "remediation": "Practise label reading and surge sums on spare kit. Then retry checkpoint c1 with supervisor watching.",
+      "evidenceRecord": "Record sheet label fields and both power sums, signed by supervisor."
+    },
+    {
+      "id": "c2",
+      "title": "DC cables, F4 and polarity proved fuse-out first",
+      "howToMeasure": "Trace both DC cables with F4 out. Check size, length, lugs, ratings and drop sum. Fit F4 last. Measure DC volts at I-01 terminals, red on positive.",
+      "expected": "25 mm² cable, 1 m one way, drop about 0.11 V at 78 A. Positive bank voltage reading. No heat or smell.",
+      "branches": [
+        {
+          "ifYouRead": "Meter shows a negative voltage",
+          "likelyCause": "Leads or cables are reversed",
+          "checkNext": "Switch off, remove F4, retrace polarity with supervisor.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "F4 rating or interrupt rating is unstated",
+          "likelyCause": "Wrong fuse type for a battery bank",
+          "checkNext": "Stop. Fit only a fuse with stated DC ratings.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Lug is loose, hot or strands are trimmed",
+          "likelyCause": "Poor crimp or wrong lug size",
+          "checkNext": "Remove F4. Remake the joint with correct parts.",
+          "stop": true
+        }
+      ],
+      "passCriteria": [
+        "Connects DC cables with F4 out, fits F4 last",
+        "States 49 A, 78 A and 0.11 V sums correctly",
+        "Proves polarity by meter before starting I-01"
+      ],
+      "commonFailures": [
+        "Fitting F4 first, then wiring live DC cables",
+        "Choosing F4 by amps only, ignoring interrupt rating"
+      ],
+      "remediation": "Practise fuse-out connection order on a dead rig. Then retry checkpoint c2 from step s8.",
+      "evidenceRecord": "Cable, F4 and polarity fields with measured bank voltage."
+    },
+    {
+      "id": "c3",
+      "title": "I-01 starts cleanly with no AC load",
+      "howToMeasure": "Switch I-01 on with sockets empty. Watch ready indication and display. Listen for alarm. Check case heat by supervisor direction only.",
+      "expected": "Steady ready state. No alarm, buzz, smell or heat. DC input volts near bank volts.",
+      "branches": [
+        {
+          "ifYouRead": "Alarm sounds at once with no load",
+          "likelyCause": "Low bank volts, reversed DC or I-01 fault",
+          "checkNext": "Switch off. Recheck polarity and bank volts at terminals.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Display volts sit far below bank volts",
+          "likelyCause": "Loose terminal or cable drop in DC path",
+          "checkNext": "Switch off, remove F4, inspect each joint.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Burning smell or hot case",
+          "likelyCause": "Internal fault or blocked air flow",
+          "checkNext": "Switch off at once. Supervisor quarantines I-01.",
+          "stop": true
+        }
+      ],
+      "passCriteria": [
+        "Starts I-01 only after polarity is proved",
+        "Reads indication and display without probing AC sockets",
+        "Switches off calmly on any alarm or smell"
+      ],
+      "commonFailures": [
+        "Plugging loads in before no-load start is proved",
+        "Trying to probe AC sockets with meter leads"
+      ],
+      "remediation": "Practise start and shutdown order with loads unplugged. Then retry checkpoint c3.",
+      "evidenceRecord": "No-load start result, display volts and any alarm noted."
+    },
+    {
+      "id": "c4",
+      "title": "Small AC loads proved, DC current measured",
+      "howToMeasure": "Run TV only, then TV and fan. Measure DC current with a clamp on one DC cable, or read the display. Compare with AC load sums.",
+      "expected": "TV and fan run cleanly, no buzz or heat. DC current rises as AC load rises. Readings match sums roughly.",
+      "branches": [
+        {
+          "ifYouRead": "Fan buzzes or warms up",
+          "likelyCause": "Waveform does not suit the fan motor",
+          "checkNext": "Switch off, unplug fan, compare waveform manuals.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "DC current is far above the sum",
+          "likelyCause": "Extra load, wrong label or meter on both cables",
+          "checkNext": "Clamp one cable only. Recheck load labels and display.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "DC cable or terminal feels hot",
+          "likelyCause": "Loose joint or undersized cable path",
+          "checkNext": "Switch off. Let it cool. Inspect joints with F4 out.",
+          "stop": true
+        }
+      ],
+      "passCriteria": [
+        "Proves TV first, then adds fan in a load step",
+        "Measures DC current without breaking the circuit",
+        "Explains why DC amps dwarf AC-side amps at 12 V"
+      ],
+      "commonFailures": [
+        "Clamping both DC cables and reading near zero",
+        "Breaking the DC circuit to series-measure high current"
+      ],
+      "remediation": "Practise clamp placement on one cable at small load. Then retry checkpoint c4 load steps.",
+      "evidenceRecord": "DC current at TV only and at TV plus fan, method noted."
+    },
+    {
+      "id": "c5",
+      "title": "FR-01 starts, bank holds up under load",
+      "howToMeasure": "Start FR-01 with TV and fan running. Watch trip, alarm, display volts and DC current. Record bank volts under load and after settling.",
+      "expected": "FR-01 starts inside 1600 W surge and settles at 80 W. No trip or low-voltage alarm. Loaded volts recorded.",
+      "branches": [
+        {
+          "ifYouRead": "I-01 trips as FR-01 starts",
+          "likelyCause": "Surge, sag or overload protection acting",
+          "checkNext": "Switch FR-01 off. Work fault f1 safe order.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Low-battery alarm under load only",
+          "likelyCause": "Weak bank or DC path voltage drop",
+          "checkNext": "Compare resting and loaded volts. Check joints.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "FR-01 hums but will not start",
+          "likelyCause": "Waveform, sag or fridge fault",
+          "checkNext": "Switch off. Do not keep restarting the fridge.",
+          "stop": true
+        }
+      ],
+      "passCriteria": [
+        "States 470 W start total before starting FR-01",
+        "Records loaded volts, not resting volts only",
+        "Stops after one trip and follows fault order"
+      ],
+      "commonFailures": [
+        "Restarting FR-01 again and again after trips",
+        "Trusting resting voltage as proof of bank health"
+      ],
+      "remediation": "Practise loaded voltage reading at TV and fan load. Then retry checkpoint c5 once, supervised.",
+      "evidenceRecord": "FR-01 start result, loaded volts, DC current and any trip."
+    },
+    {
+      "id": "c6",
+      "title": "Honest handover and safe final state",
+      "howToMeasure": "Read the record sheet aloud. State run time estimate and scope limits. Shut down in manual order. Check kit back in.",
+      "expected": "Record complete. 612 Wh and about 4 h at 150 W stated as estimate. Rig off, loads unplugged, kit complete.",
+      "branches": [
+        {
+          "ifYouRead": "Customer asks for house wiring connection",
+          "likelyCause": "Scope limit not yet understood",
+          "checkNext": "Use escalate script. Refuse backfeed clearly.",
+          "stop": true
+        },
+        {
+          "ifYouRead": "Record has gaps or guessed readings",
+          "likelyCause": "Readings were not written at each step",
+          "checkNext": "Repeat the missing measurement safely, or mark unknown.",
+          "stop": false
+        },
+        {
+          "ifYouRead": "A terminal or cable is still hot",
+          "likelyCause": "Loose joint heated under load",
+          "checkNext": "Keep rig off. Supervisor inspects before kit check-in.",
+          "stop": true
+        }
+      ],
+      "passCriteria": [
+        "States what the rig proved and cannot prove",
+        "Refuses grid, board, house wiring and backfeed",
+        "Leaves rig off, unplugged and checked back in"
+      ],
+      "commonFailures": [
+        "Promising all-night run time from 612 Wh",
+        "Leaving I-01 on with loads plugged in"
+      ],
+      "remediation": "Practise the handover script and shutdown order. Then retry checkpoint c6 with supervisor as customer.",
+      "evidenceRecord": "Signed record sheet, handover notes and kit check-in result."
+    }
+  ],
+  "faultScenarios": [
+    {
+      "id": "f1",
+      "title": "I-01 trips when FR-01 starts",
+      "symptom": "TV and fan run well. FR-01 starts, I-01 alarms or trips, AC output dies.",
+      "safetyFirst": "Switch FR-01 and I-01 off. Unplug FR-01. Do not keep restarting the fridge.",
+      "testOrder": [
+        "Redo start sum: 40 W + 30 W + 400 W = 470 W.",
+        "Compare 470 W with 1600 W surge and surge time in manual.",
+        "Check bank volts resting, then under TV and fan load.",
+        "Inspect DC joints for looseness, heat marks and corrosion.",
+        "Try FR-01 alone only if supervisor agrees and sums pass."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Bank voltage sag under start current",
+          "evidence": "Loaded volts fall hard, resting volts look fair"
+        },
+        {
+          "cause": "Loose or hot DC terminal dropping volts",
+          "evidence": "Heat mark, loose lug, volts differ across joint"
+        },
+        {
+          "cause": "FR-01 surge above label or fridge fault",
+          "evidence": "Trips even alone on a charged, sound bank"
+        }
+      ],
+      "fix": "Charge or repair the bank path as supervisor directs. Remake loose joints with F4 out. Replace faulty FR-01 or I-01 kit.",
+      "proveFixed": "FR-01 starts with TV and fan running, no trip or alarm. Loaded volts and DC current recorded.",
+      "escalateIf": "Trips repeat after bank and joints prove sound, or any part heats or smells."
+    },
+    {
+      "id": "f2",
+      "title": "Low-battery alarm under load, fine at rest",
+      "symptom": "Resting bank volts look fair. Under load the alarm sounds and I-01 cuts off.",
+      "safetyFirst": "Switch loads and I-01 off. Let the bank rest. Record volts before touching connections.",
+      "testOrder": [
+        "Record resting volts and time since charging or loading.",
+        "Run TV only. Record display volts and DC current.",
+        "Add fan. Record volts and current again.",
+        "Compare volts at bank and at I-01 under same load.",
+        "Inspect DC joints and cable size against the sizing guide."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Bank flat, weak or smaller than label claims",
+          "evidence": "Volts sag at small load and recover slowly"
+        },
+        {
+          "cause": "Voltage drop in cables or loose terminals",
+          "evidence": "Bank volts hold, I-01 volts fall under load"
+        },
+        {
+          "cause": "Cut-off set wrong for bank type",
+          "evidence": "Alarm volts differ from manual value for this bank"
+        }
+      ],
+      "fix": "Charge the bank fully and retest. Remake loose joints. Correct cut-off only as both manuals allow.",
+      "proveFixed": "TV, fan and FR-01 run with no alarm. Resting and loaded volts both recorded.",
+      "escalateIf": "Bank sags at tiny load after full charge, or cut-off settings cannot be confirmed."
+    },
+    {
+      "id": "f3",
+      "title": "Hot DC cable or terminal",
+      "symptom": "A DC cable, lug or terminal is hot, discoloured or smells of hot insulation.",
+      "safetyFirst": "Switch I-01 and loads off at once. Do not grab hot parts. Let everything cool.",
+      "testOrder": [
+        "Note which joint or cable run heated, and at what load.",
+        "Remove F4. Inspect lug fit, crimp, strands and terminal faces.",
+        "Check cable size and length against 78 A full-output sum.",
+        "Check F4 value against cable and terminal ratings.",
+        "Look for insulation damage along the full cable run."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Loose or corroded high-current joint",
+          "evidence": "Heat centred on one lug or terminal"
+        },
+        {
+          "cause": "Undersized or over-long DC cable",
+          "evidence": "Whole run warms, drop sum beats 0.11 V target"
+        },
+        {
+          "cause": "Trimmed strands or wrong lug size",
+          "evidence": "Strands cut, lug loose on cable, poor crimp"
+        }
+      ],
+      "fix": "Remake the joint with correct lug and crimp. Replace damaged cable. Keep 25 mm² short run or redo sums.",
+      "proveFixed": "Full practice load runs with joints cool. DC current and drop check recorded.",
+      "escalateIf": "Insulation melted, terminal damaged, or heat returns after a sound remake."
+    },
+    {
+      "id": "f4",
+      "title": "Modified sine buzzing from fan or fridge",
+      "symptom": "Fan or FR-01 buzzes, vibrates or warms up on AC power. It ran quietly before.",
+      "safetyFirst": "Switch the load and I-01 off. Unplug the buzzing load. Do not run it to see.",
+      "testOrder": [
+        "Read I-01 waveform on its label and manual.",
+        "Read the load manual waveform need.",
+        "Check AC volts and frequency suit the load label.",
+        "Inspect load lead and plug for damage.",
+        "Retest only on a pure sine unit if supervisor agrees."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Modified sine waveform upsetting a motor",
+          "evidence": "Buzz starts with AC power, stops when unplugged"
+        },
+        {
+          "cause": "Wrong AC volts or frequency for the load",
+          "evidence": "I-01 AC label differs from load label"
+        },
+        {
+          "cause": "Worn fan or fridge motor fault",
+          "evidence": "Buzz and heat on correct pure sine power too"
+        }
+      ],
+      "fix": "Use pure sine I-01 for motor loads. Remove wrong-waveform kit from this job. Repair or replace faulty loads.",
+      "proveFixed": "Fan and FR-01 run quietly and cool on pure sine power. Waveform recorded.",
+      "escalateIf": "Buzzing or heat continues on correct waveform, or manuals cannot be found."
+    },
+    {
+      "id": "f5",
+      "title": "Overload shutdown with loads running",
+      "symptom": "Loads run, then I-01 alarms and shuts down. F4 is still intact.",
+      "safetyFirst": "Switch I-01 off and unplug all loads. Let I-01 cool. Do not reset into the same load.",
+      "testOrder": [
+        "List every load that was plugged in and its label watts.",
+        "Add running watts. Compare with 800 W continuous.",
+        "Check for a hidden load or faulty load drawing excess.",
+        "Check I-01 vents, air flow and case heat.",
+        "Restart with TV only, then add loads one step at a time."
+      ],
+      "likelyCauses": [
+        {
+          "cause": "Running load above 800 W continuous",
+          "evidence": "Label sum beats 800 W, shutdown follows load"
+        },
+        {
+          "cause": "Faulty load or AC short in a lead",
+          "evidence": "Shutdown at small label load, lead damage seen"
+        },
+        {
+          "cause": "I-01 overheating from blocked vents",
+          "evidence": "Hot case, shutdown after long running"
+        }
+      ],
+      "fix": "Remove excess loads. Replace faulty leads or loads. Clear vents and refix I-01 as manual directs.",
+      "proveFixed": "TV, fan and FR-01 run in steps with no shutdown. Load sum and DC current recorded.",
+      "escalateIf": "Shutdown repeats at small load with clear vents, or F4 blows as well."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "mistake": "Checking running watts only and missing fridge surge",
+      "whyItMatters": "FR-01 runs at 80 W but starts at 400 W. I-01 can trip at each start.",
+      "doInstead": "Check 150 W running and 470 W worst start total."
+    },
+    {
+      "mistake": "Using thin or long DC cable because 800 W sounds small",
+      "whyItMatters": "At 12 V, 800 W AC needs 78 A DC. Thin cable drops volts and heats.",
+      "doInstead": "Use short 25 mm² cable and prove drop near 0.11 V."
+    },
+    {
+      "mistake": "Fitting F4 before DC cables are connected",
+      "whyItMatters": "Live DC cables near a bank can short with huge current.",
+      "doInstead": "Connect with F4 out. Fit F4 last, loads unplugged."
+    },
+    {
+      "mistake": "Choosing F4 by amps only",
+      "whyItMatters": "A fuse without DC interrupt rating may fail to clear a bank short.",
+      "doInstead": "Copy DC voltage and interrupt ratings. Unknown means stop."
+    },
+    {
+      "mistake": "Fitting a bigger fuse after F4 blows",
+      "whyItMatters": "F4 protects cable and terminals. Bigger can let them burn first.",
+      "doInstead": "Find the fault. Keep F4 at or below smallest protected rating."
+    },
+    {
+      "mistake": "Breaking the DC circuit to series-measure high current",
+      "whyItMatters": "Loose test leads at 49 A or more can arc, heat and burn.",
+      "doInstead": "Clamp one cable, or read the display. Series only if rated and supervised."
+    },
+    {
+      "mistake": "Trusting resting voltage as proof the bank is strong",
+      "whyItMatters": "Voltage sags under load. Alarms appear only when current flows.",
+      "doInstead": "Record resting and loaded volts at each load step."
+    },
+    {
+      "mistake": "Plugging I-01 into a house socket as a shortcut",
+      "whyItMatters": "That is backfeed. It can energise house and grid cables.",
+      "doInstead": "Practice loads plug into I-01 only. Refuse and escalate."
+    }
+  ],
+  "practiceVariation": {
+    "title": "Load-step current investigation on the rig",
+    "task": "Predict DC current before each step. Run TV only and record current. Add the fan and record again. Start FR-01 and record start and running current. Compare each reading with your sum. Note bank volts at each step.",
+    "successLooksLike": "Predictions and readings sit side by side. Gaps are explained by efficiency, sag or meter method. You never break the DC circuit to measure."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "capture": "I-01, bank and load labels with matching sums",
+      "why": "Proves matching came from labels, not hope",
+      "artefact": "Record sheet label fields, 150 W and 470 W sums",
+      "withoutCamera": "Copy label values by hand and sign them."
+    },
+    {
+      "id": "e2",
+      "capture": "DC cable, lug, F4 and drop sum before start",
+      "why": "Proves 78 A path was sized and protected",
+      "artefact": "Cable and F4 fields with ratings and 0.11 V sum",
+      "withoutCamera": "Written ratings and sums, checked by supervisor."
+    },
+    {
+      "id": "e3",
+      "capture": "Polarity and bank voltage at I-01 terminals",
+      "why": "Proves safe connection before first start",
+      "artefact": "Measured volts with lead positions noted",
+      "withoutCamera": "Reading written at once, supervisor initials it."
+    },
+    {
+      "id": "e4",
+      "capture": "DC current at TV, fan and FR-01 load steps",
+      "why": "Proves efficiency and battery current were measured",
+      "artefact": "Current readings with clamp or display method noted",
+      "withoutCamera": "Table of load step, volts and amps on paper."
+    },
+    {
+      "id": "e5",
+      "capture": "Trips, alarms, buzzing or heat, honestly noted",
+      "why": "Fault evidence is worth more than a clean story",
+      "artefact": "Fault notes with load, reading and action taken",
+      "withoutCamera": "Plain written fault log, signed the same day."
+    },
+    {
+      "id": "e6",
+      "capture": "Handover limits and safe final state",
+      "why": "Proves scope was stated and rig left safe",
+      "artefact": "Signed record sheet and kit check-in result",
+      "withoutCamera": "Paper record counts in full without a phone."
+    }
+  ],
+  "signOff": {
+    "level": "supervised",
+    "statement": "Target level: supervised. Learner explains theory first, then matches, connects and proves I-01 on isolated practice loads under supervision. Sign-off needs assessor name, date and result. Grid, board, house AC wiring and backfeed are not included.",
+    "assessorChecks": [
+      "Explains theory gate ideas without prompting",
+      "Matches I-01, bank and loads, or stops correctly",
+      "States 470 W, 49 A, 78 A, 0.11 V and 612 Wh sums",
+      "Connects DC cables with F4 out and fits F4 last",
+      "Proves polarity by meter before first start",
+      "Proves TV, fan and FR-01 in safe load steps",
+      "Measures DC current without breaking the circuit",
+      "Uses safe fault order, stopping for heat or trips",
+      "Shuts down safe and refuses out-of-scope AC work"
+    ]
+  },
+  "review": {
+    "status": "needs-practitioner-review",
+    "note": "Draft for practitioner review before learner use. Confirm I-01 practice labels, F4 guidance, cable sizing, cut-off wording and scope limits on real kit. No prices, brands or regulation claims are made. Ready for Shona/Ndebele translation review — not yet translated.",
+    "confirmItems": [
+      "I-01 practice ratings and 85% efficiency suit training kit",
+      "FR-01 5 x start surge and 470 W total are realistic",
+      "25 mm² cable, 0.11 V drop and F4 100 A guidance is safe",
+      "Fuse-out connection and shutdown order covers common I-01 types",
+      "Low-voltage cut-off and sag wording cannot mislead learners",
+      "Earthing, neutral and backfeed scope wording is firm and clear",
+      "Glossary ready for translation review, not yet translated"
+    ]
+  },
+  "offlineNotes": [
+    "Download or print this pack before the session.",
+    "Photograph labels and manual pages while kit is present.",
+    "Paper records count as evidence without signal or phone power."
+  ],
+  "glossary": [
+    {
+      "term": "inverter",
+      "plainMeaning": "Device that changes battery DC into AC for loads like a TV.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "surge",
+      "plainMeaning": "Short burst of extra power, such as a fridge motor starting.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "continuous power",
+      "plainMeaning": "Power I-01 can supply all the time, here 800 W.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "pure sine",
+      "plainMeaning": "Smooth AC wave, like grid power. Suits motors in this job.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "modified sine",
+      "plainMeaning": "Stepped AC wave. Some motors buzz, heat or start poorly.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "efficiency",
+      "plainMeaning": "Share of DC power that becomes AC power. Rest becomes heat.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "low-voltage cut-off",
+      "plainMeaning": "I-01 switches off when DC input volts fall too low.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "backfeed",
+      "plainMeaning": "Feeding power back into house or grid wiring. Never allowed here.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "earthing",
+      "plainMeaning": "Planned fault path to earth. Design follows manual and supervisor.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "neutral",
+      "plainMeaning": "One side of the AC supply. Its earth link is design work.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "overload",
+      "plainMeaning": "Load asking for more power than I-01 can supply.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "voltage drop",
+      "plainMeaning": "Volts lost in cable or joints when current flows.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "interrupt rating",
+      "plainMeaning": "Largest fault current a fuse can safely break.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    },
+    {
+      "term": "voltage sag",
+      "plainMeaning": "Voltage falling under load, then recovering at rest.",
+      "localLanguageNote": "Ready for Shona/Ndebele translation review — not yet translated."
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "d1",
+      "kind": "inverter-rig",
+      "title": "I-01 on the practice rig: bank, F4 and isolated loads",
+      "caption": "F4 sits near the bank and goes in last. Practice loads plug into I-01 only. No grid, board or house wiring.",
+      "altText": "Battery bank B-01 and B-02 on the left. Short thick 25 mm² positive and negative cables run 1 m to inverter I-01. Fuse F4 sits in the positive cable near the bank. TV, fan and fridge FR-01 plug into I-01 AC sockets only. No cable runs to any grid supply, distribution board or house wiring."
+    }
+  ]
+}
